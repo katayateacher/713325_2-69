@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>บทที่ 1 (สัปดาห์ที่ 1) | 713 325 การสื่อสารในบริบทความเชื่อและโหราศาสตร์ มหาวิทยาลัยศิลปากร</title>
+  <meta name="description" content="เอกสารประกอบการเรียน สัปดาห์ที่ 1 รายวิชา 713 325 การสื่อสารในบริบทความเชื่อและโหราศาสตร์ สาขาวิชาส่งเสริมการเกษตร คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร วิทยาเขตสารสนเทศเพชรบุรี" />
+
+  <!-- Google Fonts: Prompt (Headings) & Sarabun (Academic Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN & Silpakorn University Editorial Configuration -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            su: {
+              green: '#1b4d3e',
+              deep: '#13382d',
+              soft: '#edf4f0',
+              border: '#d6e2dc',
+              gold: '#9a7632',
+              goldSoft: '#f8f3e8',
+              bg: '#f8faf9'
+            }
+          },
+          fontFamily: {
+            heading: ['Prompt', 'sans-serif'],
+            sans: ['Sarabun', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Minimal Print Stylesheet & Editorial Helpers -->
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 18mm 16mm 18mm 16mm;
+    }
+
+    @media print {
+      html {
+        font-size: 14px !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-full {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-size: 0.85em;
+        color: #4b5563;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-su-bg text-slate-800 font-sans antialiased leading-relaxed selection:bg-su-green selection:text-white">
+
+  <!-- ==================== READING PROGRESS BAR ==================== -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-su-border/60 no-print" role="progressbar" aria-label="ความคืบหน้าในการอ่าน" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="reading-progress-wrap">
+    <div id="reading-progress-bar" class="h-full bg-gradient-to-r from-su-green via-emerald-700 to-su-gold transition-all duration-150" style="width: 0%;"></div>
+  </div>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-su-border shadow-sm no-print pt-1">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 py-2.5">
+        <!-- Course Identity -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <a href="index.html" class="w-9 h-9 rounded-lg bg-su-green text-white font-heading font-bold text-xs flex items-center justify-center shrink-0 border border-su-gold/40 hover:bg-su-deep transition-colors" aria-label="กลับหน้าหลักรายวิชา">
+            SU
+          </a>
+          <div class="min-w-0 leading-tight">
+            <div class="font-heading font-semibold text-su-deep text-sm sm:text-base truncate">
+              713 325 | บทที่ 1 (สัปดาห์ที่ 1)
+            </div>
+            <div class="text-xs text-slate-500 truncate">
+              การสื่อสารในบริบทความเชื่อและโหราศาสตร์
+            </div>
+          </div>
+        </div>
+
+        <!-- Header Controls & Navigation Actions -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Font Size Toggle -->
+          <div class="inline-flex items-center gap-1 bg-su-soft p-1 rounded-lg border border-su-border" role="group" aria-label="ปรับขนาดตัวอักษร">
+            <span class="hidden md:inline text-xs font-heading text-slate-500 pl-1.5 pr-0.5">ขนาดอักษร</span>
+            <button id="btn-font-normal" type="button" onclick="setFontSize('normal')" class="px-2.5 py-1 rounded-md text-xs font-heading font-medium bg-su-green text-white transition-colors">
+              ปกติ
+            </button>
+            <button id="btn-font-large" type="button" onclick="setFontSize('large')" class="px-2.5 py-1 rounded-md text-xs font-heading font-medium text-slate-600 hover:text-su-deep transition-colors">
+              ใหญ่
+            </button>
+          </div>
+
+          <!-- Print Button -->
+          <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-su-border bg-white text-slate-700 hover:bg-su-soft hover:text-su-deep text-xs sm:text-sm font-heading font-medium transition-colors">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V4h12v5M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v6H6v-6z" />
+            </svg>
+            <span class="hidden sm:inline">พิมพ์เอกสาร</span>
+          </button>
+
+          <!-- Home Link -->
+          <a href="index.html" class="inline-flex items-center px-3 py-1.5 rounded-lg border border-su-border bg-white text-su-deep hover:bg-su-soft text-xs sm:text-sm font-heading font-medium transition-colors">
+            กลับหน้าหลัก
+          </a>
+
+          <!-- Primary CTA to Worksheet -->
+          <a href="worksheet-week1.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-su-green text-white hover:bg-su-deep text-xs sm:text-sm font-heading font-semibold shadow-sm transition-colors">
+            <span>ทำใบงานบทที่ 1</span>
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== COURSE HEADER / DOCUMENT MASTHEAD ==================== -->
+  <section class="bg-white border-b border-su-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 print-full">
+      <div class="border-l-4 border-su-green pl-4 sm:pl-6 mb-6">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-heading font-medium mb-2">
+          <span class="px-2.5 py-0.5 rounded bg-su-soft text-su-green border border-su-border">เอกสารประกอบการเรียน สัปดาห์ที่ 1</span>
+          <span class="px-2.5 py-0.5 rounded bg-su-goldSoft text-su-gold border border-su-gold/30">เป้าหมายหลัก CLO1 • PLO6</span>
+          <span class="text-slate-500">ภาคการศึกษาที่ 2 ปีการศึกษา 2569</span>
+        </div>
+
+        <h1 class="font-heading text-2xl sm:text-3xl font-bold text-su-deep leading-snug">
+          ปฐมนิเทศ แนะนำรายวิชา และเปิดมุมมองการทำความเข้าใจสังคมไทยผ่านประเพณี วัฒนธรรม และความเชื่อในวิถีเกษตร
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 font-heading font-normal">
+          รายวิชา 713 325 การสื่อสารในบริบทความเชื่อและโหราศาสตร์ (Communication in the Context of Beliefs and Astrology)
+        </p>
+        <p class="mt-1 text-xs sm:text-sm text-slate-500">
+          สาขาวิชาส่งเสริมการเกษตร คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร วิทยาเขตสารสนเทศเพชรบุรี
+        </p>
+      </div>
+
+      <!-- Structured Academic Metadata Table -->
+      <div class="overflow-x-auto rounded-xl border border-su-border bg-su-bg/70 print-break-avoid">
+        <table class="w-full text-sm text-left border-collapse">
+          <tbody class="divide-y divide-su-border/80">
+            <tr>
+              <th scope="row" class="w-44 sm:w-56 px-4 py-2.5 bg-su-soft/70 font-heading font-semibold text-su-deep align-top">จำนวนหน่วยกิต</th>
+              <td class="px-4 py-2.5 text-slate-700">3 (2-3-4) บรรยาย 2 ชั่วโมง ฝึกปฏิบัติ 3 ชั่วโมง และศึกษาด้วยตนเอง 4 ชั่วโมงต่อสัปดาห์</td>
+            </tr>
+            <tr>
+              <th scope="row" class="px-4 py-2.5 bg-su-soft/70 font-heading font-semibold text-su-deep align-top">หลักสูตรและระดับ</th>
+              <td class="px-4 py-2.5 text-slate-700">หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาส่งเสริมการเกษตร (หลักสูตรปรับปรุง พ.ศ. 2567) รายวิชาเลือก สำหรับนักศึกษาชั้นปีที่ 3 ภาคการศึกษาที่ 2 ปีการศึกษา 2569</td>
+            </tr>
+            <tr>
+              <th scope="row" class="px-4 py-2.5 bg-su-soft/70 font-heading font-semibold text-su-deep align-top">อาจารย์ผู้สอน</th>
+              <td class="px-4 py-2.5 text-slate-700 font-medium">อาจารย์ กตญ มหาชนะวงศ์ สุวรรณแพทย์ และผู้ช่วยศาสตราจารย์ ดร.พิสิษฐ์ สุวรรณแพทย์</td>
+            </tr>
+            <tr>
+              <th scope="row" class="px-4 py-2.5 bg-su-soft/70 font-heading font-semibold text-su-deep align-top">เวลาให้คำปรึกษาทางวิชาการ</th>
+              <td class="px-4 py-2.5 text-slate-700">วันจันทร์–วันศุกร์ เวลา 13.00–15.30 น. (สัปดาห์ละ 3 ชั่วโมง นัดหมายล่วงหน้า ณ ห้องพักอาจารย์ หรือผ่านระบบออนไลน์)</td>
+            </tr>
+            <tr>
+              <th scope="row" class="px-4 py-2.5 bg-su-soft/70 font-heading font-semibold text-su-deep align-top">รูปแบบการเรียนการสอน</th>
+              <td class="px-4 py-2.5 text-slate-700">การบรรยาย (TA1) การอภิปราย (TA2) การฟังและจดบันทึก (LA1) และการแลกเปลี่ยนความคิดเห็น (LA2)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MOBILE TABLE OF CONTENTS ==================== -->
+  <div class="lg:hidden max-w-6xl mx-auto px-4 sm:px-6 pt-5 no-print">
+    <div class="bg-white rounded-xl border border-su-border shadow-sm overflow-hidden">
+      <button type="button" id="mobile-toc-btn" onclick="toggleMobileToc()" aria-expanded="false" aria-controls="mobile-toc-panel" class="w-full px-4 py-3 flex items-center justify-between text-left font-heading font-semibold text-sm text-su-deep hover:bg-su-soft/60 transition-colors">
+        <span>สารบัญลัดประจำสัปดาห์ที่ 1</span>
+        <svg id="mobile-toc-chevron" class="w-4 h-4 text-su-green transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+      <nav id="mobile-toc-panel" aria-label="สารบัญบทเรียนสำหรับมือถือ" class="hidden border-t border-su-border px-4 py-3 bg-su-bg/60">
+        <ul class="space-y-1.5 text-sm">
+          <li><a href="#sec-1" onclick="closeMobileToc()" class="block py-1 text-su-deep font-medium hover:text-su-green">1. ปฐมนิเทศและแนะนำรายวิชา</a></li>
+          <li class="pl-4"><a href="#sec-1-1" onclick="closeMobileToc()" class="block py-0.5 text-slate-600 hover:text-su-green">1.1 เป้าหมายและผลลัพธ์การเรียนรู้ (ตารางที่ 1)</a></li>
+          <li class="pl-4"><a href="#sec-1-2" onclick="closeMobileToc()" class="block py-0.5 text-slate-600 hover:text-su-green">1.2 ข้อตกลงด้านการวัดผลและการรับข้อมูลป้อนกลับ</a></li>
+          <li><a href="#sec-2" onclick="closeMobileToc()" class="block py-1 text-su-deep font-medium hover:text-su-green">2. สังคมไทยผ่านประเพณี วัฒนธรรม และความเชื่อเกษตร</a></li>
+          <li class="pl-4"><a href="#sec-2-1" onclick="closeMobileToc()" class="block py-0.5 text-slate-600 hover:text-su-green">2.1 เหตุใดนักส่งเสริมต้องเข้าใจความเชื่อและโหราศาสตร์</a></li>
+          <li class="pl-4"><a href="#sec-2-2" onclick="closeMobileToc()" class="block py-0.5 text-slate-600 hover:text-su-green">2.2 วัฒนธรรม ความเชื่อ ประเพณี และพิธีกรรม (แผนภาพที่ 1)</a></li>
+          <li class="pl-4"><a href="#sec-2-3" onclick="closeMobileToc()" class="block py-0.5 text-slate-600 hover:text-su-green">2.3 มุมมองการส่งผ่านสารและเชิงพิธีกรรม (แผนภาพที่ 2)</a></li>
+          <li class="pl-4"><a href="#sec-2-4" onclick="closeMobileToc()" class="block py-0.5 text-slate-600 hover:text-su-green">2.4 หน้าที่ทางสังคมและภูมิปัญญานิเวศวิทยา (ตารางที่ 2)</a></li>
+          <li class="pl-4"><a href="#sec-2-5" onclick="closeMobileToc()" class="block py-0.5 text-slate-600 hover:text-su-green">2.5 ท่าทีทางวิชาชีพเมื่อเผชิญความเชื่อท้องถิ่น</a></li>
+          <li><a href="#sec-3" onclick="closeMobileToc()" class="block py-1 text-su-deep font-medium hover:text-su-green">3. กิจกรรมการเรียนรู้และการประเมินผล (ตารางที่ 3)</a></li>
+          <li><a href="#sec-4" onclick="closeMobileToc()" class="block py-1 text-su-deep font-medium hover:text-su-green">4. เอกสารอ้างอิง</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN LAYOUT (SIDEBAR TOC + EDITORIAL CONTENT) ==================== -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 print-full">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-start">
+
+      <!-- Desktop Sticky Table of Contents -->
+      <aside class="hidden lg:block lg:col-span-3 sticky top-20 no-print" aria-label="สารบัญบทเรียน">
+        <div class="bg-white rounded-xl border border-su-border p-4 shadow-sm">
+          <div class="font-heading font-semibold text-xs uppercase tracking-wider text-su-gold pb-2.5 mb-2.5 border-b border-su-border">
+            สารบัญเนื้อหา สัปดาห์ที่ 1
+          </div>
+          <nav>
+            <ul class="space-y-1 text-sm" id="desktop-toc-list">
+              <li><a href="#sec-1" data-toc="sec-1" class="toc-link block px-2.5 py-1.5 rounded-lg font-heading font-medium text-su-deep hover:bg-su-soft transition-colors">1. ปฐมนิเทศและแนะนำรายวิชา</a></li>
+              <li><a href="#sec-1-1" data-toc="sec-1-1" class="toc-link block pl-5 pr-2.5 py-1 rounded-lg text-xs text-slate-600 hover:bg-su-soft hover:text-su-green transition-colors">1.1 เป้าหมายและ CLOs</a></li>
+              <li><a href="#sec-1-2" data-toc="sec-1-2" class="toc-link block pl-5 pr-2.5 py-1 rounded-lg text-xs text-slate-600 hover:bg-su-soft hover:text-su-green transition-colors">1.2 ข้อตกลงการวัดผลและเกรด</a></li>
+
+              <li class="pt-1"><a href="#sec-2" data-toc="sec-2" class="toc-link block px-2.5 py-1.5 rounded-lg font-heading font-medium text-su-deep hover:bg-su-soft transition-colors">2. สังคมไทยและความเชื่อเกษตร</a></li>
+              <li><a href="#sec-2-1" data-toc="sec-2-1" class="toc-link block pl-5 pr-2.5 py-1 rounded-lg text-xs text-slate-600 hover:bg-su-soft hover:text-su-green transition-colors">2.1 เหตุใดต้องเข้าใจความเชื่อ</a></li>
+              <li><a href="#sec-2-2" data-toc="sec-2-2" class="toc-link block pl-5 pr-2.5 py-1 rounded-lg text-xs text-slate-600 hover:bg-su-soft hover:text-su-green transition-colors">2.2 วัฒนธรรม ความเชื่อ พิธีกรรม</a></li>
+              <li><a href="#sec-2-3" data-toc="sec-2-3" class="toc-link block pl-5 pr-2.5 py-1 rounded-lg text-xs text-slate-600 hover:bg-su-soft hover:text-su-green transition-colors">2.3 ส่งผ่านสารและเชิงพิธีกรรม</a></li>
+              <li><a href="#sec-2-4" data-toc="sec-2-4" class="toc-link block pl-5 pr-2.5 py-1 rounded-lg text-xs text-slate-600 hover:bg-su-soft hover:text-su-green transition-colors">2.4 ภูมิปัญญานิเวศวิทยา</a></li>
+              <li><a href="#sec-2-5" data-toc="sec-2-5" class="toc-link block pl-5 pr-2.5 py-1 rounded-lg text-xs text-slate-600 hover:bg-su-soft hover:text-su-green transition-colors">2.5 ท่าทีทางวิชาชีพนักส่งเสริม</a></li>
+
+              <li class="pt-1"><a href="#sec-3" data-toc="sec-3" class="toc-link block px-2.5 py-1.5 rounded-lg font-heading font-medium text-su-deep hover:bg-su-soft transition-colors">3. กิจกรรมและการประเมินผล</a></li>
+              <li class="pt-1"><a href="#sec-4" data-toc="sec-4" class="toc-link block px-2.5 py-1.5 rounded-lg font-heading font-medium text-su-deep hover:bg-su-soft transition-colors">4. เอกสารอ้างอิง</a></li>
+            </ul>
+          </nav>
+
+          <div class="mt-4 pt-3.5 border-t border-su-border space-y-2">
+            <a href="worksheet-week1.html" class="block w-full text-center px-3 py-2 rounded-lg bg-su-green text-white font-heading font-semibold text-xs hover:bg-su-deep transition-colors">
+              เปิดใบงานเดี่ยว สัปดาห์ที่ 1
+            </a>
+            <a href="index.html" class="block w-full text-center px-3 py-2 rounded-lg border border-su-border text-su-deep font-heading font-medium text-xs hover:bg-su-soft transition-colors">
+              กลับหน้าประมวลรายวิชา
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Academic Article -->
+      <main class="lg:col-span-9 space-y-8 print-full">
+
+        <!-- ==================== SECTION 1 ==================== -->
+        <article id="sec-1" class="scroll-mt-24 bg-white rounded-2xl border border-su-border shadow-sm p-6 sm:p-9 space-y-7">
+          <div class="border-b border-su-border pb-4">
+            <div class="text-xs font-heading font-semibold text-su-gold uppercase tracking-wider mb-1">ส่วนที่ 1</div>
+            <h2 class="font-heading text-xl sm:text-2xl font-bold text-su-deep">
+              1. ปฐมนิเทศและแนะนำรายวิชา
+            </h2>
+          </div>
+
+          <!-- 1.1 -->
+          <section id="sec-1-1" class="scroll-mt-24 space-y-4">
+            <h3 class="font-heading text-lg font-semibold text-su-green">
+              1.1 เป้าหมายและผลลัพธ์การเรียนรู้ของรายวิชา
+            </h3>
+            <p class="text-slate-700 leading-8 indent-8">
+              รายวิชานี้เปิดโอกาสให้นักศึกษาสาขาวิชาส่งเสริมการเกษตรได้ทำความเข้าใจมิติทางสังคม วัฒนธรรม ความเชื่อ และโหราศาสตร์ที่ฝังรากลึกอยู่ในวิถีชีวิตเกษตรกรไทย เพื่อนำไปต่อยอดสู่การวิเคราะห์ผู้รับสาร การสื่อสารอย่างเข้าอกเข้าใจ และการผลิตสื่อประชาสัมพันธ์ที่เหมาะสม ถูกต้องตามกฎหมาย และมีจรรยาบรรณวิชาชีพ โดยตลอดภาคการศึกษาจะพัฒนาผู้เรียนให้บรรลุผลลัพธ์การเรียนรู้ของรายวิชา (CLOs) ที่เชื่อมโยงกับผลลัพธ์การเรียนรู้ของหลักสูตร (PLOs) ซึ่งในสัปดาห์ที่ 1 จะมุ่งเน้นการปูพื้นฐานตาม <strong>CLO1</strong> เป็นหลัก ดังสรุปความเชื่อมโยงในตารางที่ 1
+            </p>
+
+            <!-- Table 1 -->
+            <div class="pt-2 print-break-avoid">
+              <div class="text-sm font-heading font-semibold text-su-deep mb-2">
+                ตารางที่ 1 ความเชื่อมโยงระหว่างผลลัพธ์การเรียนรู้ของหลักสูตร (PLOs) ผลลัพธ์การเรียนรู้ของรายวิชา (CLOs) และสัดส่วนการประเมินผลตลอดภาคการศึกษา
+              </div>
+              <div class="overflow-x-auto rounded-xl border border-su-border">
+                <table class="w-full min-w-[680px] text-sm text-left border-collapse">
+                  <thead>
+                    <tr class="bg-su-green text-white font-heading text-xs sm:text-sm">
+                      <th scope="col" class="px-4 py-3 font-semibold w-[22%]">ผลลัพธ์การเรียนรู้ของหลักสูตร (PLOs)</th>
+                      <th scope="col" class="px-4 py-3 font-semibold w-[26%]">ผลลัพธ์การเรียนรู้ของรายวิชา (CLOs)</th>
+                      <th scope="col" class="px-4 py-3 font-semibold w-[27%]">แนวทางการวัดและประเมินผล</th>
+                      <th scope="col" class="px-3 py-3 font-semibold text-center w-[10%]">สัดส่วน (ร้อยละ)</th>
+                      <th scope="col" class="px-3 py-3 font-semibold w-[15%]">เกณฑ์ขั้นต่ำที่ถือว่าผ่าน (เต็ม 10)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-su-border text-slate-700">
+                    <tr class="bg-su-goldSoft/45">
+                      <td class="px-4 py-3.5 align-top">
+                        <div class="font-heading font-semibold text-su-deep">PLO6</div>
+                        อธิบายหลักการของการเกษตร การส่งเสริมการเกษตร ธุรกิจการเกษตร และนวัตกรรมการเกษตร
+                      </td>
+                      <td class="px-4 py-3.5 align-top">
+                        <div class="font-heading font-semibold text-su-green">CLO1 (เป้าหมายหลักสัปดาห์ที่ 1)</div>
+                        อธิบายประเพณี วัฒนธรรม ความเชื่อ ปรัชญาศาสนาเบื้องต้น และวิถีชีวิตที่เกี่ยวข้องกับการเกษตรและโหราศาสตร์ในสังคมไทยได้
+                      </td>
+                      <td class="px-4 py-3.5 align-top">
+                        ใบงานวิเคราะห์ความเชื่อ วัฒนธรรมเกษตร และกิจกรรมทบทวนความเข้าใจท้ายบทเรียน (สัปดาห์ที่ 1–8 และ 15)
+                      </td>
+                      <td class="px-3 py-3.5 align-top text-center font-heading font-bold text-su-deep">20</td>
+                      <td class="px-3 py-3.5 align-top">
+                        <span class="font-heading font-semibold text-su-green">5.0–6.9</span><br />
+                        (ระดับพอใช้ขึ้นไป)
+                      </td>
+                    </tr>
+                    <tr class="bg-white">
+                      <td class="px-4 py-3.5 align-top">
+                        <div class="font-heading font-semibold text-su-deep">PLO8</div>
+                        สนทนากับเกษตรกร โดยเลือกใช้วิธีการสื่อสารเพื่อการส่งเสริมทางการเกษตรได้ตรงกับกลุ่มอายุของกลุ่มเป้าหมาย
+                      </td>
+                      <td class="px-4 py-3.5 align-top">
+                        <div class="font-heading font-semibold text-su-deep">CLO2</div>
+                        วิเคราะห์และประเมินผู้รับสาร เพื่อพัฒนาประสิทธิภาพการสื่อสาร โดยประยุกต์ใช้หลักการของนักโหราศาสตร์ได้
+                      </td>
+                      <td class="px-4 py-3.5 align-top">
+                        การฝึกปฏิบัติการสื่อสาร บทบาทสมมติ และคลินิกจำลองสถานการณ์กับเกษตรกร (สัปดาห์ที่ 5–7)
+                      </td>
+                      <td class="px-3 py-3.5 align-top text-center font-heading font-bold text-su-deep">30</td>
+                      <td class="px-3 py-3.5 align-top">
+                        <span class="font-heading font-semibold text-su-deep">7.0–8.4</span><br />
+                        (ระดับดีขึ้นไป)
+                      </td>
+                    </tr>
+                    <tr class="bg-su-bg/50">
+                      <td class="px-4 py-3.5 align-top">
+                        <div class="font-heading font-semibold text-su-deep">PLO11</div>
+                        ผลิตสื่อทางการเกษตรได้อย่างถูกต้อง ตามหลักการผลิตสื่อ โดยไม่ขัดต่อข้อกฎหมาย
+                      </td>
+                      <td class="px-4 py-3.5 align-top">
+                        <div class="font-heading font-semibold text-su-deep">CLO3</div>
+                        ออกแบบและผลิตสื่อประชาสัมพันธ์เบื้องต้น ที่เกี่ยวข้องกับความเชื่อและโหราศาสตร์ได้อย่างมีวิจารณญาณ ถูกต้องตามกฎหมาย และมีจรรยาบรรณวิชาชีพ
+                      </td>
+                      <td class="px-4 py-3.5 align-top">
+                        ชิ้นงานสื่อประชาสัมพันธ์เบื้องต้น เช่น อินโฟกราฟิก หรือแผ่นพับ 1 หน้า (ร้อยละ 25) และการนำเสนอผลงานหน้าชั้นเรียนพร้อมการประเมินโดยเพื่อน (ร้อยละ 15) (สัปดาห์ที่ 11–15)
+                      </td>
+                      <td class="px-3 py-3.5 align-top text-center font-heading font-bold text-su-deep">40</td>
+                      <td class="px-3 py-3.5 align-top">
+                        <span class="font-heading font-semibold text-su-deep">7.0–8.4</span><br />
+                        (ระดับดีขึ้นไป)
+                      </td>
+                    </tr>
+                    <tr class="bg-white">
+                      <td class="px-4 py-3.5 align-top">
+                        <div class="font-heading font-semibold text-su-deep">บูรณาการ</div>
+                        PLO6 PLO8 และ PLO11
+                      </td>
+                      <td class="px-4 py-3.5 align-top">
+                        <div class="font-heading font-semibold text-su-deep">CLO1 CLO2 และ CLO3</div>
+                        ความรับผิดชอบ การมีส่วนร่วม และการสะท้อนคิดเชิงวิชาชีพ
+                      </td>
+                      <td class="px-4 py-3.5 align-top">
+                        การเข้าชั้นเรียน การมีส่วนร่วมในชั้นเรียน และบันทึกสะท้อนคิดถอดบทเรียน (สัปดาห์ที่ 1–8 และ 10–15)
+                      </td>
+                      <td class="px-3 py-3.5 align-top text-center font-heading font-bold text-su-deep">10</td>
+                      <td class="px-3 py-3.5 align-top text-slate-600">
+                        ประเมินต่อเนื่องตลอดภาคเรียน
+                      </td>
+                    </tr>
+                  </tbody>
+                  <tfoot>
+                    <tr class="bg-su-soft border-t-2 border-su-green/40 font-heading font-bold text-su-deep">
+                      <td colspan="3" class="px-4 py-3 text-right">รวมสัดส่วนการประเมินผลตลอดภาคการศึกษา</td>
+                      <td class="px-3 py-3 text-center text-su-green">100</td>
+                      <td class="px-3 py-3"></td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- 1.2 -->
+          <section id="sec-1-2" class="scroll-mt-24 space-y-4 pt-2 border-t border-su-border/70">
+            <h3 class="font-heading text-lg font-semibold text-su-green">
+              1.2 ข้อตกลงด้านการวัดผลและการรับข้อมูลป้อนกลับ
+            </h3>
+            <p class="text-slate-700 leading-8 indent-8">
+              รายวิชานี้<strong>ไม่มีการสอบข้อเขียนกลางภาคในสัปดาห์ที่ 9 และไม่มีการสอบข้อเขียนปลายภาคในสัปดาห์ที่ 16</strong> แต่ใช้การประเมินผลตามสภาพจริง (Authentic Assessment) ทั้งการประเมินระหว่างเรียนและการประเมินสรุปรวบยอดจากใบงาน การปฏิบัติจริง การผลิตสื่อ และการนำเสนอผลงาน โดยตัดสินระดับผลการเรียนตามเกณฑ์มาตรฐานของ มคอ.3 ดังนี้
+            </p>
+
+            <!-- Compact Official Grading Scale -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 print-break-avoid">
+              <div class="rounded-xl border border-su-border bg-su-soft/70 px-3.5 py-2.5 flex items-center justify-between">
+                <span class="font-heading font-bold text-su-green text-base">A</span>
+                <span class="text-sm text-slate-700">80–100 คะแนน</span>
+              </div>
+              <div class="rounded-xl border border-su-border bg-white px-3.5 py-2.5 flex items-center justify-between">
+                <span class="font-heading font-bold text-su-deep text-base">B+</span>
+                <span class="text-sm text-slate-700">75–79 คะแนน</span>
+              </div>
+              <div class="rounded-xl border border-su-border bg-white px-3.5 py-2.5 flex items-center justify-between">
+                <span class="font-heading font-bold text-su-deep text-base">B</span>
+                <span class="text-sm text-slate-700">70–74 คะแนน</span>
+              </div>
+              <div class="rounded-xl border border-su-border bg-white px-3.5 py-2.5 flex items-center justify-between">
+                <span class="font-heading font-bold text-su-deep text-base">C+</span>
+                <span class="text-sm text-slate-700">65–69 คะแนน</span>
+              </div>
+              <div class="rounded-xl border border-su-border bg-white px-3.5 py-2.5 flex items-center justify-between">
+                <span class="font-heading font-bold text-su-deep text-base">C</span>
+                <span class="text-sm text-slate-700">60–64 คะแนน</span>
+              </div>
+              <div class="rounded-xl border border-su-border bg-white px-3.5 py-2.5 flex items-center justify-between">
+                <span class="font-heading font-bold text-su-deep text-base">D+</span>
+                <span class="text-sm text-slate-700">55–59 คะแนน</span>
+              </div>
+              <div class="rounded-xl border border-su-border bg-white px-3.5 py-2.5 flex items-center justify-between">
+                <span class="font-heading font-bold text-su-deep text-base">D</span>
+                <span class="text-sm text-slate-700">50–54 คะแนน</span>
+              </div>
+              <div class="rounded-xl border border-su-gold/40 bg-su-goldSoft/60 px-3.5 py-2.5 flex items-center justify-between">
+                <span class="font-heading font-bold text-su-gold text-base">F</span>
+                <span class="text-sm text-slate-700">0–49 คะแนน</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-su-border bg-su-bg p-4 text-sm text-slate-700">
+              <strong class="font-heading text-su-deep">ช่องทางรับข้อมูลป้อนกลับ</strong> นักศึกษาจะได้รับข้อมูลป้อนกลับจากงานที่มอบหมาย ใบงาน และกิจกรรมฝึกปฏิบัติจากอาจารย์ผู้สอนระหว่างการจัดกิจกรรมในชั้นเรียน และผ่านระบบบริการการศึกษาของมหาวิทยาลัยศิลปากร (<a href="http://www.reg.su.ac.th" target="_blank" rel="noopener noreferrer" class="text-su-green underline decoration-su-gold/60 hover:text-su-deep">http://www.reg.su.ac.th</a>)
+            </div>
+          </section>
+        </article>
+
+        <!-- ==================== SECTION 2 ==================== -->
+        <article id="sec-2" class="scroll-mt-24 bg-white rounded-2xl border border-su-border shadow-sm p-6 sm:p-9 space-y-8">
+          <div class="border-b border-su-border pb-4">
+            <div class="text-xs font-heading font-semibold text-su-gold uppercase tracking-wider mb-1">ส่วนที่ 2</div>
+            <h2 class="font-heading text-xl sm:text-2xl font-bold text-su-deep">
+              2. การทำความเข้าใจสังคมไทยผ่านประเพณี วัฒนธรรม และความเชื่อในวิถีเกษตร
+            </h2>
+          </div>
+
+          <!-- 2.1 -->
+          <section id="sec-2-1" class="scroll-mt-24 space-y-4">
+            <h3 class="font-heading text-lg font-semibold text-su-green">
+              2.1 เหตุใดนักส่งเสริมการเกษตรจึงต้องเข้าใจความเชื่อและโหราศาสตร์
+            </h3>
+            <p class="text-slate-700 leading-8 indent-8">
+              เมื่อกล่าวถึงงานส่งเสริมการเกษตร คนทั่วไปมักนึกถึงภาพเจ้าหน้าที่ที่นำความรู้ด้านดิน ปุ๋ย พันธุ์พืช หรือเทคโนโลยีสมัยใหม่ลงไปอบรมให้เกษตรกรนำไปปฏิบัติ อย่างไรก็ดี หากย้อนกลับไปพิจารณาหัวใจของวิชาชีพส่งเสริมการเกษตรจะพบว่างานส่งเสริมไม่ใช่การสั่งการหรือยัดเยียดข้อมูลทางวิทยาศาสตร์เพียงด้านเดียว แต่เป็นกระบวนการเรียนรู้ร่วมกันเพื่อช่วยให้เกษตรกรเกิดการเปลี่ยนแปลงด้านความรู้ ทัศนคติ และทักษะ จนสามารถตัดสินใจจัดการฟาร์มและพึ่งพาตนเองได้ ภายใต้ความสมัครใจและความสอดคล้องกับวิถีชีวิต ศรัทธา ตลอดจนประเพณีวัฒนธรรมของแต่ละท้องถิ่น (ประสิทธิ์ มะหะหมัด, 2557)
+            </p>
+            <p class="text-slate-700 leading-8 indent-8">
+              ข้อเท็จจริงภาคสนามจำนวนมากสะท้อนให้เห็นว่า นวัตกรรมทางการเกษตรที่ผ่านการทดลองในสถานีวิจัยว่าให้ผลผลิตสูงอาจไม่ได้รับการยอมรับจากเกษตรกรเสมอไป ปรากฏการณ์นี้อธิบายได้อย่างชัดเจนด้วย<strong>ทฤษฎีการแพร่กระจายนวัตกรรม (Diffusion of Innovations)</strong> ของ Everett M. Rogers (2003) ซึ่งระบุคุณลักษณะสำคัญประการหนึ่งที่มีผลต่อการตัดสินใจยอมรับนวัตกรรม คือ <strong>ความเข้ากันได้ (Compatibility)</strong> หมายถึงระดับที่นวัตกรรมนั้นสอดคล้องกับค่านิยม ประสบการณ์เดิม บรรทัดฐานทางสังคม และชุดความเชื่อของเกษตรกรในชุมชนนั้น หากนักส่งเสริมการเกษตรมองข้ามความเชื่อท้องถิ่นหรือเข้าไปสื่อสารด้วยท่าทีที่ขัดแย้งกับระบบคุณค่าของชาวบ้าน แม้คำแนะนำนั้นจะถูกต้องตามหลักวิชาการเพียงใด ก็มักเกิดแรงต้านทางความรู้สึกและทำให้การถ่ายทอดเทคโนโลยีไม่บรรลุผล
+            </p>
+            <blockquote class="rounded-r-xl border-l-4 border-su-gold bg-su-goldSoft/65 px-5 py-4 text-sm sm:text-base text-su-deep print-break-avoid">
+              <strong class="font-heading block mb-1 text-su-gold">สาระสำคัญตามทฤษฎีของ Rogers (2003)</strong>
+              ความเข้ากันได้ทางวัฒนธรรม (Compatibility) คือเงื่อนไขสำคัญที่เชื่อมช่องว่างระหว่างองค์ความรู้ทางวิทยาศาสตร์กับโลกทัศน์ของเกษตรกร การเข้าใจชุดความเชื่อท้องถิ่นจึงเป็นพื้นฐานที่ทำให้นวัตกรรมเกษตรได้รับการเปิดรับอย่างแท้จริง
+            </blockquote>
+          </section>
+
+          <!-- 2.2 -->
+          <section id="sec-2-2" class="scroll-mt-24 space-y-5 pt-4 border-t border-su-border/70">
+            <h3 class="font-heading text-lg font-semibold text-su-green">
+              2.2 ความสัมพันธ์ระหว่างวัฒนธรรม ความเชื่อ ประเพณี และพิธีกรรมในสังคมเกษตรไทย
+            </h3>
+            <p class="text-slate-700 leading-8 indent-8">
+              การลงพื้นที่ศึกษาชุมชนเกษตรกรรมอย่างเข้าใจจำเป็นต้องแยกแยะและมองเห็นความเชื่อมโยงของคำสำคัญทางสังคมศาสตร์และมานุษยวิทยาสี่คำ ได้แก่ วัฒนธรรม ความเชื่อ ประเพณี และพิธีกรรม เพื่อให้สามารถวิเคราะห์ปรากฏการณ์ในชุมชนได้อย่างเป็นระบบ
+            </p>
+
+            <!-- 4 Key Concepts Editorial Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 print-break-avoid">
+              <div class="rounded-xl border border-su-border bg-su-bg/80 p-4">
+                <div class="font-heading font-semibold text-su-green mb-1">1. วัฒนธรรม (Culture)</div>
+                <p class="text-sm text-slate-700 leading-7">
+                  วิถีชีวิตทั้งหมดที่สมาชิกในสังคมสร้างสรรค์ เรียนรู้ และถ่ายทอดสืบต่อกันมา ครอบคลุมทั้งสิ่งที่จับต้องได้ เช่น เครื่องมือทำนา ยุ้งข้าว และสิ่งที่จับต้องไม่ได้ เช่น ภาษา ค่านิยม ขนบธรรมเนียม และโลกทัศน์ โดยทำหน้าที่เสมือนข้อตกลงร่วมของชุมชนในการกำกับพฤติกรรมและสร้างความกลมเกลียว (อมรา พงศาพิชญ์, 2547)
+                </p>
+              </div>
+              <div class="rounded-xl border border-su-border bg-su-bg/80 p-4">
+                <div class="font-heading font-semibold text-su-green mb-1">2. ความเชื่อ (Belief)</div>
+                <p class="text-sm text-slate-700 leading-7">
+                  การยึดถือหรือยอมรับว่าสิ่งใดสิ่งหนึ่งมีอยู่จริงหรือมีผลต่อชีวิต แม้บางเรื่องไม่สามารถพิสูจน์ด้วยเครื่องมือทางวิทยาศาสตร์ได้ เช่น ความเชื่อเรื่องขวัญ พลังอำนาจของสิ่งศักดิ์สิทธิ์ ฤกษ์ยาม หรือกฎแห่งกรรม ซึ่งทำหน้าที่เป็นฐานคิดที่หล่อหลอมทัศนคติและการตัดสินใจของเกษตรกร
+                </p>
+              </div>
+              <div class="rounded-xl border border-su-border bg-su-bg/80 p-4">
+                <div class="font-heading font-semibold text-su-green mb-1">3. ประเพณี (Tradition)</div>
+                <p class="text-sm text-slate-700 leading-7">
+                  แบบแผนการปฏิบัติของชุมชนที่ก่อตัวขึ้นเมื่อความเชื่อถูกยึดถือและสืบทอดต่อกันมาหลายชั่วอายุคนจนกลายเป็นวิถีร่วมของท้องถิ่น เช่น ประเพณีลงแขกเกี่ยวข้าว ประเพณีบุญบั้งไฟ หรือประเพณีทำขวัญข้าว
+                </p>
+              </div>
+              <div class="rounded-xl border border-su-border bg-su-bg/80 p-4">
+                <div class="font-heading font-semibold text-su-green mb-1">4. พิธีกรรม (Ritual)</div>
+                <p class="text-sm text-slate-700 leading-7">
+                  รูปแบบการแสดงออกเชิงสัญลักษณ์ที่มีขั้นตอนและองค์ประกอบเฉพาะ เพื่อแปลงความเชื่ออันเป็นนามธรรมให้ปรากฏเป็นรูปธรรมที่จับต้องได้และปฏิบัติร่วมกันได้ในชุมชน (กาญจนา แก้วเทพ, 2552)
+                </p>
+              </div>
+            </div>
+
+            <p class="text-slate-700 leading-8 indent-8">
+              ลักษณะเด่นประการหนึ่งของสังคมเกษตรกรรมไทยคือ<strong>การหลอมรวมความเชื่อหลายกระแสเข้าด้วยกันอย่างกลมกลืน (Religious Syncretism)</strong> แทนที่จะแยกขาดจากกันอย่างเด็ดขาด ระบบความเชื่อในวิถีเกษตรไทยประกอบด้วยสามกระแสหลักที่เกื้อหนุนกัน ได้แก่ ความเชื่อดั้งเดิมเรื่องผีและจิตวิญญาณธรรมชาติ (Animism) อิทธิพลจากศาสนาพราหมณ์-ฮินดูและคติโหราศาสตร์ และพระพุทธศาสนา ดังจะเห็นได้จากการนิมนต์พระสงฆ์มาร่วมเจริญพระพุทธมนต์ในพิธีทำบุญกลางบ้านหรือทำบุญลานข้าวควบคู่ไปกับการเซ่นไหว้เจ้าที่ในท้องถิ่น ดังแสดงในแผนภาพที่ 1
+            </p>
+
+            <!-- SVG Diagram 1: Religious Syncretism -->
+            <figure class="rounded-xl border border-su-border bg-white p-4 sm:p-6 print-break-avoid">
+              <figcaption class="font-heading font-semibold text-sm sm:text-base text-su-deep mb-4 pb-2 border-b border-su-border/70">
+                แผนภาพที่ 1 การหลอมรวม 3 กระแสความเชื่อในวิถีเกษตรไทย (Religious Syncretism)
+              </figcaption>
+              <svg viewBox="0 0 880 430" class="w-full h-auto" role="img" aria-labelledby="svg1-title svg1-desc" xmlns="http://www.w3.org/2000/svg">
+                <title id="svg1-title">แผนภาพแสดงการหลอมรวม 3 กระแสความเชื่อในวิถีเกษตรไทย</title>
+                <desc id="svg1-desc">แผนภาพเวนน์แสดงการผสานกันระหว่างความเชื่อดั้งเดิมเรื่องผีและจิตวิญญาณธรรมชาติ ศาสนาพราหมณ์-ฮินดูและคติโหราศาสตร์ และพระพุทธศาสนา จนเกิดเป็นวิถีความเชื่อเกษตรกรไทย</desc>
+
+                <!-- Background panel for Venn -->
+                <rect x="8" y="10" width="376" height="410" rx="14" fill="#f8faf9" stroke="#d6e2dc" stroke-width="1.2" />
+
+                <!-- Circle 3: Buddhism (Top) -->
+                <circle cx="196" cy="146" r="96" fill="#1b4d3e" fill-opacity="0.13" stroke="#1b4d3e" stroke-width="2" />
+                <!-- Circle 1: Animism (Bottom-Left) -->
+                <circle cx="136" cy="256" r="96" fill="#9a7632" fill-opacity="0.16" stroke="#9a7632" stroke-width="2" />
+                <!-- Circle 2: Brahmanism & Astrology (Bottom-Right) -->
+                <circle cx="256" cy="256" r="96" fill="#2d6a58" fill-opacity="0.16" stroke="#2d6a58" stroke-width="2" />
+
+                <!-- Labels inside Venn non-overlapping zones -->
+                <circle cx="196" cy="84" r="13" fill="#1b4d3e" />
+                <text x="196" y="89" text-anchor="middle" font-family="Prompt, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3</text>
+                <text x="196" y="116" text-anchor="middle" font-family="Prompt, sans-serif" font-size="14" font-weight="600" fill="#13382d">พระพุทธศาสนา</text>
+                <text x="196" y="135" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="12" fill="#334155">จริยธรรมและบุญกุศล</text>
+
+                <circle cx="88" cy="252" r="13" fill="#9a7632" />
+                <text x="88" y="257" text-anchor="middle" font-family="Prompt, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+                <text x="108" y="284" text-anchor="middle" font-family="Prompt, sans-serif" font-size="13" font-weight="600" fill="#785a22">ผีและจิตวิญญาณ</text>
+                <text x="108" y="303" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="12" fill="#475569">ธรรมชาติ (Animism)</text>
+
+                <circle cx="304" cy="252" r="13" fill="#2d6a58" />
+                <text x="304" y="257" text-anchor="middle" font-family="Prompt, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2</text>
+                <text x="282" y="284" text-anchor="middle" font-family="Prompt, sans-serif" font-size="13" font-weight="600" fill="#13382d">พราหมณ์-ฮินดู</text>
+                <text x="282" y="303" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="12" fill="#475569">และโหราศาสตร์</text>
+
+                <!-- Center Intersection Pill -->
+                <rect x="134" y="191" width="124" height="48" rx="10" fill="#1b4d3e" stroke="#f8f3e8" stroke-width="2" />
+                <text x="196" y="212" text-anchor="middle" font-family="Prompt, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">วิถีความเชื่อ</text>
+                <text x="196" y="229" text-anchor="middle" font-family="Prompt, sans-serif" font-size="12.5" font-weight="600" fill="#f5e6c8">เกษตรกรไทย</text>
+
+                <!-- Bottom Venn Caption -->
+                <text x="196" y="394" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="13" fill="#475569">หลอมรวมเกื้อหนุนกันอย่างกลมกลืนในวิถีชีวิตชุมชน</text>
+
+                <!-- Right Side Structured Explanation Cards -->
+                <!-- Card 1 -->
+                <rect x="404" y="18" width="468" height="122" rx="12" fill="#ffffff" stroke="#d6e2dc" stroke-width="1.3" />
+                <rect x="404" y="18" width="7" height="122" rx="3" fill="#9a7632" />
+                <circle cx="434" cy="46" r="13" fill="#9a7632" />
+                <text x="434" y="51" text-anchor="middle" font-family="Prompt, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">1</text>
+                <text x="458" y="51" font-family="Prompt, sans-serif" font-size="15" font-weight="600" fill="#13382d">ความเชื่อดั้งเดิมเรื่องผีและจิตวิญญาณธรรมชาติ (Animism)</text>
+                <text x="424" y="79" font-family="Sarabun, sans-serif" font-size="14" fill="#334155">มองว่าผืนดิน ต้นน้ำ ฝาย และต้นข้าวต่างมีจิตวิญญาณดูแลรักษา</text>
+                <text x="424" y="101" font-family="Sarabun, sans-serif" font-size="14" fill="#334155">ตัวอย่างสำคัญ ได้แก่ พระแม่โพสพ พระแม่ธรณี ผีตาแฮก และผีขุนน้ำ</text>
+                <text x="424" y="123" font-family="Sarabun, sans-serif" font-size="13" fill="#785a22">บทบาทหลัก สร้างความอ่อนน้อมเคารพธรรมชาติและการดูแลทรัพยากรร่วมกัน</text>
+
+                <!-- Card 2 -->
+                <rect x="404" y="155" width="468" height="122" rx="12" fill="#ffffff" stroke="#d6e2dc" stroke-width="1.3" />
+                <rect x="404" y="155" width="7" height="122" rx="3" fill="#2d6a58" />
+                <circle cx="434" cy="183" r="13" fill="#2d6a58" />
+                <text x="434" y="188" text-anchor="middle" font-family="Prompt, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">2</text>
+                <text x="458" y="188" font-family="Prompt, sans-serif" font-size="15" font-weight="600" fill="#13382d">อิทธิพลศาสนาพราหมณ์-ฮินดู และคติโหราศาสตร์</text>
+                <text x="424" y="216" font-family="Sarabun, sans-serif" font-size="14" fill="#334155">จัดวางระบบปฏิทินจันทรคติและการคำนวณฤกษ์ยามมงคลในการเริ่มเพาะปลูก</text>
+                <text x="424" y="238" font-family="Sarabun, sans-serif" font-size="14" fill="#334155">ตัวอย่างสำคัญ ได้แก่ พระราชพิธีพืชมงคลจรดพระนังคัลแรกนาขวัญ</text>
+                <text x="424" y="260" font-family="Sarabun, sans-serif" font-size="13" fill="#1b4d3e">บทบาทหลัก กำหนดจังหวะเวลาเริ่มต้นฤดูผลิตและเสริมขวัญกำลังใจ</text>
+
+                <!-- Card 3 -->
+                <rect x="404" y="292" width="468" height="122" rx="12" fill="#ffffff" stroke="#d6e2dc" stroke-width="1.3" />
+                <rect x="404" y="292" width="7" height="122" rx="3" fill="#1b4d3e" />
+                <circle cx="434" cy="320" r="13" fill="#1b4d3e" />
+                <text x="434" y="325" text-anchor="middle" font-family="Prompt, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">3</text>
+                <text x="458" y="325" font-family="Prompt, sans-serif" font-size="15" font-weight="600" fill="#13382d">พระพุทธศาสนา</text>
+                <text x="424" y="353" font-family="Sarabun, sans-serif" font-size="14" fill="#334155">เติมเต็มมิติจริยธรรม ความกตัญญู การทำบุญอุทิศส่วนกุศล และการแบ่งปัน</text>
+                <text x="424" y="375" font-family="Sarabun, sans-serif" font-size="14" fill="#334155">ตัวอย่างสำคัญ ได้แก่ การนิมนต์พระสงฆ์เจริญพระพุทธมนต์ในพิธีทำบุญกลางบ้าน</text>
+                <text x="424" y="397" font-family="Sarabun, sans-serif" font-size="13" fill="#1b4d3e">และทำบุญลานข้าว ควบคู่ไปกับการเซ่นไหว้เจ้าที่ในท้องถิ่น</text>
+              </svg>
+            </figure>
+
+            <p class="text-slate-700 leading-8 indent-8">
+              หากพิจารณาในเชิงจิตวิทยาว่าเหตุใดเกษตรกรจำนวนมากจึงยังคงผูกพันกับความเชื่อ พิธีกรรม และฤกษ์ยามแม้โลกจะเข้าสู่ยุคเกษตรสมัยใหม่แล้วก็ตาม Stuart A. Vyse (2013) ได้อธิบายไว้ในงานศึกษาเรื่อง <em>Believing in Magic: The Psychology of Superstition</em> ว่า ความเชื่อเรื่องโชคลางหรือฤกษ์ยามมิใช่ความผิดปกติทางความคิด แต่เป็นกลไกการปรับตัวตามธรรมชาติของมนุษย์เมื่อต้องเผชิญกับสถานการณ์ที่มี<strong>ความไม่แน่นอนสูง (Uncertainty)</strong> และมีตัวแปรสำคัญที่<strong>อยู่นอกเหนือการควบคุม (Lack of Control)</strong> อาชีพเกษตรกรรมต้องฝากความหวังไว้กับลมฟ้าอากาศ ปริมาณน้ำฝน โรคและแมลงศัตรูพืช รวมถึงความผันผวนของราคาตลาด การดูฤกษ์ลงแปลงหรือการประกอบพิธีกรรมก่อนเพาะปลูกจึงทำหน้าที่ลดความวิตกกังวล สร้างความมั่นคงทางจิตใจ และเติมความเชื่อมั่นให้เกษตรกรกล้าตัดสินใจลงทุนลงแรงในแต่ละฤดูการผลิต
+            </p>
+          </section>
+
+          <!-- 2.3 -->
+          <section id="sec-2-3" class="scroll-mt-24 space-y-5 pt-4 border-t border-su-border/70">
+            <h3 class="font-heading text-lg font-semibold text-su-green">
+              2.3 มุมมองการสื่อสารแบบส่งผ่านสารและมุมมองเชิงพิธีกรรม
+            </h3>
+            <p class="text-slate-700 leading-8 indent-8">
+              ในศาสตร์ด้านนิเทศศาสตร์และการสื่อสารเพื่อการพัฒนา James W. Carey (1989) และงานศึกษาของกาญจนา แก้วเทพ (2552) ได้ชวนให้เรามองการสื่อสารผ่านสองกรอบคิดที่แตกต่างแต่เกื้อกูลกัน คือ <strong>มุมมองการส่งผ่านสาร (Transmission View)</strong> และ<strong>มุมมองเชิงพิธีกรรม (Ritual View)</strong>
+            </p>
+            <p class="text-slate-700 leading-8 indent-8">
+              มุมมองการส่งผ่านสารมองว่าการสื่อสารคือการส่งข้อมูล คำแนะนำ หรือเทคโนโลยีจากผู้ส่งสารไปยังผู้รับสารเพื่อโน้มน้าวหรือปรับเปลี่ยนพฤติกรรม เช่น การแจกแผ่นพับคำแนะนำการใช้ปุ๋ย การประกาศเตือนการระบาดของแมลงศัตรูพืช หรือการบรรยายวิธีใช้สารชีวภัณฑ์ รูปแบบนี้มักมีทิศทางจากผู้เชี่ยวชาญสู่เกษตรกรและเน้นความถูกต้องแม่นยำของข้อมูลเป็นหลัก ในขณะที่มุมมองเชิงพิธีกรรมมองว่าการสื่อสารคือกระบวนการสร้างและธำรงไว้ซึ่งความหมายร่วมกัน ค่านิยม และความเป็นน้ำหนึ่งใจเดียวกันของชุมชน เช่น การร่วมงานทำขวัญข้าว งานบุญบั้งไฟ การเลี้ยงผีฝาย หรือการนั่งพูดคุยแลกเปลี่ยนกันในวงน้ำชาและสภากาแฟของหมู่บ้าน
+            </p>
+
+            <!-- SVG Diagram 2: Transmission View vs Ritual View -->
+            <figure class="rounded-xl border border-su-border bg-white p-4 sm:p-6 print-break-avoid">
+              <figcaption class="font-heading font-semibold text-sm sm:text-base text-su-deep mb-4 pb-2 border-b border-su-border/70">
+                แผนภาพที่ 2 เปรียบเทียบมุมมองการสื่อสารแบบส่งผ่านสารกับมุมมองเชิงพิธีกรรม (Carey, 1989; กาญจนา แก้วเทพ, 2552)
+              </figcaption>
+              <svg viewBox="0 0 880 430" class="w-full h-auto" role="img" aria-labelledby="svg2-title svg2-desc" xmlns="http://www.w3.org/2000/svg">
+                <title id="svg2-title">แผนภาพเปรียบเทียบมุมมองการสื่อสารแบบส่งผ่านสารและมุมมองเชิงพิธีกรรม</title>
+                <desc id="svg2-desc">แสดงความแตกต่างระหว่างมุมมองการส่งผ่านสารแบบทิศทางเดียวจากผู้เชี่ยวชาญสู่เกษตรกร กับมุมมองเชิงพิธีกรรมที่สร้างความหมายร่วมและความไว้วางใจในชุมชน พร้อมข้อสรุปการผสานทั้งสองแนวทางในงานส่งเสริมการเกษตร</desc>
+
+                <defs>
+                  <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b4d3e" />
+                  </marker>
+                  <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#9a7632" />
+                  </marker>
+                </defs>
+
+                <!-- TOP PANEL: TRANSMISSION VIEW -->
+                <rect x="10" y="10" width="860" height="162" rx="14" fill="#f8faf9" stroke="#d6e2dc" stroke-width="1.4" />
+                <rect x="10" y="10" width="860" height="36" rx="14" fill="#edf4f0" />
+                <rect x="10" y="34" width="860" height="12" fill="#edf4f0" />
+                <text x="28" y="33" font-family="Prompt, sans-serif" font-size="14.5" font-weight="600" fill="#13382d">1. มุมมองการส่งผ่านสาร (Transmission View) — เน้นความถูกต้องของข้อมูลและทิศทางจากผู้เชี่ยวชาญสู่เกษตรกร</text>
+
+                <!-- Box 1: Sender -->
+                <rect x="34" y="66" width="188" height="82" rx="10" fill="#ffffff" stroke="#1b4d3e" stroke-width="1.6" />
+                <text x="128" y="96" text-anchor="middle" font-family="Prompt, sans-serif" font-size="14" font-weight="600" fill="#13382d">ผู้ส่งสาร / ผู้เชี่ยวชาญ</text>
+                <text x="128" y="117" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="13" fill="#475569">นักส่งเสริมการเกษตร</text>
+                <text x="128" y="135" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="12.5" fill="#64748b">หน่วยงานวิชาการ</text>
+
+                <!-- Arrow 1 -->
+                <line x1="228" y1="107" x2="342" y2="107" stroke="#1b4d3e" stroke-width="2.2" marker-end="url(#arrow-green)" />
+                <text x="284" y="95" text-anchor="middle" font-family="Prompt, sans-serif" font-size="12" font-weight="500" fill="#1b4d3e">ส่งสารทางเดียว</text>
+                <text x="284" y="128" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="12" fill="#475569">แผ่นพับ เตือนภัย บรรยาย</text>
+
+                <!-- Box 2: Receiver -->
+                <rect x="350" y="66" width="188" height="82" rx="10" fill="#ffffff" stroke="#1b4d3e" stroke-width="1.6" />
+                <text x="444" y="96" text-anchor="middle" font-family="Prompt, sans-serif" font-size="14" font-weight="600" fill="#13382d">ผู้รับสาร</text>
+                <text x="444" y="117" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="13" fill="#475569">เกษตรกรและกลุ่มผู้ผลิต</text>
+                <text x="444" y="135" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="12.5" fill="#64748b">รับข้อมูลคำแนะนำทางเทคนิค</text>
+
+                <!-- Arrow 2 -->
+                <line x1="544" y1="107" x2="614" y2="107" stroke="#1b4d3e" stroke-width="2.2" marker-end="url(#arrow-green)" />
+
+                <!-- Box 3: Goal -->
+                <rect x="622" y="66" width="224" height="82" rx="10" fill="#1b4d3e" />
+                <text x="734" y="94" text-anchor="middle" font-family="Prompt, sans-serif" font-size="13.5" font-weight="600" fill="#f5e6c8">เป้าหมายหลัก</text>
+                <text x="734" y="116" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="13.5" fill="#ffffff">ถ่ายทอดความรู้และเทคโนโลยี</text>
+                <text x="734" y="135" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="13" fill="#e2e8f0">เพื่อโน้มน้าวปรับเปลี่ยนพฤติกรรม</text>
+
+                <!-- BOTTOM PANEL: RITUAL VIEW -->
+                <rect x="10" y="188" width="860" height="174" rx="14" fill="#fffdf9" stroke="#e4d6b8" stroke-width="1.4" />
+                <rect x="10" y="188" width="860" height="36" rx="14" fill="#f8f3e8" />
+                <rect x="10" y="212" width="860" height="12" fill="#f8f3e8" />
+                <text x="28" y="211" font-family="Prompt, sans-serif" font-size="14.5" font-weight="600" fill="#785a22">2. มุมมองเชิงพิธีกรรม (Ritual View) — เน้นการมีส่วนร่วม การสร้างความหมายร่วมกัน และความไว้วางใจ</text>
+
+                <!-- Circular Shared Meaning Diagram -->
+                <ellipse cx="290" cy="292" rx="224" ry="52" fill="none" stroke="#9a7632" stroke-width="1.6" stroke-dasharray="6 5" />
+
+                <!-- Left Node: Extension Officer -->
+                <rect x="34" y="258" width="166" height="68" rx="10" fill="#ffffff" stroke="#9a7632" stroke-width="1.6" />
+                <text x="117" y="287" text-anchor="middle" font-family="Prompt, sans-serif" font-size="13.5" font-weight="600" fill="#13382d">นักส่งเสริมการเกษตร</text>
+                <text x="117" y="308" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="12.5" fill="#475569">ร่วมเรียนรู้และให้เกียรติวัฒนธรรม</text>
+
+                <!-- Center Core: Shared Meaning -->
+                <rect x="218" y="260" width="144" height="64" rx="32" fill="#f8f3e8" stroke="#9a7632" stroke-width="1.8" />
+                <text x="290" y="288" text-anchor="middle" font-family="Prompt, sans-serif" font-size="13" font-weight="700" fill="#785a22">ความหมายร่วม</text>
+                <text x="290" y="307" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="12.5" fill="#334155">และค่านิยมชุมชน</text>
+
+                <!-- Bidirectional Arrows -->
+                <line x1="201" y1="292" x2="215" y2="292" stroke="#9a7632" stroke-width="2" />
+                <line x1="365" y1="292" x2="379" y2="292" stroke="#9a7632" stroke-width="2" />
+
+                <!-- Right Node: Community -->
+                <rect x="380" y="258" width="170" height="68" rx="10" fill="#ffffff" stroke="#9a7632" stroke-width="1.6" />
+                <text x="465" y="287" text-anchor="middle" font-family="Prompt, sans-serif" font-size="13.5" font-weight="600" fill="#13382d">เกษตรกรและชุมชน</text>
+                <text x="465" y="308" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="12.5" fill="#475569">ทำขวัญข้าว บุญบั้งไฟ สภากาแฟ</text>
+
+                <!-- Arrow to Ritual Goal -->
+                <line x1="556" y1="292" x2="614" y2="292" stroke="#9a7632" stroke-width="2.2" marker-end="url(#arrow-gold)" />
+
+                <!-- Ritual Goal Box -->
+                <rect x="622" y="250" width="224" height="84" rx="10" fill="#9a7632" />
+                <text x="734" y="278" text-anchor="middle" font-family="Prompt, sans-serif" font-size="13.5" font-weight="600" fill="#fffdf9">เป้าหมายหลัก</text>
+                <text x="734" y="300" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="13.5" fill="#ffffff">สร้างความผูกพันและความไว้วางใจ</text>
+                <text x="734" y="319" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="13" fill="#fef3c7">นำไปสู่ความร่วมมืออย่างยั่งยืน</text>
+
+                <!-- Bottom Synthesis Strip -->
+                <rect x="10" y="376" width="860" height="44" rx="10" fill="#13382d" />
+                <text x="440" y="403" text-anchor="middle" font-family="Prompt, sans-serif" font-size="13.5" font-weight="500" fill="#ffffff">
+                  แนวทางของนักส่งเสริมการเกษตร: ผสาน “ข้อมูลที่ถูกต้องแม่นยำ” (ส่งผ่านสาร) เข้ากับ “ความไว้วางใจ” (เชิงพิธีกรรม)
+                </text>
+              </svg>
+            </figure>
+
+            <p class="text-slate-700 leading-8 indent-8">
+              สำหรับนักส่งเสริมการเกษตร ทั้งสองมุมมองล้วนมีความจำเป็น การให้ความรู้ทางเทคนิคที่ถูกต้องยังคงต้องอาศัยการส่งผ่านสารที่ชัดเจน แต่หากขาดความเข้าใจการสื่อสารในมิติพิธีกรรม นักส่งเสริมก็อาจสื่อสารได้เพียง “ข้อมูล” แต่ไม่อาจเข้าถึง “ความไว้วางใจ” ของคนในชุมชนได้ ดังนั้น การเข้าไปเรียนรู้และให้เกียรติพื้นที่ทางวัฒนธรรมของเกษตรกรจึงเป็นจุดเริ่มต้นสำคัญที่จะทำให้การถ่ายทอดความรู้ทางวิชาการได้รับความร่วมมืออย่างแท้จริง
+            </p>
+          </section>
+
+          <!-- 2.4 -->
+          <section id="sec-2-4" class="scroll-mt-24 space-y-4 pt-4 border-t border-su-border/70">
+            <h3 class="font-heading text-lg font-semibold text-su-green">
+              2.4 หน้าที่ทางสังคมและภูมิปัญญานิเวศวิทยาในประเพณีเกษตรไทย
+            </h3>
+            <p class="text-slate-700 leading-8 indent-8">
+              เมื่อพิจารณาประเพณีและความเชื่อทางการเกษตรของไทยอย่างพินิจพิเคราะห์ จะพบว่าภายใต้สัญลักษณ์และพิธีกรรมที่ดูเป็นเรื่องเหนือธรรมชาตินั้น มักแฝงไว้ด้วยภูมิปัญญาการจัดการทรัพยากรและระบบนิเวศที่สอดคล้องกับรอบการผลิตตลอดทั้งปี (เสฐียรโกเศศ, 2531; ดุษฎี ทายตะคุ, 2560; กิตติศักดิ์ ธีรเวชเจริญชัย, 2561) ดังสรุปความเชื่อมโยงในตารางที่ 2
+            </p>
+
+            <!-- Table 2 -->
+            <div class="pt-2 print-break-avoid">
+              <div class="text-sm font-heading font-semibold text-su-deep mb-2">
+                ตารางที่ 2 ตัวอย่างประเพณีความเชื่อทางการเกษตร หน้าที่ทางสังคม ภูมิปัญญาแฝง และแนวทางเชื่อมโยงงานส่งเสริมการเกษตร
+              </div>
+              <div class="overflow-x-auto rounded-xl border border-su-border">
+                <table class="w-full min-w-[720px] text-sm text-left border-collapse">
+                  <thead>
+                    <tr class="bg-su-green text-white font-heading text-xs sm:text-sm">
+                      <th scope="col" class="px-4 py-3 font-semibold w-[13%]">ช่วงรอบการผลิต</th>
+                      <th scope="col" class="px-4 py-3 font-semibold w-[20%]">ตัวอย่างประเพณีและความเชื่อ</th>
+                      <th scope="col" class="px-4 py-3 font-semibold w-[21%]">หน้าที่ทางจิตใจและสังคม</th>
+                      <th scope="col" class="px-4 py-3 font-semibold w-[22%]">ภูมิปัญญาและนิเวศวิทยาที่ซ่อนอยู่</th>
+                      <th scope="col" class="px-4 py-3 font-semibold w-[24%]">แนวทางเชื่อมโยงของนักส่งเสริมการเกษตร</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-su-border text-slate-700">
+                    <tr class="bg-white">
+                      <td class="px-4 py-3.5 align-top font-heading font-semibold text-su-green">ก่อนเพาะปลูก</td>
+                      <td class="px-4 py-3.5 align-top">
+                        พระราชพิธีแรกนาขวัญ พิธีแฮกนาและเลี้ยงผีตาแฮก บุญบั้งไฟ และประเพณีแห่นางแมว
+                      </td>
+                      <td class="px-4 py-3.5 align-top">
+                        สร้างขวัญกำลังใจก่อนเปิดฤดูการผลิต ผ่อนคลายความเครียดยามฝนแล้ง และรวมพลังความสามัคคีในชุมชน
+                      </td>
+                      <td class="px-4 py-3.5 align-top">
+                        การกำหนดจังหวะเตรียมดินให้สอดรับกับฤดูมรสุม และการคัดเลือกเมล็ดพันธุ์ที่ดีไว้เริ่มต้นเพาะปลูก
+                      </td>
+                      <td class="px-4 py-3.5 align-top">
+                        ใช้โอกาสในงานประเพณีชุมชนเป็นพื้นที่สื่อสารเรื่องพันธุ์พืชรับรอง การตรวจวิเคราะห์ดิน และการพยากรณ์อากาศควบคู่กัน
+                      </td>
+                    </tr>
+                    <tr class="bg-su-bg/60">
+                      <td class="px-4 py-3.5 align-top font-heading font-semibold text-su-green">ระหว่างเพาะปลูก</td>
+                      <td class="px-4 py-3.5 align-top">
+                        พิธีทำขวัญข้าวระยะข้าวตั้งท้อง พิธีเลี้ยงผีขุนน้ำและผีฝายในภาคเหนือ และการไหว้เจ้าที่สวนผลไม้
+                      </td>
+                      <td class="px-4 py-3.5 align-top">
+                        สร้างความผูกพันและความใส่ใจต่อพืชผล ตลอดจนสร้างกติกาทางสังคมร่วมกันในการดูแลป่าต้นน้ำและแหล่งน้ำ
+                      </td>
+                      <td class="px-4 py-3.5 align-top">
+                        กระตุ้นให้เกษตรกรลงเดินสำรวจแปลงในช่วงวิกฤตของพืช และสร้างระบบการดูแลรักษาเหมืองฝายอย่างมีส่วนร่วม
+                      </td>
+                      <td class="px-4 py-3.5 align-top">
+                        สอดแทรกความรู้เรื่องการจัดการธาตุอาหารระยะพืชตั้งท้องหรือติดผล การเฝ้าระวังศัตรูพืชแบบผสมผสาน (IPM) และการบริหารจัดการน้ำ
+                      </td>
+                    </tr>
+                    <tr class="bg-white">
+                      <td class="px-4 py-3.5 align-top font-heading font-semibold text-su-green">หลังเก็บเกี่ยว</td>
+                      <td class="px-4 py-3.5 align-top">
+                        พิธีสู่ขวัญข้าว บุญคูณลาน บุญข้าวจี่ และการขอขมาแม่โพสพก่อนนำข้าวขึ้นยุ้ง
+                      </td>
+                      <td class="px-4 py-3.5 align-top">
+                        ปลูกฝังความกตัญญูต่อธรรมชาติและเพื่อนบ้านผู้ร่วมลงแขก สร้างความภาคภูมิใจในอาชีพและการแบ่งปันผลผลิต
+                      </td>
+                      <td class="px-4 py-3.5 align-top">
+                        การจัดการหลังการเก็บเกี่ยว การตากลดความชื้น และการคัดแยกเก็บรักษาเมล็ดพันธุ์อย่างเป็นระบบสำหรับฤดูถัดไป
+                      </td>
+                      <td class="px-4 py-3.5 align-top">
+                        ส่งเสริมเทคโนโลยีลดความสูญเสียหลังการเก็บเกี่ยว และการนำเรื่องเล่าทางวัฒนธรรมมาสร้างมูลค่าเพิ่มให้สินค้าเกษตรชุมชน
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2.5 -->
+          <section id="sec-2-5" class="scroll-mt-24 space-y-5 pt-4 border-t border-su-border/70">
+            <h3 class="font-heading text-lg font-semibold text-su-green">
+              2.5 ท่าทีทางวิชาชีพของนักส่งเสริมการเกษตรเมื่อเผชิญความเชื่อท้องถิ่น
+            </h3>
+            <p class="text-slate-700 leading-8 indent-8">
+              ในการทำงานร่วมกับเกษตรกรต่างช่วงวัยและต่างภูมิหลัง นักส่งเสริมการเกษตรพึงระมัดระวัง<strong>อคติแบบชาติพันธุ์นิยม (Ethnocentrism)</strong> ซึ่งหมายถึงการนำกรอบคิดหรือมาตรฐานของตนเองไปตัดสินความเชื่อของผู้อื่นว่าล้าหลังหรือไร้เหตุผล แต่ควรฝึกใช้มุมมอง<strong>สัมพัทธนิยมทางวัฒนธรรม (Cultural Relativism)</strong> ที่ตั้งต้นจากการทำความเข้าใจเหตุผลและหน้าที่ของความเชื่อนั้นภายใต้บริบทชีวิตจริงของชาวบ้าน (DeVito, 2019)
+            </p>
+
+            <!-- Comparison Box: Ethnocentrism vs Cultural Relativism -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 print-break-avoid">
+              <div class="rounded-xl border border-slate-300 bg-slate-50 p-5">
+                <div class="text-xs font-heading font-semibold text-slate-500 uppercase tracking-wider mb-1">ท่าทีที่ควรระมัดระวัง</div>
+                <div class="font-heading font-bold text-slate-800 text-base mb-2">ชาติพันธุ์นิยม (Ethnocentrism)</div>
+                <p class="text-sm text-slate-700 leading-7">
+                  ยึดมาตรฐานหรือกรอบคิดของตนเองเป็นศูนย์กลาง ตัดสินความเชื่อท้องถิ่นว่าล้าหลังหรือไร้เหตุผล มักสื่อสารในลักษณะตำหนิหรือสั่งการ ทำให้เกษตรกรรู้สึกถูกดูแคลนและเกิดแรงต้านต่อคำแนะนำทางวิชาการ
+                </p>
+              </div>
+              <div class="rounded-xl border-2 border-su-green/40 bg-su-soft/65 p-5">
+                <div class="text-xs font-heading font-semibold text-su-gold uppercase tracking-wider mb-1">ท่าทีทางวิชาชีพที่พึงปฏิบัติ</div>
+                <div class="font-heading font-bold text-su-deep text-base mb-2">สัมพัทธนิยมทางวัฒนธรรม (Cultural Relativism)</div>
+                <p class="text-sm text-slate-700 leading-7">
+                  ตั้งต้นจากการรับฟังและทำความเข้าใจเหตุผล หน้าที่ทางใจ และบริบทชีวิตของเกษตรกรก่อนประเมิน แยกแยะภูมิปัญญาที่เป็นประโยชน์ออกจากความเสี่ยง และเปิดพื้นที่ให้ตัดสินใจปรับเปลี่ยนด้วยความสบายใจ
+                </p>
+              </div>
+            </div>
+
+            <p class="text-slate-700 leading-8 indent-8">
+              อย่างไรก็ตาม การเคารพวัฒนธรรมไม่ได้หมายถึงการคล้อยตามทุกสิ่งโดยไร้หลักวิชาการ นักส่งเสริมจำเป็นต้องแยกแยะให้ได้ว่าความเชื่อใดเป็นพลังทางใจและภูมิปัญญาที่เป็นประโยชน์ กับความเชื่อใดที่อาจก่อให้เกิดความเสี่ยงต่อผลผลิต สุขภาพ หรือทำให้เกษตรกรตกเป็นเหยื่อของการหลอกลวง หากพบกรณีที่ความเชื่อสวนทางกับหลักวิชาการ นักส่งเสริมควรใช้<strong>ทักษะการรับฟังอย่างเข้าอกเข้าใจ ควบคู่กับข้อมูลเชิงประจักษ์และตัวอย่างแปลงสาธิตที่พิสูจน์ได้จริง</strong> เพื่อเปิดพื้นที่ให้เกษตรกรตัดสินใจปรับเปลี่ยนด้วยความสบายใจ โดยไม่รู้สึกว่ากำลังถูกดูแคลนรากเหง้าของตนเอง ซึ่งทักษะการวิเคราะห์ผู้รับสารและการสื่อสารเชิงจิตวิทยาเหล่านี้จะได้ลงลึกและฝึกปฏิบัติจริงในช่วงสัปดาห์ที่ 4 ถึงสัปดาห์ที่ 7 ต่อไป
+            </p>
+          </section>
+        </article>
+
+        <!-- ==================== SECTION 3 ==================== -->
+        <article id="sec-3" class="scroll-mt-24 bg-white rounded-2xl border border-su-border shadow-sm p-6 sm:p-9 space-y-7">
+          <div class="border-b border-su-border pb-4">
+            <div class="text-xs font-heading font-semibold text-su-gold uppercase tracking-wider mb-1">ส่วนที่ 3</div>
+            <h2 class="font-heading text-xl sm:text-2xl font-bold text-su-deep">
+              3. กิจกรรมการเรียนรู้และการประเมินผลประจำสัปดาห์ที่ 1
+            </h2>
+          </div>
+
+          <!-- Individual Worksheet Callout Card -->
+          <section class="rounded-2xl border-2 border-su-green/35 bg-su-soft/60 p-5 sm:p-6 space-y-4 print-break-avoid">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div class="space-y-1.5 flex-1 min-w-[240px]">
+                <div class="inline-flex items-center gap-2 text-xs font-heading font-semibold text-su-gold">
+                  <span>ชิ้นงานเดี่ยวภายในคาบเรียน (90 นาที)</span>
+                  <span>•</span>
+                  <span>ประเมินตาม CLO1 (สัดส่วนร้อยละ 20 ตลอดภาคเรียน)</span>
+                </div>
+                <h3 class="font-heading text-lg sm:text-xl font-bold text-su-deep">
+                  ใบงานเดี่ยวประจำสัปดาห์ที่ 1 วิเคราะห์ความเชื่อ วัฒนธรรมเกษตร และการสื่อสาร
+                </h3>
+                <p class="text-sm text-slate-700 leading-7">
+                  คะแนนเต็ม <strong>20 คะแนน</strong> ประกอบด้วย <strong>ตอนที่ 1</strong> แบบทดสอบปรนัยทบทวนความเข้าใจ (5 คะแนน) และ <strong>ตอนที่ 2</strong> ชิ้นงานเดี่ยววิเคราะห์กรณีศึกษาบ้านทุ่งเจริญ ออกแบบแนวทางสื่อสารเชิงส่งเสริมการเกษตร และศึกษากรณีความเชื่อทางการเกษตรในท้องถิ่นจากประสบการณ์จริง (15 คะแนน) โดยนำคะแนนรวมหาร 2 เพื่อแปลงเป็นคะแนนเทียบเกณฑ์ CLO1 เต็ม 10 คะแนนตาม มคอ.3
+                </p>
+              </div>
+              <div class="shrink-0 self-center w-full sm:w-auto no-print">
+                <a href="worksheet-week1.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-su-green text-white font-heading font-semibold text-sm hover:bg-su-deep shadow-sm transition-colors">
+                  <span>เข้าทำใบงานบทที่ 1 ออนไลน์</span>
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Table 3: CLO1 Rubric -->
+          <section class="space-y-3 print-break-avoid">
+            <div class="text-sm font-heading font-semibold text-su-deep">
+              ตารางที่ 3 เกณฑ์รูบิคสำหรับการประเมินการบรรลุ CLO1 ในใบงานประจำสัปดาห์ที่ 1 (อ้างอิง มคอ.3 หมวดที่ 5 ข้อ 2.1)
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-su-border">
+              <table class="w-full min-w-[640px] text-sm text-left border-collapse">
+                <thead>
+                  <tr class="bg-su-green text-white font-heading text-xs sm:text-sm">
+                    <th scope="col" class="px-4 py-3 font-semibold w-[20%]">ระดับการประเมิน</th>
+                    <th scope="col" class="px-3 py-3 font-semibold text-center w-[15%]">ช่วงคะแนน (เต็ม 10)</th>
+                    <th scope="col" class="px-3 py-3 font-semibold text-center w-[15%]">เทียบใบงาน (เต็ม 20)</th>
+                    <th scope="col" class="px-4 py-3 font-semibold w-[50%]">คำอธิบายเกณฑ์การประเมินตาม มคอ.3</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-su-border text-slate-700">
+                  <tr class="bg-white">
+                    <td class="px-4 py-3 font-heading font-semibold text-su-deep">ดีมาก (Excellent)</td>
+                    <td class="px-3 py-3 text-center font-heading font-bold text-su-green">8.5–10.0</td>
+                    <td class="px-3 py-3 text-center font-heading text-slate-700">17–20</td>
+                    <td class="px-4 py-3">อธิบายเนื้อหาได้ถูกต้อง ลึกซึ้ง เป็นกลาง ยกตัวอย่างประกอบชัดเจน และเชื่อมโยงกับงานส่งเสริมการเกษตรได้อย่างเป็นระบบ</td>
+                  </tr>
+                  <tr class="bg-su-bg/60">
+                    <td class="px-4 py-3 font-heading font-semibold text-su-deep">ดี (Good)</td>
+                    <td class="px-3 py-3 text-center font-heading font-bold text-su-green">7.0–8.4</td>
+                    <td class="px-3 py-3 text-center font-heading text-slate-700">14–16</td>
+                    <td class="px-4 py-3">อธิบายเนื้อหาได้อย่างถูกต้อง ชัดเจน และเชื่อมโยงความสัมพันธ์กับวิถีเกษตรได้ดี</td>
+                  </tr>
+                  <tr class="bg-su-goldSoft/65">
+                    <td class="px-4 py-3 font-heading font-semibold text-su-deep">
+                      พอใช้ (Fair)
+                      <span class="block text-xs font-medium text-su-gold mt-0.5">เกณฑ์ผ่านขั้นต่ำ CLO1</span>
+                    </td>
+                    <td class="px-3 py-3 text-center font-heading font-bold text-su-gold">5.0–6.9</td>
+                    <td class="px-3 py-3 text-center font-heading font-semibold text-su-gold">10–13</td>
+                    <td class="px-4 py-3">อธิบายประเพณี วัฒนธรรม และความเชื่อได้บางส่วน แต่ยังขาดความชัดเจนในการเชื่อมโยงกับบริบทเกษตร (เป็นเกณฑ์ขั้นต่ำที่ถือว่าผ่าน CLO1)</td>
+                  </tr>
+                  <tr class="bg-white">
+                    <td class="px-4 py-3 font-heading font-semibold text-slate-600">อ่อน (Weak)</td>
+                    <td class="px-3 py-3 text-center font-heading font-semibold text-slate-600">0.0–4.9</td>
+                    <td class="px-3 py-3 text-center font-heading text-slate-600">0–9</td>
+                    <td class="px-4 py-3">ไม่สามารถอธิบายหรือระบุประเพณีและความเชื่อได้ เนื้อหาคลาดเคลื่อน และไม่เชื่อมโยงกับวิถีเกษตร</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-7">
+              หมายเหตุ สำหรับการประเมินการเข้าชั้นเรียน การมีส่วนร่วม และบันทึกสะท้อนคิด (ส่วนหนึ่งของร้อยละ 10 ตลอดภาคเรียน) จะพิจารณาจากการเข้าเรียนตรงเวลา บทบาทในการแลกเปลี่ยนความคิดเห็นและรับฟังผู้อื่นอย่างสร้างสรรค์ รวมถึงความครบถ้วน ความลึกซึ้งของการเชื่อมโยงประสบการณ์จริง และการส่งบันทึกสะท้อนคิดตรงตามกำหนดเวลา
+            </p>
+          </section>
+
+          <!-- Self-Study Assignments (4 Hours) -->
+          <section class="space-y-4 pt-4 border-t border-su-border/70 print-break-avoid">
+            <h3 class="font-heading text-lg font-semibold text-su-green">
+              งานมอบหมายเพื่อการศึกษาด้วยตนเอง (4 ชั่วโมงต่อสัปดาห์)
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-xl border border-su-border bg-su-bg/80 p-5 space-y-2">
+                <div class="font-heading font-semibold text-su-deep text-base">
+                  1. บันทึกสะท้อนคิดถอดบทเรียนประจำสัปดาห์ที่ 1
+                </div>
+                <p class="text-sm text-slate-700 leading-7">
+                  เขียนบันทึกสะท้อนคิดความยาวประมาณ <strong>150–250 คำ</strong> ส่งก่อนเข้าเรียนในสัปดาห์ที่ 2 (ส่วนหนึ่งของคะแนนการเข้าชั้นเรียน การมีส่วนร่วม และบันทึกสะท้อนคิด ร้อยละ 10 ตลอดภาคเรียน) โดยเรียบเรียงเป็นความเรียงครอบคลุมสามประเด็น ได้แก่
+                </p>
+                <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1">
+                  <li>ประเด็นความรู้จากสัปดาห์ที่ 1 ที่เปิดมุมมองใหม่แก่ตนเองมากที่สุด</li>
+                  <li>มุมมองเดิมของตนเองต่อเรื่องความเชื่อและโหราศาสตร์ในสังคมเกษตรที่เปลี่ยนแปลงไปหลังการเรียนและการอภิปราย</li>
+                  <li>แนวทางที่ตั้งใจจะนำความเข้าใจจากบทเรียนนี้ไปปรับใช้ในการสื่อสารกับเกษตรกรหรือครอบครัวของตนเองในอนาคต</li>
+                </ul>
+              </div>
+
+              <div class="rounded-xl border border-su-border bg-su-bg/80 p-5 space-y-2">
+                <div class="font-heading font-semibold text-su-deep text-base">
+                  2. การเตรียมความพร้อมก่อนเรียนสัปดาห์ที่ 2
+                </div>
+                <p class="text-sm text-slate-700 leading-7">
+                  สำรวจข้อมูลเบื้องต้นในชุมชนหรือภูมิลำเนาของตนเองว่ามีกิจกรรมหรือพิธีกรรมทางศาสนาใดบ้างที่ผูกพันกับปฏิทินการเกษตร เช่น งานบุญเดือนสิบ ทำบุญกลางบ้าน ประเพณีสลากภัต หรือฮีตสิบสอง เพื่อเตรียมนำมาแลกเปลี่ยนความคิดเห็นในสัปดาห์ถัดไป
+                </p>
+                <div class="mt-3 rounded-lg bg-white border border-su-border px-3.5 py-2.5 text-xs sm:text-sm text-su-deep">
+                  <span class="font-heading font-semibold text-su-gold block mb-0.5">หัวข้อประจำสัปดาห์ที่ 2</span>
+                  ปรัชญาศาสนาเบื้องต้น พุทธวิถี และฐานคิดเรื่องความมั่นคงทางใจของชุมชนเกษตรกรรม
+                </div>
+              </div>
+            </div>
+          </section>
+        </article>
+
+        <!-- ==================== SECTION 4: REFERENCES ==================== -->
+        <article id="sec-4" class="scroll-mt-24 bg-white rounded-2xl border border-su-border shadow-sm p-6 sm:p-9 space-y-5 print-break-avoid">
+          <div class="border-b border-su-border pb-4">
+            <div class="text-xs font-heading font-semibold text-su-gold uppercase tracking-wider mb-1">ส่วนที่ 4</div>
+            <h2 class="font-heading text-xl sm:text-2xl font-bold text-su-deep">
+              4. เอกสารอ้างอิง
+            </h2>
+          </div>
+
+          <div class="space-y-3 text-sm sm:text-base text-slate-700 leading-7">
+            <p class="pl-8 -indent-8">
+              กาญจนา แก้วเทพ. (2552). <em>การสื่อสารกับวัฒนธรรม</em>. กรุงเทพฯ: ภาพพิมพ์.
+            </p>
+            <p class="pl-8 -indent-8">
+              กิตติศักดิ์ ธีรเวชเจริญชัย. (2561). พิธีกรรมข้าวไทย: การจัดการทรัพยากรและภูมิปัญญาท้องถิ่น. <em>วารสารศิลปศาสตร์ มหาวิทยาลัยสงขลานครินทร์ วิทยาเขตหาดใหญ่</em>, 10(1), 99–119.
+            </p>
+            <p class="pl-8 -indent-8">
+              ดุษฎี ทายตะคุ. (2560). ประเพณีการทำขวัญข้าวในฐานะภูมิปัญญาท้องถิ่นเพื่อการพัฒนาที่ยั่งยืน. <em>วารสารสังคมศาสตร์ มหาวิทยาลัยเชียงใหม่</em>, 29(2), 101–112.
+            </p>
+            <p class="pl-8 -indent-8">
+              ประสิทธิ์ มะหะหมัด. (2557). <em>การสื่อสารเพื่อการพัฒนาการเกษตร</em>. กรุงเทพฯ: สำนักพิมพ์มหาวิทยาลัยเกษตรศาสตร์.
+            </p>
+            <p class="pl-8 -indent-8">
+              เสฐียรโกเศศ. (2531). <em>ชีวิตชาวนา</em>. กรุงเทพฯ: แม่คำผาง.
+            </p>
+            <p class="pl-8 -indent-8">
+              อมรา พงศาพิชญ์. (2547). <em>วัฒนธรรม ศาสนา และชาติพันธุ์: วิเคราะห์สังคมไทยแนวมานุษยวิทยา</em>. กรุงเทพฯ: สำนักพิมพ์แห่งจุฬาลงกรณ์มหาวิทยาลัย.
+            </p>
+            <p class="pl-8 -indent-8">
+              Carey, J. W. (1989). <em>Communication as culture: Essays on media and society</em>. Boston: Unwin Hyman.
+            </p>
+            <p class="pl-8 -indent-8">
+              DeVito, J. A. (2019). <em>The interpersonal communication book</em> (15th ed.). New York: Pearson.
+            </p>
+            <p class="pl-8 -indent-8">
+              Rogers, E. M. (2003). <em>Diffusion of innovations</em> (5th ed.). New York: Free Press.
+            </p>
+            <p class="pl-8 -indent-8">
+              Vyse, S. A. (2013). <em>Believing in magic: The psychology of superstition</em> (Updated ed.). Oxford: Oxford University Press.
+            </p>
+          </div>
+        </article>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-su-deep text-white/90 border-t-4 border-su-gold mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-1">
+          <div class="font-heading font-semibold text-base text-white">
+            เอกสารประกอบการเรียน สัปดาห์ที่ 1 | รายวิชา 713 325 การสื่อสารในบริบทความเชื่อและโหราศาสตร์
+          </div>
+          <p class="text-sm text-white/80">
+            สาขาวิชาส่งเสริมการเกษตร คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร วิทยาเขตสารสนเทศเพชรบุรี
+          </p>
+          <p class="text-xs text-white/70">
+            อาจารย์ผู้สอน: อาจารย์ กตญ มหาชนะวงศ์ สุวรรณแพทย์ และผู้ช่วยศาสตราจารย์ ดร.พิสิษฐ์ สุวรรณแพทย์
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0 no-print">
+          <a href="index.html" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-white/30 text-white hover:bg-white/10 font-heading font-medium text-sm transition-colors">
+            กลับหน้าหลักรายวิชา
+          </a>
+          <a href="worksheet-week1.html" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-su-gold text-white hover:bg-amber-700 font-heading font-semibold text-sm shadow-sm transition-colors">
+            <span>ไปทำใบงานเดี่ยวประจำสัปดาห์ที่ 1</span>
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button type="button" id="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="เลื่อนกลับขึ้นด้านบน" class="hidden fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-su-green text-white shadow-lg border border-su-gold/40 hover:bg-su-deep transition-all flex items-center justify-center no-print">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- ==================== INTERACTIVE SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. FONT SIZE TOGGLE (ปกติ / ใหญ่) WITH LOCAL STORAGE PERSISTENCE
+    // =========================================================================
+    function setFontSize(mode) {
+      const btnNormal = document.getElementById("btn-font-normal");
+      const btnLarge = document.getElementById("btn-font-large");
+
+      if (mode === "large") {
+        document.documentElement.style.fontSize = "18.5px";
+        btnLarge.className = "px-2.5 py-1 rounded-md text-xs font-heading font-medium bg-su-green text-white transition-colors";
+        btnNormal.className = "px-2.5 py-1 rounded-md text-xs font-heading font-medium text-slate-600 hover:text-su-deep transition-colors";
+      } else {
+        document.documentElement.style.fontSize = "16px";
+        btnNormal.className = "px-2.5 py-1 rounded-md text-xs font-heading font-medium bg-su-green text-white transition-colors";
+        btnLarge.className = "px-2.5 py-1 rounded-md text-xs font-heading font-medium text-slate-600 hover:text-su-deep transition-colors";
+      }
+
+      try {
+        localStorage.setItem("su_713325_lesson1_font", mode);
+      } catch (err) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    // =========================================================================
+    // 2. MOBILE TABLE OF CONTENTS TOGGLE
+    // =========================================================================
+    function toggleMobileToc() {
+      const panel = document.getElementById("mobile-toc-panel");
+      const btn = document.getElementById("mobile-toc-btn");
+      const chevron = document.getElementById("mobile-toc-chevron");
+      const isHidden = panel.classList.toggle("hidden");
+      btn.setAttribute("aria-expanded", String(!isHidden));
+      chevron.style.transform = isHidden ? "rotate(0deg)" : "rotate(180deg)";
+    }
+
+    function closeMobileToc() {
+      const panel = document.getElementById("mobile-toc-panel");
+      const btn = document.getElementById("mobile-toc-btn");
+      const chevron = document.getElementById("mobile-toc-chevron");
+      panel.classList.add("hidden");
+      btn.setAttribute("aria-expanded", "false");
+      chevron.style.transform = "rotate(0deg)";
+    }
+
+    // =========================================================================
+    // 3. READING PROGRESS BAR & BACK-TO-TOP VISIBILITY
+    // =========================================================================
+    function updateReadingProgress() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+
+      const bar = document.getElementById("reading-progress-bar");
+      const wrap = document.getElementById("reading-progress-wrap");
+      if (bar) bar.style.width = percent + "%";
+      if (wrap) wrap.setAttribute("aria-valuenow", String(percent));
+
+      const topBtn = document.getElementById("back-to-top");
+      if (topBtn) {
+        if (scrollTop > 360) {
+          topBtn.classList.remove("hidden");
+        } else {
+          topBtn.classList.add("hidden");
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. ACTIVE SECTION HIGHLIGHT IN DESKTOP TOC
+    // =========================================================================
+    function initTocObserver() {
+      const sectionIds = [
+        "sec-1", "sec-1-1", "sec-1-2",
+        "sec-2", "sec-2-1", "sec-2-2", "sec-2-3", "sec-2-4", "sec-2-5",
+        "sec-3", "sec-4"
+      ];
+      const links = document.querySelectorAll(".toc-link");
+      if (!("IntersectionObserver" in window) || links.length === 0) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const activeId = entry.target.id;
+            links.forEach((link) => {
+              const isMatch = link.getAttribute("data-toc") === activeId;
+              if (isMatch) {
+                link.classList.add("bg-su-soft", "text-su-green", "font-semibold");
+                link.classList.remove("text-slate-600");
+              } else {
+                link.classList.remove("bg-su-soft", "text-su-green", "font-semibold");
+                if (link.classList.contains("pl-5")) {
+                  link.classList.add("text-slate-600");
+                }
+              }
+            });
+          }
+        });
+      }, { rootMargin: "-15% 0px -70% 0px", threshold: 0.01 });
+
+      sectionIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    }
+
+    // =========================================================================
+    // 5. INITIALIZATION
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      try {
+        const savedFont = localStorage.getItem("su_713325_lesson1_font");
+        if (savedFont === "large") setFontSize("large");
+      } catch (err) {
+        // Ignore storage errors
+      }
+
+      updateReadingProgress();
+      initTocObserver();
+      window.addEventListener("scroll", updateReadingProgress, { passive: true });
+    });
+  </script>
+</body>
+</html>
