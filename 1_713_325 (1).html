@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ใบงานเดี่ยว สัปดาห์ที่ 1 | 713 325 การสื่อสารในบริบทความเชื่อและโหราศาสตร์ มหาวิทยาลัยศิลปากร</title>
+  <meta name="description" content="ใบงานเดี่ยวประจำสัปดาห์ที่ 1 รายวิชา 713 325 การสื่อสารในบริบทความเชื่อและโหราศาสตร์ สาขาวิชาส่งเสริมการเกษตร คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร วิทยาเขตสารสนเทศเพชรบุรี" />
+
+  <!-- Google Fonts: Prompt (Headings) & Sarabun (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN & Silpakorn University Editorial Theme -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            su: {
+              green: '#1b4d3e',
+              deep: '#13382d',
+              sage: '#f4f8f6',
+              border: '#d6e2dc',
+              gold: '#b08d57',
+              goldSoft: '#faf5ec'
+            }
+          },
+          fontFamily: {
+            heading: ['Prompt', 'sans-serif'],
+            sans: ['Sarabun', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Print Stylesheet for Clean PDF Archiving -->
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 15mm 14mm 15mm 14mm;
+    }
+
+    @media print {
+      html {
+        font-size: 13.5px !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      textarea.screen-textarea {
+        display: none !important;
+      }
+      input[type="text"] {
+        border: none !important;
+        border-bottom: 1px solid #94a3b8 !important;
+        border-radius: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        background: transparent !important;
+      }
+      .shadow-sm, .shadow-md, .shadow-lg {
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-su-sage text-slate-800 font-sans antialiased leading-relaxed selection:bg-su-green selection:text-white pb-12">
+
+  <!-- ==================== STICKY TOP HEADER & LIVE COMPLETION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-su-border shadow-sm no-print">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 py-2.5">
+        <!-- Course Brand -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <a href="index.html" class="w-9 h-9 rounded-xl bg-su-green text-white font-heading font-bold text-xs flex items-center justify-center shrink-0 border border-su-gold/50 hover:bg-su-deep transition-colors" aria-label="กลับหน้าหลักรายวิชา">
+            SU
+          </a>
+          <div class="min-w-0 leading-tight">
+            <div class="font-heading font-semibold text-su-deep text-sm sm:text-base truncate">
+              713 325 ใบงานเดี่ยว สัปดาห์ที่ 1
+            </div>
+            <div class="text-xs text-slate-500 truncate">
+              การสื่อสารในบริบทความเชื่อและโหราศาสตร์
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation & Utility Controls -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <a href="index.html" class="inline-flex items-center px-2.5 sm:px-3 py-1.5 rounded-xl border border-su-border bg-white text-su-deep hover:bg-su-sage text-xs font-heading font-medium transition-colors">
+            หน้าหลักรายวิชา
+          </a>
+          <a href="lesson-week1.html" class="inline-flex items-center px-2.5 sm:px-3 py-1.5 rounded-xl border border-su-green/35 bg-su-sage text-su-green hover:bg-su-green hover:text-white text-xs font-heading font-medium transition-colors">
+            อ่านบทเรียนบทที่ 1
+          </a>
+
+          <!-- Font Size Toggle -->
+          <div class="inline-flex items-center gap-0.5 bg-su-sage p-1 rounded-xl border border-su-border" role="group" aria-label="ปรับขนาดตัวอักษร">
+            <button id="btn-font-normal" type="button" onclick="setFontSize('normal')" class="px-2 py-1 rounded-lg text-xs font-heading font-medium bg-su-green text-white transition-colors">
+              ปกติ
+            </button>
+            <button id="btn-font-large" type="button" onclick="setFontSize('large')" class="px-2 py-1 rounded-lg text-xs font-heading font-medium text-slate-600 hover:text-su-deep transition-colors">
+              ใหญ่
+            </button>
+          </div>
+
+          <!-- Print / PDF Button -->
+          <button type="button" onclick="prepareAndPrint()" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl border border-su-gold/50 bg-su-goldSoft text-su-deep hover:bg-su-gold hover:text-white text-xs font-heading font-medium transition-colors">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V4h12v5M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v6H6v-6z" />
+            </svg>
+            <span>พิมพ์ / PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Form Completion Progress Bar -->
+      <div class="pb-2.5">
+        <div class="flex items-center justify-between text-xs font-heading mb-1">
+          <span class="text-slate-600">ความคืบหน้าการทำใบงาน</span>
+          <span id="progress-label" class="font-semibold text-su-green">0 จาก 21 รายการ (0%)</span>
+        </div>
+        <div class="w-full h-2 bg-su-border/70 rounded-full overflow-hidden" role="progressbar" aria-label="ความคืบหน้าการกรอกใบงาน" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-wrap">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-su-green to-su-gold rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSHEET CONTAINER ==================== -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-6">
+
+    <!-- ==================== 1. HERO & COURSE ALIGNMENT CARD ==================== -->
+    <section class="bg-white rounded-2xl border border-su-border shadow-sm overflow-hidden">
+      <!-- Deep Green Editorial Masthead -->
+      <div class="bg-gradient-to-br from-su-deep via-su-green to-su-deep text-white px-5 sm:px-8 py-6 sm:py-7 border-b-4 border-su-gold">
+        <div class="flex flex-wrap items-center gap-2 mb-3 text-xs font-heading">
+          <span class="px-2.5 py-1 rounded-full bg-su-gold/25 text-su-goldSoft border border-su-gold/50 font-medium">
+            รายวิชา 713 325 • ภาคการศึกษาที่ 2 ปีการศึกษา 2569
+          </span>
+          <span class="px-2.5 py-1 rounded-full bg-white/10 text-white border border-white/20">
+            สาขาวิชาส่งเสริมการเกษตร มหาวิทยาลัยศิลปากร
+          </span>
+        </div>
+        <h1 class="font-heading text-2xl sm:text-3xl font-bold leading-snug">
+          ใบงานเดี่ยวประจำสัปดาห์ที่ 1
+        </h1>
+        <p class="mt-1.5 text-sm sm:text-base text-su-goldSoft/95 font-heading font-normal leading-relaxed">
+          ปฐมนิเทศ แนะนำรายวิชา และเปิดมุมมองการทำความเข้าใจสังคมไทยผ่านประเพณี วัฒนธรรม และความเชื่อในวิถีเกษตร
+        </p>
+        <p class="mt-2 text-xs sm:text-sm text-white/80">
+          อาจารย์ผู้สอน อาจารย์ กตญ มหาชนะวงศ์ สุวรรณแพทย์ และผู้ช่วยศาสตราจารย์ ดร.พิสิษฐ์ สุวรรณแพทย์
+        </p>
+      </div>
+
+      <!-- Course Alignment Metadata Grid -->
+      <div class="p-5 sm:p-7 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <div class="rounded-xl border border-su-border bg-su-sage/80 p-3.5">
+            <div class="text-xs font-heading font-semibold text-su-gold mb-0.5">ผลลัพธ์การเรียนรู้ที่คาดหวัง</div>
+            <div class="font-medium text-su-deep">ประเมินผลลัพธ์การเรียนรู้ CLO1 (เชื่อมโยง PLO6)</div>
+          </div>
+          <div class="rounded-xl border border-su-border bg-su-sage/80 p-3.5">
+            <div class="text-xs font-heading font-semibold text-su-gold mb-0.5">สัดส่วนคะแนนตาม มคอ.3</div>
+            <div class="font-medium text-su-deep">ใบงานวิเคราะห์ความเชื่อและกิจกรรมทบทวนความเข้าใจ (ร้อยละ 20 ตลอดภาคการศึกษา)</div>
+          </div>
+          <div class="rounded-xl border border-su-border bg-su-sage/80 p-3.5">
+            <div class="text-xs font-heading font-semibold text-su-gold mb-0.5">รูปแบบและระยะเวลาดำเนินการ</div>
+            <div class="font-medium text-su-deep">ชิ้นงานเดี่ยวภายในคาบเรียน 90 นาที</div>
+          </div>
+          <div class="rounded-xl border border-su-gold/40 bg-su-goldSoft/70 p-3.5">
+            <div class="text-xs font-heading font-semibold text-su-gold mb-0.5">คะแนนเต็มและเกณฑ์ผ่านขั้นต่ำ</div>
+            <div class="font-medium text-su-deep">คะแนนเต็ม 20 คะแนน (เทียบเกณฑ์ CLO1 เต็ม 10 คะแนน ด้วยการหาร 2 เกณฑ์ผ่านขั้นต่ำ 10 คะแนน หรือระดับพอใช้ 5.0-6.9 ตาม มคอ.3)</div>
+          </div>
+        </div>
+
+        <!-- Collapsible Rubric Accordion -->
+        <div class="rounded-xl border border-su-border overflow-hidden print-break-avoid">
+          <button type="button" id="rubric-toggle-btn" onclick="toggleRubric()" aria-expanded="false" aria-controls="rubric-panel" class="w-full px-4 sm:px-5 py-3.5 bg-su-sage/90 hover:bg-su-sage flex items-center justify-between gap-3 text-left transition-colors">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-su-green text-white font-heading font-bold text-xs flex items-center justify-center shrink-0">
+                CLO1
+              </span>
+              <span class="font-heading font-semibold text-sm sm:text-base text-su-deep">
+                เกณฑ์การประเมินผลตาม มคอ.3 (รูบิค CLO1)
+              </span>
+            </div>
+            <svg id="rubric-chevron" class="w-5 h-5 text-su-green transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div id="rubric-panel" class="hidden border-t border-su-border bg-white p-4 sm:p-5 space-y-6">
+            <!-- Rubric Table 1 -->
+            <div class="space-y-2">
+              <h2 class="font-heading font-semibold text-sm text-su-deep">
+                ตารางที่ 1 เกณฑ์การให้คะแนนรายองค์ประกอบสำหรับตอนที่ 2 (เต็ม 15 คะแนน)
+              </h2>
+              <div class="overflow-x-auto rounded-xl border border-su-border">
+                <table class="w-full min-w-[640px] text-xs sm:text-sm text-left border-collapse">
+                  <thead>
+                    <tr class="bg-su-green text-white font-heading">
+                      <th scope="col" class="px-3.5 py-2.5 font-semibold w-[22%]">องค์ประกอบการประเมิน</th>
+                      <th scope="col" class="px-3 py-2.5 font-semibold w-[20%]">ดีมาก (5)</th>
+                      <th scope="col" class="px-3 py-2.5 font-semibold w-[20%]">ดี (4)</th>
+                      <th scope="col" class="px-3 py-2.5 font-semibold w-[19%]">พอใช้ (3)</th>
+                      <th scope="col" class="px-3 py-2.5 font-semibold w-[19%]">ต้องปรับปรุง (0-2)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-su-border text-slate-700">
+                    <tr class="bg-white">
+                      <td class="px-3.5 py-3 align-top font-heading font-semibold text-su-deep">
+                        ส่วนที่ 2.1 การวิเคราะห์กรณีศึกษาตามกรอบทฤษฎี (5 คะแนน)
+                      </td>
+                      <td class="px-3 py-3 align-top">ระบุกระแสความเชื่อและอธิบายครบทุกแนวคิด (Vyse, Carey, Rogers, DeVito) ได้ถูกต้อง ลึกซึ้ง และเป็นกลาง</td>
+                      <td class="px-3 py-3 align-top">อธิบายแนวคิดหลักได้ถูกต้องชัดเจนเป็นส่วนใหญ่ อาจขาดรายละเอียดเชื่อมโยงบางประเด็น</td>
+                      <td class="px-3 py-3 align-top">อธิบายความเชื่อหรือปัญหาการสื่อสารได้บางส่วน แต่เชื่อมโยงกรอบทฤษฎีได้จำกัด</td>
+                      <td class="px-3 py-3 align-top">ระบุข้อมูลคลาดเคลื่อน ไม่เชื่อมโยงทฤษฎี หรือตัดสินความเชื่อชาวบ้านอย่างมีอคติ</td>
+                    </tr>
+                    <tr class="bg-su-sage/50">
+                      <td class="px-3.5 py-3 align-top font-heading font-semibold text-su-deep">
+                        ส่วนที่ 2.2 การออกแบบแนวทางสื่อสารส่งเสริมการเกษตร (5 คะแนน)
+                      </td>
+                      <td class="px-3 py-3 align-top">ออกแบบครบ 3 ขั้นตอนขึ้นไป เรียงลำดับปฏิบัติได้จริง เคารพผู้นำท้องถิ่น มีตัวอย่างถ้อยคำสร้างสรรค์ และมีเหตุผลรองรับชัดเจน</td>
+                      <td class="px-3 py-3 align-top">ออกแบบครบ 3 ขั้นตอน ปฏิบัติได้จริง และคำนึงถึงบริบทวัฒนธรรม แต่รายละเอียดถ้อยคำหรือเหตุผลยังไม่ครบทุกขั้น</td>
+                      <td class="px-3 py-3 align-top">ออกแบบได้ 2-3 ขั้นตอนในเชิงกว้าง แต่ยังเน้นการสั่งการหรือขาดการเชื่อมโยงวัฒนธรรมท้องถิ่น</td>
+                      <td class="px-3 py-3 align-top">ออกแบบไม่ครบขั้นตอน ขาดความเป็นไปได้ หรือขัดแย้งกับหลักการส่งเสริมการเกษตร</td>
+                    </tr>
+                    <tr class="bg-white">
+                      <td class="px-3.5 py-3 align-top font-heading font-semibold text-su-deep">
+                        ส่วนที่ 2.3 การศึกษากรณีความเชื่อทางการเกษตรในท้องถิ่น (5 คะแนน)
+                      </td>
+                      <td class="px-3 py-3 align-top">เลือกกรณีใกล้ตัวชัดเจน วิเคราะห์ครบทั้ง 4 มิติ เห็นภูมิปัญญาแฝง และเสนอแนวทางต่อยอดงานส่งเสริมได้เป็นรูปธรรม</td>
+                      <td class="px-3 py-3 align-top">วิเคราะห์ครบ 4 มิติได้ถูกต้อง เชื่อมโยงกับวิถีเกษตรได้ดี แต่ข้อเสนอต่อยอดยังเป็นภาพกว้าง</td>
+                      <td class="px-3 py-3 align-top">อธิบายลักษณะความเชื่อและหน้าที่ได้บางส่วน แต่ยังวิเคราะห์ภูมิปัญญาหรือการเชื่อมโยงงานส่งเสริมได้ไม่ชัด</td>
+                      <td class="px-3 py-3 align-top">ข้อมูลไม่สมบูรณ์ ซ้ำกับกรณีศึกษาในโจทย์ หรือไม่เชื่อมโยงกับบริบทการเกษตร</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Rubric Table 2 -->
+            <div class="space-y-2">
+              <h2 class="font-heading font-semibold text-sm text-su-deep">
+                ตารางที่ 2 การเทียบคะแนนรวมใบงาน (เต็ม 20 คะแนน) กับเกณฑ์รูบิค CLO1 ตาม มคอ.3 หมวดที่ 5 ข้อ 2.1
+              </h2>
+              <div class="overflow-x-auto rounded-xl border border-su-border">
+                <table class="w-full min-w-[600px] text-xs sm:text-sm text-left border-collapse">
+                  <thead>
+                    <tr class="bg-su-green text-white font-heading">
+                      <th scope="col" class="px-3.5 py-2.5 font-semibold w-[19%]">ระดับการประเมิน</th>
+                      <th scope="col" class="px-3 py-2.5 font-semibold text-center w-[14%]">ใบงาน (เต็ม 20)</th>
+                      <th scope="col" class="px-3 py-2.5 font-semibold text-center w-[15%]">เทียบ มคอ.3 (เต็ม 10)</th>
+                      <th scope="col" class="px-3.5 py-2.5 font-semibold w-[37%]">คำอธิบายเกณฑ์การประเมินตาม มคอ.3</th>
+                      <th scope="col" class="px-3 py-2.5 font-semibold text-center w-[15%]">ผลการบรรลุ</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-su-border text-slate-700">
+                    <tr class="bg-white">
+                      <td class="px-3.5 py-2.5 font-heading font-semibold text-su-deep">ดีมาก (Excellent)</td>
+                      <td class="px-3 py-2.5 text-center font-heading font-semibold">17-20</td>
+                      <td class="px-3 py-2.5 text-center font-heading font-bold text-su-green">8.5-10.0</td>
+                      <td class="px-3.5 py-2.5">อธิบายเนื้อหาได้ถูกต้อง ลึกซึ้ง เป็นกลาง และยกตัวอย่างเชื่อมโยงกับการส่งเสริมการเกษตรได้ชัดเจน</td>
+                      <td class="px-3 py-2.5 text-center font-heading font-semibold text-su-green">ผ่าน</td>
+                    </tr>
+                    <tr class="bg-su-sage/50">
+                      <td class="px-3.5 py-2.5 font-heading font-semibold text-su-deep">ดี (Good)</td>
+                      <td class="px-3 py-2.5 text-center font-heading font-semibold">14-16</td>
+                      <td class="px-3 py-2.5 text-center font-heading font-bold text-su-green">7.0-8.4</td>
+                      <td class="px-3.5 py-2.5">อธิบายเนื้อหาได้อย่างถูกต้อง ชัดเจน และเชื่อมโยงความสัมพันธ์กับวิถีเกษตรได้ดี</td>
+                      <td class="px-3 py-2.5 text-center font-heading font-semibold text-su-green">ผ่าน</td>
+                    </tr>
+                    <tr class="bg-su-goldSoft/80">
+                      <td class="px-3.5 py-2.5 font-heading font-semibold text-su-deep">พอใช้ (Fair)</td>
+                      <td class="px-3 py-2.5 text-center font-heading font-semibold text-su-gold">10-13</td>
+                      <td class="px-3 py-2.5 text-center font-heading font-bold text-su-gold">5.0-6.9</td>
+                      <td class="px-3.5 py-2.5">อธิบายประเพณี วัฒนธรรม และความเชื่อได้บางส่วน แต่ยังขาดการเชื่อมโยงกับบริบทเกษตร</td>
+                      <td class="px-3 py-2.5 text-center font-heading font-semibold text-su-gold">ผ่านเกณฑ์ขั้นต่ำ</td>
+                    </tr>
+                    <tr class="bg-white">
+                      <td class="px-3.5 py-2.5 font-heading font-semibold text-slate-600">อ่อน (Weak)</td>
+                      <td class="px-3 py-2.5 text-center font-heading">0-9</td>
+                      <td class="px-3 py-2.5 text-center font-heading text-slate-600">0.0-4.9</td>
+                      <td class="px-3.5 py-2.5">ไม่สามารถอธิบายหรือระบุประเพณีและความเชื่อได้ เนื้อหาคลาดเคลื่อน และไม่เชื่อมโยงกับวิถีเกษตร</td>
+                      <td class="px-3 py-2.5 text-center font-heading font-semibold text-rose-700">ไม่ผ่านเกณฑ์</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Academic Integrity Notice Box -->
+        <div class="rounded-xl border border-su-gold/45 border-l-4 border-l-su-gold bg-su-goldSoft/75 p-4 text-sm text-su-deep print-break-avoid">
+          <div class="font-heading font-bold text-su-deep mb-1">
+            แนวปฏิบัติเรื่องความซื่อสัตย์ทางวิชาการและการใช้ AI
+          </div>
+          <p class="leading-7 text-slate-700">
+            ใบงานนี้เป็นชิ้นงานเดี่ยวเพื่อวัดความเข้าใจและการวิเคราะห์ด้วยตนเองภายในคาบเรียน ให้นักศึกษาใช้ความรู้จากเอกสารประกอบการสอนและประสบการณ์จริงจากภูมิลำเนาในการตอบคำถาม ไม่อนุญาตให้คัดลอกคำตอบจากเครื่องมือ AI หรือจากเพื่อนมาส่งโดยตรง
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FORM START ==================== -->
+    <form id="worksheet-form" novalidate class="space-y-6">
+
+      <!-- ==================== 2. STUDENT INFO & STATUS CHECK CARD ==================== -->
+      <section class="bg-white rounded-2xl border border-su-border shadow-sm p-5 sm:p-7 space-y-5 print-break-avoid">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-su-border/80">
+          <div>
+            <h2 class="font-heading text-lg sm:text-xl font-bold text-su-deep">
+              ข้อมูลนักศึกษาและการตรวจสอบสถานะส่งงาน
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              กรุณากรอกข้อมูลให้ครบถ้วนและถูกต้องก่อนเริ่มทำใบงาน
+            </p>
+          </div>
+
+          <!-- Draft Auto-Save Status Badge & Clear Button -->
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <span id="draft-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-heading font-medium bg-su-sage text-su-green border border-su-border">
+              <span class="w-2 h-2 rounded-full bg-su-green"></span>
+              <span id="draft-badge-text">บันทึกร่างอัตโนมัติในเครื่องแล้ว</span>
+            </span>
+            <button type="button" onclick="openClearModal()" class="px-3 py-1.5 rounded-xl text-xs font-heading font-medium text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 transition-colors">
+              ล้างร่าง
+            </button>
+          </div>
+        </div>
+
+        <!-- Student Fields -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label for="studentId" class="block font-heading text-xs sm:text-sm font-semibold text-su-deep mb-1.5">
+              รหัสนักศึกษา <span class="text-rose-600">*</span>
+            </label>
+            <input id="studentId" name="studentId" type="text" required autocomplete="off" placeholder="เช่น 670710XXX" class="w-full px-3.5 py-2.5 rounded-xl border border-su-border bg-su-sage/40 text-sm focus:outline-none focus:ring-2 focus:ring-su-green focus:bg-white transition-colors" />
+          </div>
+
+          <div>
+            <label for="studentName" class="block font-heading text-xs sm:text-sm font-semibold text-su-deep mb-1.5">
+              ชื่อ-นามสกุล <span class="text-rose-600">*</span>
+            </label>
+            <input id="studentName" name="studentName" type="text" required autocomplete="name" placeholder="เช่น นางสาวสมใจ ใจดี" class="w-full px-3.5 py-2.5 rounded-xl border border-su-border bg-su-sage/40 text-sm focus:outline-none focus:ring-2 focus:ring-su-green focus:bg-white transition-colors" />
+          </div>
+
+          <div>
+            <label for="studentGroup" class="block font-heading text-xs sm:text-sm font-semibold text-su-deep mb-1.5">
+              ชั้นปี / กลุ่มเรียน
+            </label>
+            <input id="studentGroup" name="studentGroup" type="text" value="ชั้นปีที่ 3 สาขาวิชาส่งเสริมการเกษตร" class="w-full px-3.5 py-2.5 rounded-xl border border-su-border bg-su-sage/40 text-sm focus:outline-none focus:ring-2 focus:ring-su-green focus:bg-white transition-colors" />
+          </div>
+        </div>
+
+        <!-- Submission Status Check Bar -->
+        <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+          <p class="text-xs text-slate-500">
+            กรอกรหัสนักศึกษาด้านบนแล้วกดปุ่มเพื่อตรวจสอบประวัติการส่งใบงานในระบบ
+          </p>
+          <button type="button" id="btn-check-status" onclick="checkSubmissionStatus()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-su-green text-su-green bg-white hover:bg-su-sage font-heading font-semibold text-xs sm:text-sm transition-colors shrink-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+            <span>ตรวจสอบสถานะการส่งงาน</span>
+          </button>
+        </div>
+
+        <!-- Inline Status Result Box -->
+        <div id="status-result-box" class="hidden rounded-xl p-4 text-sm border no-print" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- ==================== 3. PART 1 — MULTIPLE CHOICE (5 POINTS) ==================== -->
+      <section class="bg-white rounded-2xl border border-su-border shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="pb-4 border-b border-su-border/80">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-lg bg-su-green text-white font-heading font-semibold text-xs">ตอนที่ 1</span>
+            <span class="px-2.5 py-0.5 rounded-lg bg-su-goldSoft text-su-gold border border-su-gold/40 font-heading font-semibold text-xs">5 คะแนน</span>
+          </div>
+          <h2 class="font-heading text-lg sm:text-xl font-bold text-su-deep">
+            ตอนที่ 1 แบบทดสอบปรนัยทบทวนความเข้าใจ (5 คะแนน)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            เลือกคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว (ข้อละ 1 คะแนน เวลาประมาณ 15 นาที ระบบจะตรวจคะแนนปรนัยฝั่งเซิร์ฟเวอร์อัตโนมัติหลังกดส่งงาน)
+          </p>
+        </div>
+
+        <!-- Dynamic MCQ Container rendered by JS without any answer keys -->
+        <div id="mcq-container" class="space-y-4"></div>
+      </section>
+
+      <!-- ==================== 4. PART 2 — INDIVIDUAL IN-CLASS WORKSHEET (15 POINTS) ==================== -->
+      <section class="bg-white rounded-2xl border border-su-border shadow-sm p-5 sm:p-7 space-y-7">
+        <div class="pb-4 border-b border-su-border/80">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-lg bg-su-green text-white font-heading font-semibold text-xs">ตอนที่ 2</span>
+            <span class="px-2.5 py-0.5 rounded-lg bg-su-goldSoft text-su-gold border border-su-gold/40 font-heading font-semibold text-xs">15 คะแนน</span>
+          </div>
+          <h2 class="font-heading text-lg sm:text-xl font-bold text-su-deep">
+            ตอนที่ 2 ชิ้นงานเดี่ยวในคาบเรียน — บัตรวิเคราะห์กรณีศึกษาและภูมิปัญญาความเชื่อเกษตร (15 คะแนน)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            อ่านกรณีศึกษาด้านล่างแล้วตอบคำถามให้ครบทั้ง 3 ส่วนย่อย ด้วยภาษาของตนเองอย่างชัดเจนและเป็นกลาง (เวลาประมาณ 75 นาที)
+          </p>
+        </div>
+
+        <!-- Highlighted Case Study Box -->
+        <article class="rounded-2xl border-2 border-su-green/30 bg-su-sage/85 p-5 sm:p-6 space-y-2.5 print-break-avoid">
+          <div class="inline-flex items-center gap-2 text-xs font-heading font-semibold text-su-gold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-su-gold"></span>
+            กรณีศึกษาประกอบการวิเคราะห์
+          </div>
+          <h3 class="font-heading text-base sm:text-lg font-bold text-su-deep">
+            กรณีศึกษา ฤกษ์ลงแปลงกับการรับมือภัยแล้งที่บ้านทุ่งเจริญ
+          </h3>
+          <p class="text-sm sm:text-base text-slate-700 leading-8 indent-7">
+            บ้านทุ่งเจริญเป็นชุมชนทำนาและปลูกพืชไร่ที่เกษตรกรส่วนใหญ่เป็นวัยกลางคนและผู้สูงอายุ ชาวบ้านที่นี่สืบสานธรรมเนียมการดูฤกษ์ยามจากปฏิทินจันทรคติและประกอบพิธีแรกนาในแปลงก่อนลงมือไถหว่านทุกปี โดยเชื่อว่าหากไม่รอวันมงคลตามที่ปราชญ์และผู้นำพิธีกรรมของหมู่บ้านกำหนด พืชผลจะไม่สมบูรณ์หรือมีศัตรูพืชลงรบกวน ฤดูเพาะปลูกปีนี้ กรมอุตุนิยมวิทยาและศูนย์วิจัยข้าวออกประกาศเตือนว่าฝนจะทิ้งช่วงเร็วกว่าปกติ นักส่งเสริมการเกษตรรุ่นใหม่ที่เพิ่งย้ายมาประจำตำบลจึงเรียกประชุมเกษตรกรอย่างเร่งด่วน พร้อมแจกเอกสารวิชาการและเปิดกราฟปริมาณน้ำฝนให้ดู จากนั้นเสนอให้ชาวบ้านเลื่อนการเพาะปลูกเร็วขึ้นสองสัปดาห์ เปลี่ยนไปใช้พันธุ์ข้าวอายุสั้น และใช้สารชีวภัณฑ์ร่วมด้วย ระหว่างชี้แจงนักส่งเสริมได้กล่าวตอนหนึ่งว่า “ยุคนี้ต้องเชื่อข้อมูลวิทยาศาสตร์ครับ เรื่องรอฤกษ์ยามมันเป็นความเชื่อเก่าแล้ว ถ้ามัวแต่รอฤกษ์ ข้าวจะตายแล้งหมด” บรรยากาศในที่ประชุมหลังจากนั้นเงียบลง ไม่มีเกษตรกรคนใดซักถาม เมื่อถึงเวลากลับบ้าน ชาวบ้านส่วนใหญ่ยังคงตัดสินใจรอวันฤกษ์เดิมตามที่เคยปฏิบัติ ทำให้แผนการปรับปฏิทินเพาะปลูกไม่สามารถเดินหน้าได้
+          </p>
+        </article>
+
+        <!-- ===== Part 2.1 ===== -->
+        <div class="space-y-4 pt-2 border-t border-su-border/70">
+          <div>
+            <h3 class="font-heading text-base sm:text-lg font-bold text-su-green">
+              ส่วนที่ 2.1 วิเคราะห์รากฐานความเชื่อและสาเหตุที่การสื่อสารไม่บรรลุผล (5 คะแนน)
+            </h3>
+          </div>
+
+          <!-- Textarea 1: part21_q1 -->
+          <div class="rounded-xl border border-su-border bg-su-sage/35 p-4 sm:p-5 space-y-2.5 print-break-avoid">
+            <label for="part21_q1" class="block text-sm sm:text-base font-medium text-su-deep leading-7">
+              <span class="font-heading font-bold text-su-green">ข้อย่อย 1 รากฐานความเชื่อและจิตวิทยาเกษตรกร (2 คะแนน)</span> <span class="text-rose-600">*</span><br />
+              จากกรณีศึกษาบ้านทุ่งเจริญ ให้ระบุว่าพฤติกรรมของชาวบ้านเชื่อมโยงกับกระแสความเชื่อใดในสังคมไทย และเหตุใดเกษตรกรจึงยังคงยึดถือฤกษ์ยามดังกล่าวเมื่ออธิบายตามแนวคิดของ Vyse (2013)
+            </label>
+            <textarea id="part21_q1" name="part21_q1" rows="4" required placeholder="พิมพ์คำวิเคราะห์ของนักศึกษาที่นี่..." class="screen-textarea w-full px-3.5 py-3 rounded-xl border border-su-border bg-white text-sm sm:text-base leading-7 focus:outline-none focus:ring-2 focus:ring-su-green transition-colors"></textarea>
+            <div data-print-mirror="part21_q1" class="print-only hidden whitespace-pre-wrap text-sm text-slate-800 border border-slate-300 rounded-lg p-3 min-h-[70px]"></div>
+            <div class="flex items-center justify-between text-xs text-slate-500 no-print">
+              <span>ระบุกระแสความเชื่อไทยและเชื่อมโยงแนวคิดด้านความไม่แน่นอนของ Vyse (2013)</span>
+              <span id="count-part21_q1" class="font-heading font-medium text-su-green">0 ตัวอักษร</span>
+            </div>
+          </div>
+
+          <!-- Textarea 2: part21_q2 -->
+          <div class="rounded-xl border border-su-border bg-su-sage/35 p-4 sm:p-5 space-y-2.5 print-break-avoid">
+            <label for="part21_q2" class="block text-sm sm:text-base font-medium text-su-deep leading-7">
+              <span class="font-heading font-bold text-su-green">ข้อย่อย 2 จุดอ่อนของการสื่อสารและท่าทีทางวิชาชีพ (3 คะแนน)</span> <span class="text-rose-600">*</span><br />
+              เหตุใดการชี้แจงของนักส่งเสริมการเกษตรจึงไม่เกิดการยอมรับ จงวิเคราะห์เชื่อมโยง มุมมองการส่งผ่านสารกับมุมมองเชิงพิธีกรรม (Carey, 1989) ความเข้ากันได้ทางวัฒนธรรม (Rogers, 2003) และเปรียบเทียบท่าทีของนักส่งเสริมกับหลัก ชาติพันธุ์นิยม (Ethnocentrism) และสัมพัทธนิยมทางวัฒนธรรม (Cultural Relativism) (DeVito, 2019)
+            </label>
+            <textarea id="part21_q2" name="part21_q2" rows="5" required placeholder="พิมพ์คำวิเคราะห์เชื่อมโยงทั้ง 3 กรอบแนวคิดที่นี่..." class="screen-textarea w-full px-3.5 py-3 rounded-xl border border-su-border bg-white text-sm sm:text-base leading-7 focus:outline-none focus:ring-2 focus:ring-su-green transition-colors"></textarea>
+            <div data-print-mirror="part21_q2" class="print-only hidden whitespace-pre-wrap text-sm text-slate-800 border border-slate-300 rounded-lg p-3 min-h-[90px]"></div>
+            <div class="flex items-center justify-between text-xs text-slate-500 no-print">
+              <span>ครอบคลุม Carey (1989) Rogers (2003) และ DeVito (2019)</span>
+              <span id="count-part21_q2" class="font-heading font-medium text-su-green">0 ตัวอักษร</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== Part 2.2 ===== -->
+        <div class="space-y-4 pt-4 border-t border-su-border/70">
+          <div>
+            <h3 class="font-heading text-base sm:text-lg font-bold text-su-green">
+              ส่วนที่ 2.2 ออกแบบแนวทางสื่อสารเชิงส่งเสริมการเกษตร (5 คะแนน)
+            </h3>
+            <p class="text-sm text-slate-700 mt-1 leading-7">
+              หากนักศึกษาได้รับมอบหมายให้เป็นนักส่งเสริมการเกษตรประจำตำบลบ้านทุ่งเจริญ จงวางแผนเข้าหาและสื่อสารกับเกษตรกรรวมถึงผู้นำพิธีกรรมท้องถิ่น เพื่อให้ชุมชนเปิดใจยอมรับการปรับปฏิทินเพาะปลูกและเทคโนโลยีใหม่ได้อย่างสมัครใจ โดยยังคงเคารพวิถีวัฒนธรรมเดิม อย่างน้อย 3 ขั้นตอน
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Step 1 Card -->
+            <div class="rounded-xl border border-su-border bg-su-sage/35 p-4 sm:p-5 space-y-3 print-break-avoid">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-su-green text-white font-heading font-semibold text-xs">ขั้นที่ 1</span>
+                <span class="font-heading font-semibold text-sm text-su-deep">การสร้างความไว้วางใจและการเข้าถึงพื้นที่วัฒนธรรม</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label for="step1_action" class="block font-heading text-xs sm:text-sm font-semibold text-su-deep">
+                    แนวทางปฏิบัติและตัวอย่างถ้อยคำสื่อสารที่เหมาะสม <span class="text-rose-600">*</span>
+                  </label>
+                  <textarea id="step1_action" name="step1_action" rows="3" required placeholder="ระบุแนวทางปฏิบัติและตัวอย่างประโยคสื่อสารในขั้นที่ 1..." class="screen-textarea w-full px-3.5 py-2.5 rounded-xl border border-su-border bg-white text-sm leading-6 focus:outline-none focus:ring-2 focus:ring-su-green transition-colors"></textarea>
+                  <div data-print-mirror="step1_action" class="print-only hidden whitespace-pre-wrap text-sm text-slate-800 border border-slate-300 rounded-lg p-2.5 min-h-[54px]"></div>
+                  <div class="text-right text-xs text-slate-500 no-print"><span id="count-step1_action" class="font-heading text-su-green">0 ตัวอักษร</span></div>
+                </div>
+                <div class="space-y-1.5">
+                  <label for="step1_reason" class="block font-heading text-xs sm:text-sm font-semibold text-su-deep">
+                    เหตุผลรองรับตามหลักการสื่อสารหรือการส่งเสริมการเกษตร <span class="text-rose-600">*</span>
+                  </label>
+                  <textarea id="step1_reason" name="step1_reason" rows="3" required placeholder="อธิบายเหตุผลรองรับเชิงทฤษฎีหรือหลักวิชาชีพ..." class="screen-textarea w-full px-3.5 py-2.5 rounded-xl border border-su-border bg-white text-sm leading-6 focus:outline-none focus:ring-2 focus:ring-su-green transition-colors"></textarea>
+                  <div data-print-mirror="step1_reason" class="print-only hidden whitespace-pre-wrap text-sm text-slate-800 border border-slate-300 rounded-lg p-2.5 min-h-[54px]"></div>
+                  <div class="text-right text-xs text-slate-500 no-print"><span id="count-step1_reason" class="font-heading text-su-green">0 ตัวอักษร</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2 Card -->
+            <div class="rounded-xl border border-su-border bg-su-sage/35 p-4 sm:p-5 space-y-3 print-break-avoid">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-su-green text-white font-heading font-semibold text-xs">ขั้นที่ 2</span>
+                <span class="font-heading font-semibold text-sm text-su-deep">การเชื่อมโยงภูมิปัญญาท้องถิ่นกับข้อมูลวิชาการ</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label for="step2_action" class="block font-heading text-xs sm:text-sm font-semibold text-su-deep">
+                    แนวทางปฏิบัติและตัวอย่างถ้อยคำสื่อสารที่เหมาะสม <span class="text-rose-600">*</span>
+                  </label>
+                  <textarea id="step2_action" name="step2_action" rows="3" required placeholder="ระบุแนวทางปฏิบัติและตัวอย่างประโยคสื่อสารในขั้นที่ 2..." class="screen-textarea w-full px-3.5 py-2.5 rounded-xl border border-su-border bg-white text-sm leading-6 focus:outline-none focus:ring-2 focus:ring-su-green transition-colors"></textarea>
+                  <div data-print-mirror="step2_action" class="print-only hidden whitespace-pre-wrap text-sm text-slate-800 border border-slate-300 rounded-lg p-2.5 min-h-[54px]"></div>
+                  <div class="text-right text-xs text-slate-500 no-print"><span id="count-step2_action" class="font-heading text-su-green">0 ตัวอักษร</span></div>
+                </div>
+                <div class="space-y-1.5">
+                  <label for="step2_reason" class="block font-heading text-xs sm:text-sm font-semibold text-su-deep">
+                    เหตุผลรองรับตามหลักการสื่อสารหรือการส่งเสริมการเกษตร <span class="text-rose-600">*</span>
+                  </label>
+                  <textarea id="step2_reason" name="step2_reason" rows="3" required placeholder="อธิบายเหตุผลรองรับเชิงทฤษฎีหรือหลักวิชาชีพ..." class="screen-textarea w-full px-3.5 py-2.5 rounded-xl border border-su-border bg-white text-sm leading-6 focus:outline-none focus:ring-2 focus:ring-su-green transition-colors"></textarea>
+                  <div data-print-mirror="step2_reason" class="print-only hidden whitespace-pre-wrap text-sm text-slate-800 border border-slate-300 rounded-lg p-2.5 min-h-[54px]"></div>
+                  <div class="text-right text-xs text-slate-500 no-print"><span id="count-step2_reason" class="font-heading text-su-green">0 ตัวอักษร</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3 Card -->
+            <div class="rounded-xl border border-su-border bg-su-sage/35 p-4 sm:p-5 space-y-3 print-break-avoid">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-su-green text-white font-heading font-semibold text-xs">ขั้นที่ 3</span>
+                <span class="font-heading font-semibold text-sm text-su-deep">การทดลองปฏิบัติร่วมกันและการติดตามผลอย่างสมัครใจ</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label for="step3_action" class="block font-heading text-xs sm:text-sm font-semibold text-su-deep">
+                    แนวทางปฏิบัติและตัวอย่างถ้อยคำสื่อสารที่เหมาะสม <span class="text-rose-600">*</span>
+                  </label>
+                  <textarea id="step3_action" name="step3_action" rows="3" required placeholder="ระบุแนวทางปฏิบัติและตัวอย่างประโยคสื่อสารในขั้นที่ 3..." class="screen-textarea w-full px-3.5 py-2.5 rounded-xl border border-su-border bg-white text-sm leading-6 focus:outline-none focus:ring-2 focus:ring-su-green transition-colors"></textarea>
+                  <div data-print-mirror="step3_action" class="print-only hidden whitespace-pre-wrap text-sm text-slate-800 border border-slate-300 rounded-lg p-2.5 min-h-[54px]"></div>
+                  <div class="text-right text-xs text-slate-500 no-print"><span id="count-step3_action" class="font-heading text-su-green">0 ตัวอักษร</span></div>
+                </div>
+                <div class="space-y-1.5">
+                  <label for="step3_reason" class="block font-heading text-xs sm:text-sm font-semibold text-su-deep">
+                    เหตุผลรองรับตามหลักการสื่อสารหรือการส่งเสริมการเกษตร <span class="text-rose-600">*</span>
+                  </label>
+                  <textarea id="step3_reason" name="step3_reason" rows="3" required placeholder="อธิบายเหตุผลรองรับเชิงทฤษฎีหรือหลักวิชาชีพ..." class="screen-textarea w-full px-3.5 py-2.5 rounded-xl border border-su-border bg-white text-sm leading-6 focus:outline-none focus:ring-2 focus:ring-su-green transition-colors"></textarea>
+                  <div data-print-mirror="step3_reason" class="print-only hidden whitespace-pre-wrap text-sm text-slate-800 border border-slate-300 rounded-lg p-2.5 min-h-[54px]"></div>
+                  <div class="text-right text-xs text-slate-500 no-print"><span id="count-step3_reason" class="font-heading text-su-green">0 ตัวอักษร</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== Part 2.3 ===== -->
+        <div class="space-y-4 pt-4 border-t border-su-border/70">
+          <div>
+            <h3 class="font-heading text-base sm:text-lg font-bold text-su-green">
+              ส่วนที่ 2.3 ศึกษากรณีความเชื่อทางการเกษตรในท้องถิ่นจากประสบการณ์จริง (5 คะแนน)
+            </h3>
+            <p class="text-sm text-slate-700 mt-1 leading-7">
+              ให้นักศึกษาเลือกความเชื่อ ประเพณี หรือการใช้ฤกษ์ยามทางการเกษตรที่พบเห็นจริงในภูมิลำเนาของตนเองหรือพื้นที่จังหวัดใกล้เคียงมา 1 เรื่อง (ต้องไม่ซ้ำกับกรณีศึกษาบ้านทุ่งเจริญ) แล้ววิเคราะห์สรุปให้ครบทั้ง 4 ประเด็น
+            </p>
+          </div>
+
+          <!-- Multi-Select Checkboxes for Belief Streams -->
+          <div id="local-streams-group" class="rounded-xl border border-su-border bg-su-sage/40 p-4 sm:p-5 space-y-3 print-break-avoid">
+            <div class="font-heading text-sm font-semibold text-su-deep">
+              กระแสความเชื่อไทยที่เกี่ยวข้องกับกรณีที่เลือก (เลือกได้มากกว่า 1 ข้อ) <span class="text-rose-600">*</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="flex items-start gap-2.5 p-3 rounded-xl border border-su-border bg-white hover:border-su-green/60 cursor-pointer transition-colors">
+                <input type="checkbox" name="local_streams" value="ความเชื่อเรื่องผีและจิตวิญญาณธรรมชาติ" class="mt-0.5 w-4 h-4 rounded accent-su-green shrink-0" />
+                <span class="text-sm text-slate-700 leading-snug">ความเชื่อเรื่องผีและจิตวิญญาณธรรมชาติ</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-3 rounded-xl border border-su-border bg-white hover:border-su-green/60 cursor-pointer transition-colors">
+                <input type="checkbox" name="local_streams" value="ศาสนาพราหมณ์-ฮินดูและคติโหราศาสตร์" class="mt-0.5 w-4 h-4 rounded accent-su-green shrink-0" />
+                <span class="text-sm text-slate-700 leading-snug">ศาสนาพราหมณ์-ฮินดูและคติโหราศาสตร์</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-3 rounded-xl border border-su-border bg-white hover:border-su-green/60 cursor-pointer transition-colors">
+                <input type="checkbox" name="local_streams" value="พระพุทธศาสนา" class="mt-0.5 w-4 h-4 rounded accent-su-green shrink-0" />
+                <span class="text-sm text-slate-700 leading-snug">พระพุทธศาสนา</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 4 Structured Local Case Textareas -->
+          <div class="grid grid-cols-1 gap-4">
+            <div class="rounded-xl border border-su-border bg-su-sage/35 p-4 sm:p-5 space-y-2 print-break-avoid">
+              <label for="local_name_practice" class="block font-heading text-sm font-semibold text-su-deep">
+                1. ชื่อความเชื่อหรือพิธีกรรม และลักษณะการปฏิบัติในชุมชน (1 คะแนน) <span class="text-rose-600">*</span>
+              </label>
+              <textarea id="local_name_practice" name="local_name_practice" rows="3" required placeholder="ระบุชื่อความเชื่อหรือพิธีกรรม พื้นที่หรือจังหวัดที่พบ และขั้นตอนการปฏิบัติโดยสังเขป..." class="screen-textarea w-full px-3.5 py-2.5 rounded-xl border border-su-border bg-white text-sm sm:text-base leading-7 focus:outline-none focus:ring-2 focus:ring-su-green transition-colors"></textarea>
+              <div data-print-mirror="local_name_practice" class="print-only hidden whitespace-pre-wrap text-sm text-slate-800 border border-slate-300 rounded-lg p-2.5 min-h-[54px]"></div>
+              <div class="text-right text-xs text-slate-500 no-print"><span id="count-local_name_practice" class="font-heading text-su-green">0 ตัวอักษร</span></div>
+            </div>
+
+            <div class="rounded-xl border border-su-border bg-su-sage/35 p-4 sm:p-5 space-y-2 print-break-avoid">
+              <label for="local_function" class="block font-heading text-sm font-semibold text-su-deep">
+                2. หน้าที่ทางจิตใจและสังคมต่อเกษตรกรและชุมชน (1 คะแนน) <span class="text-rose-600">*</span>
+              </label>
+              <textarea id="local_function" name="local_function" rows="3" required placeholder="อธิบายว่าความเชื่อหรือพิธีกรรมนี้ช่วยสร้างขวัญกำลังใจหรือความสัมพันธ์ในชุมชนอย่างไร..." class="screen-textarea w-full px-3.5 py-2.5 rounded-xl border border-su-border bg-white text-sm sm:text-base leading-7 focus:outline-none focus:ring-2 focus:ring-su-green transition-colors"></textarea>
+              <div data-print-mirror="local_function" class="print-only hidden whitespace-pre-wrap text-sm text-slate-800 border border-slate-300 rounded-lg p-2.5 min-h-[54px]"></div>
+              <div class="text-right text-xs text-slate-500 no-print"><span id="count-local_function" class="font-heading text-su-green">0 ตัวอักษร</span></div>
+            </div>
+
+            <div class="rounded-xl border border-su-border bg-su-sage/35 p-4 sm:p-5 space-y-2 print-break-avoid">
+              <label for="local_ecology" class="block font-heading text-sm font-semibold text-su-deep">
+                3. ภูมิปัญญาหรือมิติทางนิเวศวิทยาที่แฝงอยู่ (1 คะแนน) <span class="text-rose-600">*</span>
+              </label>
+              <textarea id="local_ecology" name="local_ecology" rows="3" required placeholder="วิเคราะห์เหตุผลเชิงนิเวศ ฤดูกาล การดูแลดิน น้ำ พืช หรือการจัดการทรัพยากรที่แฝงอยู่..." class="screen-textarea w-full px-3.5 py-2.5 rounded-xl border border-su-border bg-white text-sm sm:text-base leading-7 focus:outline-none focus:ring-2 focus:ring-su-green transition-colors"></textarea>
+              <div data-print-mirror="local_ecology" class="print-only hidden whitespace-pre-wrap text-sm text-slate-800 border border-slate-300 rounded-lg p-2.5 min-h-[54px]"></div>
+              <div class="text-right text-xs text-slate-500 no-print"><span id="count-local_ecology" class="font-heading text-su-green">0 ตัวอักษร</span></div>
+            </div>
+
+            <div class="rounded-xl border border-su-border bg-su-sage/35 p-4 sm:p-5 space-y-2 print-break-avoid">
+              <label for="local_extension" class="block font-heading text-sm font-semibold text-su-deep">
+                4. แนวทางเชื่อมโยงหรือต่อยอดสู่งานส่งเสริมการเกษตรสมัยใหม่ (2 คะแนน) <span class="text-rose-600">*</span>
+              </label>
+              <textarea id="local_extension" name="local_extension" rows="3" required placeholder="เสนอแนวทางที่นักส่งเสริมการเกษตรสามารถนำความเชื่อหรือพื้นที่ทางวัฒนธรรมนี้มาต่อยอดสื่อสารความรู้หรือสร้างมูลค่าเพิ่ม..." class="screen-textarea w-full px-3.5 py-2.5 rounded-xl border border-su-border bg-white text-sm sm:text-base leading-7 focus:outline-none focus:ring-2 focus:ring-su-green transition-colors"></textarea>
+              <div data-print-mirror="local_extension" class="print-only hidden whitespace-pre-wrap text-sm text-slate-800 border border-slate-300 rounded-lg p-2.5 min-h-[54px]"></div>
+              <div class="text-right text-xs text-slate-500 no-print"><span id="count-local_extension" class="font-heading text-su-green">0 ตัวอักษร</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. INTEGRITY PLEDGE & SUBMISSION SECTION ==================== -->
+      <section class="bg-white rounded-2xl border border-su-border shadow-sm p-5 sm:p-7 space-y-5 print-break-avoid">
+        <!-- Integrity Pledge Checkbox -->
+        <div id="pledge-box" class="rounded-xl border border-su-gold/50 bg-su-goldSoft/70 p-4 transition-all">
+          <label for="integrityPledge" class="flex items-start gap-3 cursor-pointer">
+            <input id="integrityPledge" name="integrityPledge" type="checkbox" required class="mt-1 w-5 h-5 rounded accent-su-green shrink-0" />
+            <span class="text-sm text-su-deep leading-7 font-medium">
+              ข้าพเจ้ายืนยันว่าคำตอบในใบงานนี้เกิดจากการวิเคราะห์และเรียบเรียงด้วยตนเองอย่างซื่อสัตย์ทางวิชาการ ไม่ได้คัดลอกคำตอบจากผู้อื่นหรือคัดลอกข้อความจากเครื่องมือ AI มาส่งโดยตรง <span class="text-rose-600">*</span>
+            </span>
+          </label>
+        </div>
+
+        <!-- Validation / Error Alert Banner -->
+        <div id="form-alert" class="hidden rounded-xl border border-rose-300 bg-rose-50 px-4 py-3.5 text-sm text-rose-800 no-print" role="alert" aria-live="assertive"></div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 no-print">
+          <button type="submit" id="btn-submit" class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-su-green text-white font-heading font-semibold text-base hover:bg-su-deep shadow-sm transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
+            <svg id="submit-spinner" class="hidden animate-spin w-5 h-5 text-white shrink-0" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+            <span id="submit-btn-text">ส่งใบงานออนไลน์</span>
+          </button>
+
+          <button type="button" onclick="prepareAndPrint()" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-su-border bg-white text-su-deep hover:bg-su-sage font-heading font-semibold text-sm transition-colors">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V4h12v5M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v6H6v-6z" />
+            </svg>
+            <span>พิมพ์ / บันทึกเป็น PDF สำรอง</span>
+          </button>
+        </div>
+
+        <!-- Submission Confirmation / Receipt Panel -->
+        <div id="receipt-panel" class="hidden rounded-2xl border-2 border-su-green bg-su-sage p-5 sm:p-6 space-y-4" role="status" aria-live="polite">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-full bg-su-green text-white flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-heading text-lg font-bold text-su-deep">
+                บันทึกการส่งใบงานเดี่ยวประจำสัปดาห์ที่ 1 เรียบร้อยแล้ว
+              </h3>
+              <p class="text-sm text-slate-600">
+                กรุณาบันทึกภาพหน้าจอหรือกดพิมพ์เป็น PDF เก็บไว้เป็นหลักฐานการส่งงานของนักศึกษา
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm bg-white rounded-xl border border-su-border p-4">
+            <div>
+              <div class="text-xs font-heading text-slate-500">รหัสนักศึกษา</div>
+              <div id="receipt-id" class="font-heading font-semibold text-su-deep">-</div>
+            </div>
+            <div>
+              <div class="text-xs font-heading text-slate-500">ชื่อ-นามสกุล</div>
+              <div id="receipt-name" class="font-heading font-semibold text-su-deep">-</div>
+            </div>
+            <div>
+              <div class="text-xs font-heading text-slate-500">วันและเวลาที่ระบบบันทึก</div>
+              <div id="receipt-time" class="font-heading font-medium text-slate-700">-</div>
+            </div>
+            <div>
+              <div class="text-xs font-heading text-slate-500">ลำดับครั้งที่ส่ง</div>
+              <div id="receipt-attempt" class="font-heading font-medium text-slate-700">-</div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-su-goldSoft border border-su-gold/45 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-heading font-semibold text-su-gold">ผลคะแนนตอนที่ 1 แบบทดสอบปรนัย (ตรวจอัตโนมัติฝั่งเซิร์ฟเวอร์)</div>
+              <div class="text-xs sm:text-sm text-slate-700 mt-1">
+                สำหรับคะแนนตอนที่ 2 ชิ้นงานเดี่ยว (เต็ม 15 คะแนน) อาจารย์ผู้สอนจะตรวจให้คะแนนตามเกณฑ์รูบิค มคอ.3 และแจ้งผลรวมต่อไป
+              </div>
+            </div>
+            <div class="shrink-0 text-center bg-white rounded-xl border border-su-gold/40 px-4 py-2.5 min-w-[110px]">
+              <div class="text-[11px] font-heading text-slate-500">คะแนนตอนที่ 1</div>
+              <div id="receipt-score" class="font-heading text-2xl font-bold text-su-green">- / 5</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="max-w-4xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-su-border text-center text-xs sm:text-sm text-slate-600 space-y-1">
+    <div class="font-heading font-semibold text-su-deep">
+      รายวิชา 713 325 การสื่อสารในบริบทความเชื่อและโหราศาสตร์
+    </div>
+    <div>
+      อาจารย์ กตญ มหาชนะวงศ์ สุวรรณแพทย์ และผู้ช่วยศาสตราจารย์ ดร.พิสิษฐ์ สุวรรณแพทย์
+    </div>
+    <div class="text-xs text-slate-500">
+      คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร วิทยาเขตสารสนเทศเพชรบุรี
+    </div>
+  </footer>
+
+  <!-- ==================== CUSTOM CONFIRMATION MODAL (CLEAR DRAFT) ==================== -->
+  <div id="clear-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="clear-modal-title">
+    <div class="bg-white rounded-2xl border border-su-border shadow-xl max-w-md w-full p-6 space-y-4">
+      <h3 id="clear-modal-title" class="font-heading text-lg font-bold text-su-deep">
+        ยืนยันการล้างข้อมูลร่างใบงาน
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        ข้อมูลคำตอบทั้งหมดที่พิมพ์ค้างไว้ในเครื่องนี้จะถูกลบออกและไม่สามารถกู้คืนได้ นักศึกษาต้องการดำเนินการต่อหรือไม่
+      </p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button type="button" onclick="closeClearModal()" class="px-4 py-2 rounded-xl border border-su-border bg-white text-slate-700 hover:bg-su-sage font-heading font-medium text-sm transition-colors">
+          ยกเลิก
+        </button>
+        <button type="button" onclick="confirmClearDraft()" class="px-4 py-2 rounded-xl bg-rose-600 text-white hover:bg-rose-700 font-heading font-semibold text-sm transition-colors">
+          ยืนยันล้างข้อมูล
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // ==========================================================================
+    // CONFIGURATION: วางลิงก์ Web App URL จาก Google Apps Script ของวิชา 713 325 ที่นี่
+    // ==========================================================================
+    const GOOGLE_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+    const DRAFT_KEY = "su_713325_week1_draft_v1";
+
+    // ==========================================================================
+    // DATA: PART 1 MULTIPLE CHOICE QUESTIONS (ไม่มีการเก็บเฉลยไว้ในไฟล์ฝั่งหน้าเว็บ)
+    // ==========================================================================
+    const MCQ_ITEMS = [
+      {
+        name: "q1",
+        num: 1,
+        question: "ตามทฤษฎีการแพร่กระจายนวัตกรรมของ Rogers (2003) ปัจจัยใดที่อธิบายได้ดีที่สุดว่าเหตุใดเทคโนโลยีการเกษตรที่มีประสิทธิภาพสูงอาจถูกปฏิเสธ หากขัดแย้งกับวิถีความเชื่อเดิมของชุมชน",
+        choices: [
+          { value: "ก", label: "ก. ความซับซ้อนของนวัตกรรม (Complexity)" },
+          { value: "ข", label: "ข. ความเข้ากันได้ทางวัฒนธรรมและค่านิยม (Compatibility)" },
+          { value: "ค", label: "ค. การสังเกตเห็นผลลัพธ์ได้ชัดเจน (Observability)" },
+          { value: "ง", label: "ง. ความสามารถในการทดลองปฏิบัติในพื้นที่ขนาดเล็ก (Trialability)" }
+        ]
+      },
+      {
+        name: "q2",
+        num: 2,
+        question: "ข้อใดอธิบายความสัมพันธ์ระหว่างความเชื่อและพิธีกรรมในสังคมเกษตรกรรมไทยได้ถูกต้องที่สุด",
+        choices: [
+          { value: "ก", label: "ก. พิธีกรรมมักเกิดขึ้นก่อน แล้วชุมชนจึงค่อยสร้างความเชื่อมาอธิบายในภายหลัง" },
+          { value: "ข", label: "ข. ความเชื่อเป็นสิ่งที่พิสูจน์ได้ทางวิทยาศาสตร์ ส่วนพิธีกรรมเป็นกิจกรรมนันทนาการของชุมชน" },
+          { value: "ค", label: "ค. พิธีกรรมคือการแสดงออกเชิงสัญลักษณ์และขั้นตอนปฏิบัติที่ทำให้ความเชื่ออันเป็นนามธรรมปรากฏเป็นรูปธรรมร่วมกัน" },
+          { value: "ง", label: "ง. ความเชื่อและพิธีกรรมทางการเกษตรของไทยมีที่มาจากคำสอนในพระพุทธศาสนาเพียงกระแสเดียว" }
+        ]
+      },
+      {
+        name: "q3",
+        num: 3,
+        question: "การที่นักส่งเสริมการเกษตรเข้าร่วมงานทำขวัญข้าวหรืองานบุญบั้งไฟของชุมชน เพื่อรับฟังวิถีชีวิต สร้างความคุ้นเคย และแลกเปลี่ยนความหมายร่วมกับเกษตรกร สอดคล้องกับมุมมองการสื่อสารแบบใดของ Carey (1989)",
+        choices: [
+          { value: "ก", label: "ก. มุมมองการส่งผ่านสาร (Transmission View)" },
+          { value: "ข", label: "ข. มุมมองเชิงพิธีกรรม (Ritual View)" },
+          { value: "ค", label: "ค. มุมมองการกำหนดด้วยเทคโนโลยี (Technological Determinism)" },
+          { value: "ง", label: "ง. มุมมองการสื่อสารมวลชนทางเดียว (One-way Communication)" }
+        ]
+      },
+      {
+        name: "q4",
+        num: 4,
+        question: "ตามแนวคิดทางจิตวิทยาของ Vyse (2013) เหตุผลสำคัญที่ทำให้ผู้ประกอบอาชีพเกษตรกรรมมักยึดโยงกับฤกษ์ยามและการเสี่ยงทายคือข้อใด",
+        choices: [
+          { value: "ก", label: "ก. เพื่อสร้างความมั่นคงทางใจและรับมือกับความไม่แน่นอนของธรรมชาติและผลผลิตที่ควบคุมไม่ได้" },
+          { value: "ข", label: "ข. เพราะเกษตรกรขาดโอกาสในการเข้าถึงข้อมูลข่าวสารจากภาครัฐ" },
+          { value: "ค", label: "ค. เพื่อช่วยลดต้นทุนค่าแรงงานและปัจจัยการผลิตในแปลงเกษตร" },
+          { value: "ง", label: "ง. เป็นข้อกำหนดบังคับตามระเบียบของชุมชนและองค์กรปกครองส่วนท้องถิ่น" }
+        ]
+      },
+      {
+        name: "q5",
+        num: 5,
+        question: "ข้อใดสะท้อนภูมิปัญญาด้านนิเวศวิทยาที่แฝงอยู่ในประเพณีเลี้ยงผีขุนน้ำและผีฝายของชุมชนเกษตรกรรมภาคเหนือได้ชัดเจนที่สุด",
+        choices: [
+          { value: "ก", label: "ก. การส่งเสริมการท่องเที่ยวเชิงวัฒนธรรมเพื่อสร้างรายได้เสริมให้หมู่บ้าน" },
+          { value: "ข", label: "ข. การรวมกลุ่มต่อรองราคาขายผลผลิตข้าวกับพ่อค้าคนกลาง" },
+          { value: "ค", label: "ค. การสร้างกลไกทางสังคมเพื่ออนุรักษ์ป่าต้นน้ำและจัดระเบียบการบำรุงรักษาระบบชลประทานร่วมกัน" },
+          { value: "ง", label: "ง. การปรับปรุงพันธุ์ข้าวทนแล้งด้วยเทคนิคทางเทคโนโลยีชีวภาพ" }
+        ]
+      }
+    ];
+
+    const TEXTAREA_IDS = [
+      "part21_q1",
+      "part21_q2",
+      "step1_action",
+      "step1_reason",
+      "step2_action",
+      "step2_reason",
+      "step3_action",
+      "step3_reason",
+      "local_name_practice",
+      "local_function",
+      "local_ecology",
+      "local_extension"
+    ];
+
+    const ERROR_RING_CLASSES = ["ring-2", "ring-rose-500", "border-rose-500", "bg-rose-50/40"];
+
+    // ==========================================================================
+    // RENDER: PART 1 RADIO CARDS
+    // ==========================================================================
+    function renderMcqQuestions() {
+      const container = document.getElementById("mcq-container");
+      container.innerHTML = MCQ_ITEMS.map((item) => {
+        const choicesHtml = item.choices.map((ch) => `
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-su-border bg-white hover:border-su-green/60 hover:bg-su-sage/40 cursor-pointer transition-colors has-[:checked]:border-su-green has-[:checked]:bg-su-sage/90">
+            <input type="radio" name="${item.name}" value="${ch.value}" class="mt-1 w-4 h-4 accent-su-green shrink-0" />
+            <span class="text-sm sm:text-base text-slate-700 leading-6">${ch.label}</span>
+          </label>
+        `).join("");
+
+        return `
+          <fieldset id="card-${item.name}" class="rounded-xl border border-su-border bg-su-sage/30 p-4 sm:p-5 space-y-3 transition-all print-break-avoid">
+            <legend class="font-medium text-sm sm:text-base text-su-deep leading-7">
+              <span class="font-heading font-bold text-su-green">ข้อที่ ${item.num}</span> ${item.question} <span class="text-rose-600">*</span>
+            </legend>
+            <div class="grid grid-cols-1 gap-2.5 pt-1">
+              ${choicesHtml}
+            </div>
+          </fieldset>
+        `;
+      }).join("");
+    }
+
+    // ==========================================================================
+    // UI HELPERS: FONT SIZE, ACCORDION, PRINT MIRRORS, ERROR RING
+    // ==========================================================================
+    function setFontSize(mode) {
+      const btnNormal = document.getElementById("btn-font-normal");
+      const btnLarge = document.getElementById("btn-font-large");
+      if (mode === "large") {
+        document.documentElement.style.fontSize = "18px";
+        btnLarge.className = "px-2 py-1 rounded-lg text-xs font-heading font-medium bg-su-green text-white transition-colors";
+        btnNormal.className = "px-2 py-1 rounded-lg text-xs font-heading font-medium text-slate-600 hover:text-su-deep transition-colors";
+      } else {
+        document.documentElement.style.fontSize = "16px";
+        btnNormal.className = "px-2 py-1 rounded-lg text-xs font-heading font-medium bg-su-green text-white transition-colors";
+        btnLarge.className = "px-2 py-1 rounded-lg text-xs font-heading font-medium text-slate-600 hover:text-su-deep transition-colors";
+      }
+      try {
+        localStorage.setItem("su_713325_ws1_font", mode);
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    function toggleRubric() {
+      const panel = document.getElementById("rubric-panel");
+      const btn = document.getElementById("rubric-toggle-btn");
+      const chevron = document.getElementById("rubric-chevron");
+      const isHidden = panel.classList.toggle("hidden");
+      btn.setAttribute("aria-expanded", String(!isHidden));
+      chevron.style.transform = isHidden ? "rotate(0deg)" : "rotate(180deg)";
+    }
+
+    function syncPrintMirrors() {
+      TEXTAREA_IDS.forEach((id) => {
+        const ta = document.getElementById(id);
+        const mirror = document.querySelector(`[data-print-mirror="${id}"]`);
+        if (ta && mirror) {
+          mirror.textContent = ta.value.trim() || "-";
+        }
+      });
+    }
+
+    function prepareAndPrint() {
+      syncPrintMirrors();
+      window.print();
+    }
+
+    function updateCharCounter(id) {
+      const el = document.getElementById(id);
+      const counter = document.getElementById("count-" + id);
+      if (el && counter) {
+        counter.textContent = el.value.trim().length + " ตัวอักษร";
+      }
+    }
+
+    function clearErrorStyle(el) {
+      if (!el) return;
+      ERROR_RING_CLASSES.forEach((cls) => el.classList.remove(cls));
+    }
+
+    function applyErrorStyle(el) {
+      if (!el) return;
+      ERROR_RING_CLASSES.forEach((cls) => el.classList.add(cls));
+    }
+
+    function showFormAlert(message) {
+      const box = document.getElementById("form-alert");
+      box.textContent = message;
+      box.classList.remove("hidden");
+    }
+
+    function hideFormAlert() {
+      const box = document.getElementById("form-alert");
+      box.classList.add("hidden");
+      box.textContent = "";
+    }
+
+    // ==========================================================================
+    // LIVE COMPLETION PROGRESS CALCULATION (21 REQUIRED ITEMS)
+    // ==========================================================================
+    function updateProgress() {
+      let completed = 0;
+      const total = 21; // 2 student fields + 5 MCQs + 12 textareas + 1 streams group + 1 pledge
+
+      if (document.getElementById("studentId").value.trim()) completed++;
+      if (document.getElementById("studentName").value.trim()) completed++;
+
+      MCQ_ITEMS.forEach((item) => {
+        if (document.querySelector(`input[name="${item.name}"]:checked`)) completed++;
+      });
+
+      TEXTAREA_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.value.trim().length > 0) completed++;
+      });
+
+      if (document.querySelectorAll('input[name="local_streams"]:checked').length > 0) completed++;
+      if (document.getElementById("integrityPledge").checked) completed++;
+
+      const pct = Math.round((completed / total) * 100);
+      document.getElementById("progress-label").textContent = `${completed} จาก ${total} รายการ (${pct}%)`;
+      document.getElementById("progress-bar").style.width = pct + "%";
+      document.getElementById("progress-wrap").setAttribute("aria-valuenow", String(pct));
+    }
+
+    // ==========================================================================
+    // AUTO-SAVE DRAFT & CLEAR DRAFT MODAL
+    // ==========================================================================
+    function collectFormData() {
+      const mcqAnswers = {};
+      MCQ_ITEMS.forEach((item) => {
+        const checked = document.querySelector(`input[name="${item.name}"]:checked`);
+        mcqAnswers[item.name] = checked ? checked.value : "";
+      });
+
+      const localStreams = Array.from(document.querySelectorAll('input[name="local_streams"]:checked'))
+        .map((cb) => cb.value);
+
+      const payload = {
+        studentId: document.getElementById("studentId").value.trim(),
+        studentName: document.getElementById("studentName").value.trim(),
+        studentGroup: document.getElementById("studentGroup").value.trim(),
+        mcqAnswers: mcqAnswers,
+        part21_q1: document.getElementById("part21_q1").value.trim(),
+        part21_q2: document.getElementById("part21_q2").value.trim(),
+        step1_action: document.getElementById("step1_action").value.trim(),
+        step1_reason: document.getElementById("step1_reason").value.trim(),
+        step2_action: document.getElementById("step2_action").value.trim(),
+        step2_reason: document.getElementById("step2_reason").value.trim(),
+        step3_action: document.getElementById("step3_action").value.trim(),
+        step3_reason: document.getElementById("step3_reason").value.trim(),
+        local_streams: localStreams,
+        local_name_practice: document.getElementById("local_name_practice").value.trim(),
+        local_function: document.getElementById("local_function").value.trim(),
+        local_ecology: document.getElementById("local_ecology").value.trim(),
+        local_extension: document.getElementById("local_extension").value.trim(),
+        integrityPledge: document.getElementById("integrityPledge").checked
+      };
+
+      return payload;
+    }
+
+    function saveDraft() {
+      try {
+        const draft = collectFormData();
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        document.getElementById("draft-badge-text").textContent = `บันทึกร่างอัตโนมัติในเครื่องแล้ว (${hh}.${mm} น.)`;
+      } catch (err) {
+        // Ignore storage quota or private mode issues
+      }
+      updateProgress();
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (!raw) return;
+        const draft = JSON.parse(raw);
+        if (!draft || typeof draft !== "object") return;
+
+        if (draft.studentId) document.getElementById("studentId").value = draft.studentId;
+        if (draft.studentName) document.getElementById("studentName").value = draft.studentName;
+        if (draft.studentGroup) document.getElementById("studentGroup").value = draft.studentGroup;
+
+        if (draft.mcqAnswers) {
+          MCQ_ITEMS.forEach((item) => {
+            const val = draft.mcqAnswers[item.name];
+            if (val) {
+              const radio = document.querySelector(`input[name="${item.name}"][value="${val}"]`);
+              if (radio) radio.checked = true;
+            }
+          });
+        }
+
+        TEXTAREA_IDS.forEach((id) => {
+          if (draft[id]) {
+            const el = document.getElementById(id);
+            if (el) el.value = draft[id];
+          }
+        });
+
+        if (Array.isArray(draft.local_streams)) {
+          document.querySelectorAll('input[name="local_streams"]').forEach((cb) => {
+            cb.checked = draft.local_streams.includes(cb.value);
+          });
+        }
+
+        if (draft.integrityPledge) {
+          document.getElementById("integrityPledge").checked = true;
+        }
+      } catch (err) {
+        // Ignore invalid draft JSON
+      }
+    }
+
+    function openClearModal() {
+      document.getElementById("clear-modal").classList.remove("hidden");
+    }
+
+    function closeClearModal() {
+      document.getElementById("clear-modal").classList.add("hidden");
+    }
+
+    function confirmClearDraft() {
+      try {
+        localStorage.removeItem(DRAFT_KEY);
+      } catch (err) {
+        // Ignore storage errors
+      }
+      document.getElementById("worksheet-form").reset();
+      document.getElementById("studentGroup").value = "ชั้นปีที่ 3 สาขาวิชาส่งเสริมการเกษตร";
+      TEXTAREA_IDS.forEach((id) => {
+        updateCharCounter(id);
+        clearErrorStyle(document.getElementById(id));
+      });
+      MCQ_ITEMS.forEach((item) => clearErrorStyle(document.getElementById("card-" + item.name)));
+      clearErrorStyle(document.getElementById("studentId"));
+      clearErrorStyle(document.getElementById("studentName"));
+      clearErrorStyle(document.getElementById("local-streams-group"));
+      clearErrorStyle(document.getElementById("pledge-box"));
+      hideFormAlert();
+      document.getElementById("receipt-panel").classList.add("hidden");
+      document.getElementById("status-result-box").classList.add("hidden");
+      document.getElementById("draft-badge-text").textContent = "ล้างข้อมูลร่างเรียบร้อยแล้ว";
+      updateProgress();
+      closeClearModal();
+    }
+
+    // ==========================================================================
+    // CHECK SUBMISSION STATUS VIA GOOGLE APPS SCRIPT (GET)
+    // ==========================================================================
+    function isScriptUrlConfigured() {
+      return Boolean(
+        GOOGLE_SCRIPT_URL &&
+        GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/") &&
+        !GOOGLE_SCRIPT_URL.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT")
+      );
+    }
+
+    async function checkSubmissionStatus() {
+      const idInput = document.getElementById("studentId");
+      const studentId = idInput.value.trim();
+      const box = document.getElementById("status-result-box");
+      const btn = document.getElementById("btn-check-status");
+
+      if (!studentId) {
+        applyErrorStyle(idInput);
+        idInput.focus();
+        box.className = "rounded-xl p-4 text-sm border border-rose-300 bg-rose-50 text-rose-800 no-print";
+        box.textContent = "กรุณากรอกรหัสนักศึกษาก่อนตรวจสอบสถานะการส่งงาน";
+        return;
+      }
+
+      clearErrorStyle(idInput);
+
+      if (!isScriptUrlConfigured()) {
+        box.className = "rounded-xl p-4 text-sm border border-amber-300 bg-amber-50 text-amber-900 no-print";
+        box.textContent = "ยังไม่ได้เชื่อมต่อลิงก์ Web App ของระบบรับส่งงาน (กรุณาแจ้งอาจารย์ผู้สอนวางลิงก์ Google Apps Script URL ในไฟล์ใบงานก่อนใช้งาน)";
+        return;
+      }
+
+      btn.disabled = true;
+      box.className = "rounded-xl p-4 text-sm border border-su-border bg-su-sage text-su-deep no-print";
+      box.textContent = "กำลังตรวจสอบสถานะการส่งงานในระบบ...";
+
+      try {
+        const response = await fetch(GOOGLE_SCRIPT_URL + "?studentId=" + encodeURIComponent(studentId), {
+          method: "GET"
+        });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const result = await response.json();
+
+        if (result.found || result.submitted) {
+          const submittedAt = result.submittedAt || "-";
+          const count = result.count || result.attempt || 1;
+          const scoreText = typeof result.mcqScore === "number" ? ` คะแนนตอนที่ 1 ปรนัย ${result.mcqScore} / 5 คะแนน` : "";
+          box.className = "rounded-xl p-4 text-sm border border-su-green/40 bg-su-sage text-su-deep no-print";
+          box.textContent = `พบประวัติการส่งงานของรหัส ${studentId} จำนวน ${count} ครั้ง ล่าสุดเมื่อ ${submittedAt}${scoreText}`;
+        } else {
+          box.className = "rounded-xl p-4 text-sm border border-slate-300 bg-slate-50 text-slate-700 no-print";
+          box.textContent = `ยังไม่พบประวัติการส่งใบงานของรหัส ${studentId} ในระบบ`;
+        }
+      } catch (err) {
+        box.className = "rounded-xl p-4 text-sm border border-rose-300 bg-rose-50 text-rose-800 no-print";
+        box.textContent = "ไม่สามารถเชื่อมต่อระบบตรวจสอบสถานะได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // ==========================================================================
+    // FORM VALIDATION & SUBMISSION VIA GOOGLE APPS SCRIPT (POST)
+    // ==========================================================================
+    function validateWorksheet() {
+      hideFormAlert();
+      let firstInvalid = null;
+      const missingLabels = [];
+
+      const markInvalid = (el, label) => {
+        applyErrorStyle(el);
+        if (!firstInvalid) firstInvalid = el;
+        missingLabels.push(label);
+      };
+
+      // 1. Student Info
+      const studentIdEl = document.getElementById("studentId");
+      const studentNameEl = document.getElementById("studentName");
+      clearErrorStyle(studentIdEl);
+      clearErrorStyle(studentNameEl);
+
+      if (!studentIdEl.value.trim()) markInvalid(studentIdEl, "รหัสนักศึกษา");
+      if (!studentNameEl.value.trim()) markInvalid(studentNameEl, "ชื่อ-นามสกุล");
+
+      // 2. Part 1 MCQs
+      MCQ_ITEMS.forEach((item) => {
+        const card = document.getElementById("card-" + item.name);
+        clearErrorStyle(card);
+        if (!document.querySelector(`input[name="${item.name}"]:checked`)) {
+          markInvalid(card, `แบบทดสอบปรนัย ข้อที่ ${item.num}`);
+        }
+      });
+
+      // 3. Part 2.1 & 2.2 Textareas
+      const textareaLabels = {
+        part21_q1: "ส่วนที่ 2.1 ข้อย่อย 1",
+        part21_q2: "ส่วนที่ 2.1 ข้อย่อย 2",
+        step1_action: "ส่วนที่ 2.2 ขั้นที่ 1 แนวทางปฏิบัติ",
+        step1_reason: "ส่วนที่ 2.2 ขั้นที่ 1 เหตุผลรองรับ",
+        step2_action: "ส่วนที่ 2.2 ขั้นที่ 2 แนวทางปฏิบัติ",
+        step2_reason: "ส่วนที่ 2.2 ขั้นที่ 2 เหตุผลรองรับ",
+        step3_action: "ส่วนที่ 2.2 ขั้นที่ 3 แนวทางปฏิบัติ",
+        step3_reason: "ส่วนที่ 2.2 ขั้นที่ 3 เหตุผลรองรับ",
+        local_name_practice: "ส่วนที่ 2.3 ประเด็นที่ 1 ชื่อความเชื่อและลักษณะการปฏิบัติ",
+        local_function: "ส่วนที่ 2.3 ประเด็นที่ 2 หน้าที่ทางจิตใจและสังคม",
+        local_ecology: "ส่วนที่ 2.3 ประเด็นที่ 3 ภูมิปัญญาหรือมิติทางนิเวศวิทยา",
+        local_extension: "ส่วนที่ 2.3 ประเด็นที่ 4 แนวทางเชื่อมโยงสู่งานส่งเสริมการเกษตร"
+      };
+
+      // Validate 2.1 and 2.2 before 2.3 streams
+      ["part21_q1", "part21_q2", "step1_action", "step1_reason", "step2_action", "step2_reason", "step3_action", "step3_reason"].forEach((id) => {
+        const el = document.getElementById(id);
+        clearErrorStyle(el);
+        if (!el.value.trim()) markInvalid(el, textareaLabels[id]);
+      });
+
+      // 4. Part 2.3 Belief Streams Checkboxes
+      const streamsBox = document.getElementById("local-streams-group");
+      clearErrorStyle(streamsBox);
+      if (document.querySelectorAll('input[name="local_streams"]:checked').length === 0) {
+        markInvalid(streamsBox, "ส่วนที่ 2.3 กระแสความเชื่อไทยที่เกี่ยวข้อง");
+      }
+
+      // 5. Part 2.3 Textareas
+      ["local_name_practice", "local_function", "local_ecology", "local_extension"].forEach((id) => {
+        const el = document.getElementById(id);
+        clearErrorStyle(el);
+        if (!el.value.trim()) markInvalid(el, textareaLabels[id]);
+      });
+
+      // 6. Integrity Pledge
+      const pledgeBox = document.getElementById("pledge-box");
+      clearErrorStyle(pledgeBox);
+      if (!document.getElementById("integrityPledge").checked) {
+        markInvalid(pledgeBox, "ช่องยืนยันความซื่อสัตย์ทางวิชาการ");
+      }
+
+      if (firstInvalid) {
+        const previewList = missingLabels.slice(0, 4).join(" / ");
+        const moreText = missingLabels.length > 4 ? ` และอีก ${missingLabels.length - 4} รายการ` : "";
+        showFormAlert(`กรุณากรอกข้อมูลให้ครบถ้วนก่อนส่งใบงาน รายการที่ยังว่าง ได้แก่ ${previewList}${moreText}`);
+        firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (typeof firstInvalid.focus === "function") {
+          firstInvalid.focus({ preventScroll: true });
+        }
+        return false;
+      }
+
+      return true;
+    }
+
+    async function handleFormSubmit(event) {
+      event.preventDefault();
+      if (!validateWorksheet()) return;
+
+      if (!isScriptUrlConfigured()) {
+        showFormAlert("ยังไม่สามารถส่งงานออนไลน์ได้ เนื่องจากยังไม่ได้ตั้งค่าลิงก์ Google Apps Script Web App URL ในไฟล์นี้ กรุณากดปุ่ม พิมพ์ / บันทึกเป็น PDF สำรอง เก็บคำตอบไว้ก่อนแล้วแจ้งอาจารย์ผู้สอนครับ");
+        return;
+      }
+
+      const btn = document.getElementById("btn-submit");
+      const spinner = document.getElementById("submit-spinner");
+      const btnText = document.getElementById("submit-btn-text");
+
+      btn.disabled = true;
+      spinner.classList.remove("hidden");
+      btnText.textContent = "กำลังบันทึกข้อมูลและตรวจคะแนนตอนที่ 1...";
+      hideFormAlert();
+
+      const payload = collectFormData();
+      payload.integrityPledge = true;
+
+      try {
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error("เซิร์ฟเวอร์ตอบกลับด้วยรหัส " + response.status);
+        }
+
+        const result = await response.json();
+        if (result.ok === false || result.status === "error") {
+          throw new Error(result.message || "เกิดข้อผิดพลาดในการบันทึกข้อมูล");
+        }
+
+        // Populate Receipt Panel
+        const fallbackTime = new Date().toLocaleString("th-TH", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+
+        document.getElementById("receipt-id").textContent = result.studentId || payload.studentId;
+        document.getElementById("receipt-name").textContent = payload.studentName;
+        document.getElementById("receipt-time").textContent = result.submittedAt || fallbackTime;
+        document.getElementById("receipt-attempt").textContent = `ครั้งที่ ${result.attempt || 1}`;
+
+        const mcqScore = typeof result.mcqScore === "number" ? result.mcqScore : "-";
+        const mcqTotal = typeof result.mcqTotal === "number" ? result.mcqTotal : 5;
+        document.getElementById("receipt-score").textContent = `${mcqScore} / ${mcqTotal}`;
+
+        const receipt = document.getElementById("receipt-panel");
+        receipt.classList.remove("hidden");
+        receipt.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        syncPrintMirrors();
+      } catch (err) {
+        showFormAlert(`ไม่สามารถส่งใบงานได้ในขณะนี้ (${err.message}) คำตอบทั้งหมดยังถูกบันทึกร่างไว้ในเครื่อง กรุณาลองกดส่งใหม่อีกครั้ง หรือกด พิมพ์ / บันทึกเป็น PDF สำรอง ไว้ก่อนครับ`);
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add("hidden");
+        btnText.textContent = "ส่งใบงานออนไลน์";
+      }
+    }
+
+    // ==========================================================================
+    // INITIALIZATION & EVENT LISTENERS
+    // ==========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Render Part 1 MCQ Cards
+      renderMcqQuestions();
+
+      // 2. Restore Font Preference
+      try {
+        const savedFont = localStorage.getItem("su_713325_ws1_font");
+        if (savedFont === "large") setFontSize("large");
+      } catch (err) {
+        // Ignore storage errors
+      }
+
+      // 3. Restore Auto-Saved Draft
+      loadDraft();
+
+      // 4. Bind Live Listeners for Student Inputs
+      ["studentId", "studentName", "studentGroup"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("input", () => {
+          clearErrorStyle(el);
+          saveDraft();
+        });
+      });
+
+      // 5. Bind Live Listeners for MCQs
+      MCQ_ITEMS.forEach((item) => {
+        document.querySelectorAll(`input[name="${item.name}"]`).forEach((radio) => {
+          radio.addEventListener("change", () => {
+            clearErrorStyle(document.getElementById("card-" + item.name));
+            saveDraft();
+          });
+        });
+      });
+
+      // 6. Bind Live Listeners & Character Counters for Textareas
+      TEXTAREA_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        updateCharCounter(id);
+        el.addEventListener("input", () => {
+          clearErrorStyle(el);
+          updateCharCounter(id);
+          saveDraft();
+        });
+      });
+
+      // 7. Bind Live Listeners for Local Streams Checkboxes
+      document.querySelectorAll('input[name="local_streams"]').forEach((cb) => {
+        cb.addEventListener("change", () => {
+          clearErrorStyle(document.getElementById("local-streams-group"));
+          saveDraft();
+        });
+      });
+
+      // 8. Bind Live Listener for Integrity Pledge
+      document.getElementById("integrityPledge").addEventListener("change", () => {
+        clearErrorStyle(document.getElementById("pledge-box"));
+        saveDraft();
+      });
+
+      // 9. Form Submit Listener & Beforeprint Hook
+      document.getElementById("worksheet-form").addEventListener("submit", handleFormSubmit);
+      window.addEventListener("beforeprint", syncPrintMirrors);
+
+      // 10. Initial Progress Update
+      updateProgress();
+    });
+  </script>
+</body>
+</html>
