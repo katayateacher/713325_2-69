@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สัปดาห์ที่ 2 | รายวิชา 713 325 การสื่อสารในบริบทความเชื่อและโหราศาสตร์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1E3A3A;
+      --primary-light: #2C5555;
+      --accent: #B7791F;
+      --accent-soft: #FDF6E7;
+      --bg: #F8F6F2;
+      --surface: #FFFFFF;
+      --text: #222B2B;
+      --muted: #5A6767;
+      --border: #E2DDD5;
+      --danger-bg: #FEF2F2;
+      --danger-border: #DC2626;
+      --success-bg: #ECFDF5;
+      --success-border: #059669;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Sarabun', 'TH Sarabun PSK', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(30, 58, 58, 0.96);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      padding: 12px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      color: #F6E0B5;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,0.15); }
+    .nav-links a.cta {
+      background: var(--accent);
+      font-weight: 600;
+    }
+    .nav-links a.cta:hover { background: #9C6516; }
+
+    .hero {
+      background: linear-gradient(135deg, #1E3A3A 0%, #2C5555 60%, #3E5C50 100%);
+      color: #fff;
+      padding: 44px 20px 38px;
+    }
+    .hero-inner { max-width: 1040px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      background: rgba(246, 224, 181, 0.2);
+      border: 1px solid rgba(246, 224, 181, 0.5);
+      color: #F6E0B5;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.35;
+    }
+    .hero p.subtitle {
+      margin: 0 0 22px;
+      color: #E2EFEF;
+      font-size: 18px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      background: rgba(255,255,255,0.08);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.14);
+      font-size: 15px;
+    }
+    .meta-item strong {
+      display: block;
+      color: #F6E0B5;
+      font-size: 13px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 28px auto 60px;
+      padding: 0 20px;
+    }
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+    }
+    h2.sec-title {
+      margin: 0 0 16px;
+      font-size: 23px;
+      color: var(--primary);
+      border-left: 5px solid var(--accent);
+      padding-left: 14px;
+      line-height: 1.35;
+    }
+    h3.sub-title {
+      margin: 22px 0 10px;
+      font-size: 19px;
+      color: var(--primary-light);
+    }
+    p { margin: 0 0 14px; text-align: justify; }
+    ul, ol { margin: 0 0 14px; padding-left: 24px; }
+    li { margin-bottom: 6px; }
+
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 16px 18px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+    .callout.pdpa {
+      background: #EEF6F6;
+      border-left-color: var(--primary);
+    }
+    .callout-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .table-wrap { overflow-x: auto; margin: 16px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15.5px;
+      min-width: 640px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 11px 13px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+    tbody tr:nth-child(even) { background: #FAF8F4; }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .filter-btn {
+      border: 1px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .house-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 14px;
+    }
+    .house-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px;
+      background: #FCFBF9;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .house-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+    }
+    .house-tag {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .house-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 6px;
+    }
+    .house-orig { font-size: 15px; margin-bottom: 8px; }
+    .house-comm {
+      font-size: 14.5px;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+      margin: 0;
+    }
+
+    .chart-table { min-width: 780px; }
+    .chart-table th { text-align: center; font-size: 13.5px; padding: 8px 4px; }
+    .chart-table td { padding: 4px; height: 40px; }
+    .chart-table input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 6px 2px;
+    }
+    .chart-table input:focus {
+      outline: 2px solid var(--accent);
+      background: #fff;
+      border-radius: 4px;
+    }
+
+    .mongkol-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .mongkol-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fff;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mongkol-num {
+      background: var(--primary);
+      color: #F6E0B5;
+      font-weight: 700;
+      font-size: 13px;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .step-tab {
+      border: 2px solid var(--border);
+      background: #FAF8F4;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .step-tab strong { display: block; color: var(--primary); font-size: 15px; }
+    .step-tab span { font-size: 13.5px; color: var(--muted); }
+    .step-tab.active { border-color: var(--accent); background: var(--accent-soft); }
+    .step-panel {
+      display: none;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      background: #FCFBF9;
+    }
+    .step-panel.active { display: block; }
+
+    .compare-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .bad-box {
+      background: var(--danger-bg);
+      border-left: 4px solid var(--danger-border);
+      padding: 14px 16px;
+      border-radius: 8px;
+    }
+    .good-box {
+      background: var(--success-bg);
+      border-left: 4px solid var(--success-border);
+      padding: 14px 16px;
+      border-radius: 8px;
+    }
+
+    .action-banner {
+      background: linear-gradient(135deg, #1E3A3A, #2C5555);
+      color: #fff;
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .action-banner h3 { margin: 0 0 6px; color: #F6E0B5; font-size: 21px; }
+    .action-banner p { margin: 0; color: #E2EFEF; font-size: 15.5px; text-align: left; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-primary, .btn-secondary {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15.5px;
+      display: inline-block;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #9C6516; }
+    .btn-secondary { background: #fff; color: var(--primary); }
+    .btn-secondary:hover { background: #F1EFEA; }
+
+    .ref-list p {
+      padding-left: 32px;
+      text-indent: -32px;
+      font-size: 15px;
+      margin-bottom: 10px;
+      text-align: left;
+      word-break: break-word;
+    }
+
+    @media (max-width: 640px) {
+      section.card { padding: 18px; }
+      .hero { padding: 30px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">← 713 325 สัปดาห์ที่ 2</a>
+      <nav class="nav-links">
+        <a href="#sec1">ปรัชญาศาสนา</a>
+        <a href="#sec2">พุทธวิถี</a>
+        <a href="#sec3">ความมั่นคงทางใจ</a>
+        <a href="#sec4">พยากรณ์จาก Case Study</a>
+        <a href="#sec5">กิจกรรมและรูบิค</a>
+        <a href="worksheet-week2.html" class="cta">ทำใบงานสัปดาห์ที่ 2</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="badge">สัปดาห์ที่ 2 • ภาคการศึกษาที่ 2 ปีการศึกษา 2569 • CLO1 (PLO6)</span>
+      <h1>ปรัชญาศาสนาเบื้องต้น พุทธวิถี ความมั่นคงทางใจของชุมชนเกษตรกรรม และการพยากรณ์เบื้องต้นจากกรณีศึกษา</h1>
+      <p class="subtitle">รายวิชา 713 325 การสื่อสารในบริบทความเชื่อและโหราศาสตร์ (Communication in the Context of Beliefs and Astrology)</p>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <strong>อาจารย์ผู้สอน</strong>
+          อาจารย์ กตญ มหาชนะวงศ์ สุวรรณแพทย์ และผู้ช่วยศาสตราจารย์ ดร.พิสิษฐ์ สุวรรณแพทย์
+        </div>
+        <div class="meta-item">
+          <strong>หน่วยงานและหลักสูตร</strong>
+          สาขาวิชาส่งเสริมการเกษตร คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร วิทยาเขตสารสนเทศเพชรบุรี
+        </div>
+        <div class="meta-item">
+          <strong>เวลาเรียนและหน่วยกิต</strong>
+          3 (2-3-4) ในชั้นเรียน 5 ชั่วโมง และศึกษาด้วยตนเอง 4 ชั่วโมง
+        </div>
+        <div class="meta-item">
+          <strong>เวลาให้คำปรึกษาทางวิชาการ</strong>
+          วันจันทร์ถึงวันศุกร์ เวลา 13.00–15.30 น. (นัดหมายล่วงหน้า ณ ห้องพักอาจารย์ หรือออนไลน์)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="card">
+      <h2 class="sec-title">วัตถุประสงค์การเรียนรู้ประจำสัปดาห์ที่ 2</h2>
+      <p><strong>ผลลัพธ์การเรียนรู้ที่มุ่งเน้น (CLO1)</strong> อธิบายประเพณี วัฒนธรรม ความเชื่อ ปรัชญาศาสนาเบื้องต้น และวิถีชีวิตที่เกี่ยวข้องกับการเกษตรและโหราศาสตร์ในสังคมไทยได้ (เชื่อมโยง PLO6)</p>
+      <ol>
+        <li>อธิบายความหมายและหน้าที่พื้นฐานของปรัชญาศาสนา ตลอดจนบทบาทของวัดและปฏิทินงานบุญในวิถีชีวิตชุมชนเกษตรกรรมไทยได้</li>
+        <li>จำแนกความแตกต่างระหว่างพุทธวิถีเชิงปัญญา (กฎแห่งกรรมตามหลักเหตุปัจจัย สันโดษ มัชฌิมาปฏิปทา และสังคหวัตถุ 4) กับความเชื่อแบบยอมจำนนต่อโชคชะตา และเชื่อมโยงสู่งานส่งเสริมการเกษตรได้</li>
+        <li>วิเคราะห์กลไกการสร้างความมั่นคงทางใจและการเผชิญปัญหาด้วยศรัทธา (Religious Coping) ของเกษตรกร พร้อมเสนอแนวทางการสื่อสารที่เคารพศรัทธาและส่งเสริมการแก้ปัญหาอย่างเป็นเหตุเป็นผลได้</li>
+        <li>อธิบายความหมายของภพทั้ง 12 ภพ โครงสร้างแบบบันทึกดวงชะตาเบื้องต้น และบูรณาการหลักมงคลชีวิต 38 ประการในการฝึกพยากรณ์และสื่อสารเชิงจริยธรรมจากกรณีศึกษาสมมติภายใต้หลัก PDPA ได้</li>
+      </ol>
+    </section>
+
+    <section class="card" id="sec1">
+      <h2 class="sec-title">1. ปรัชญาศาสนาเบื้องต้นกับหน้าที่ของศาสนาในสังคมเกษตรกรรม</h2>
+
+      <h3 class="sub-title">1.1 ความหมายและหน้าที่พื้นฐานของศาสนาในวิถีชีวิตมนุษย์</h3>
+      <p>ในสัปดาห์ที่ 1 นักศึกษาได้ทำความเข้าใจว่าสังคมเกษตรกรรมไทยมีระบบความเชื่อแบบผสมผสานที่เชื่อมโยงความเชื่อดั้งเดิมเรื่องจิตวิญญาณธรรมชาติ คติพราหมณ์–โหราศาสตร์ และพระพุทธศาสนาเข้าไว้ด้วยกัน สำหรับสัปดาห์ที่ 2 นี้จะเจาะลึกสู่รากฐานทางความคิดที่สำคัญยิ่งประการหนึ่งของชุมชนเกษตรกรรม นั่นคือปรัชญาศาสนาเบื้องต้นและพุทธวิถีซึ่งทำหน้าที่หล่อหลอมโลกทัศน์ จริยธรรม และความมั่นคงทางจิตใจของเกษตรกรไทยตั้งแต่อดีตจนถึงปัจจุบัน</p>
+      <p>ในทางปรัชญาและมานุษยวิทยา ศาสนา (Religion) มิได้จำกัดอยู่เพียงความศรัทธาต่อสิ่งศักดิ์สิทธิ์หรือการประกอบพิธีกรรมเท่านั้น แต่ประกอบด้วยองค์ประกอบสำคัญสี่มิติที่สัมพันธ์กัน ได้แก่ มิติคำสอนและโลกทัศน์ที่อธิบายความหมายของชีวิตและธรรมชาติ มิติจริยธรรมที่เป็นเกณฑ์กำหนดความดีความชั่วในการอยู่ร่วมกัน มิติพิธีกรรมที่เป็นการแสดงออกเชิงสัญลักษณ์ร่วมกันของชุมชน และมิติสถาบันทางสังคมที่มีศาสนสถานและผู้นำทางศาสนาเป็นผู้สืบทอดคำสอน (อมรา พงศาพิชญ์, 2547)</p>
+
+      <h3 class="sub-title">1.2 บทบาทของวัดและปฏิทินศาสนาในชุมชนเกษตรกรรมไทย</h3>
+      <p>เสฐียรโกเศศ (2531) สะท้อนภาพวิถีชีวิตชาวนาไทยว่า ปฏิทินงานบุญทางศาสนาในแต่ละเดือนของปี เช่น ฮีตสิบสองในภาคอีสาน ประเพณีสลากภัตในภาคเหนือและภาคกลาง หรือบุญเดือนสิบในภาคใต้ ล้วนถูกจัดวางให้สอดคล้องกับจังหวะเวลาของการเพาะปลูก การดูแลแปลง และการเก็บเกี่ยวผลผลิตอย่างแนบแน่น</p>
+      <p>หากมองผ่านมุมมองการสื่อสารเชิงพิธีกรรม (Ritual View) ของ Carey (1989) และงานศึกษาของกาญจนา แก้วเทพ (2552) วัดและงานบุญประจำปีของชุมชนเกษตรกรรมทำหน้าที่เป็น <strong>“พื้นที่สื่อสารสาธารณะ” (Public Sphere)</strong> ของหมู่บ้าน เป็นเวทีที่เกษตรกรต่างช่วงวัยมาพบปะแลกเปลี่ยนข่าวสารเรื่องดินฟ้าอากาศ ราคาพืชผล พันธุ์พืช และปัญหาการผลิต รวมถึงเป็นกลไกสะสมทุนทางสังคม (Social Capital) ที่สร้างความไว้วางใจระหว่างคนในชุมชน</p>
+    </section>
+
+    <section class="card" id="sec2">
+      <h2 class="sec-title">2. พุทธวิถีและหลักธรรมพื้นฐานที่เกื้อกูลการดำเนินชีวิตเกษตรกร</h2>
+
+      <h3 class="sub-title">2.1 กฎแห่งกรรมและหลักเหตุปัจจัยกับความเข้าใจที่คลาดเคลื่อนเรื่องโชคชะตา</h3>
+      <p>เมื่อเกษตรกรประสบภาวะภัยแล้ง ศัตรูพืชระบาด หรือราคาผลผลิตตกต่ำ เกษตรกรบางส่วนอาจแสดงความท้อแท้และสรุปว่า “เป็นเพราะกรรมเก่า” จนเกิดท่าทียอมจำนนและไม่กล้าปรับปรุงวิธีการผลิต อย่างไรก็ตาม พระพรหมคุณาภรณ์ (ป. อ. ปยุตฺโต) (2555) อธิบายไว้ชัดเจนในคัมภีร์พุทธธรรมว่า แนวคิดที่เชื่อว่าทุกสิ่งทุกอย่างในปัจจุบันล้วนถูกกำหนดมาแล้วจากกรรมเก่าจนแก้ไขไม่ได้เรียกว่า <strong>“ปุพเพกตเหตุวาท”</strong> ซึ่งเป็นลัทธิความเชื่อที่พระพุทธศาสนาปฏิเสธ</p>
+      <p>พุทธวิถีตั้งอยู่บนหลักความจริงตามธรรมชาติเรื่องเหตุและปัจจัยที่เรียกว่า <strong>“อิทัปปัจจยตา”</strong> และกฎแห่งกรรมที่เน้น <strong>“กรรมในปัจจุบัน”</strong> ความสำเร็จหรือความเสียหายในแปลงเกษตรเป็นผลรวมของเหตุปัจจัยตามหลัก <strong>นิยาม 5</strong> เช่น สภาพดินฟ้าอากาศ (อุตุนิยาม) พันธุ์พืชและระบบนิเวศ (พีชนิยาม) และการจัดการดูแลแปลงของเกษตรกร (กรรมนิยาม) ความเข้าใจที่ถูกต้องตามพุทธวิถีช่วยเปลี่ยนท่าทีจากความสิ้นหวังไปสู่การสืบหาเหตุปัจจัยอย่างมีเหตุผลด้วยหลัก <strong>“โยนิโสมนสิการ”</strong></p>
+
+      <h3 class="sub-title">2.2 หลักธรรมเพื่อการพัฒนาตนเองและการจัดการฟาร์มอย่างยั่งยืน</h3>
+      <p>พุทธวิถียังมีหลักธรรมสำคัญที่เชื่อมโยงสู่งานส่งเสริมการเกษตรสมัยใหม่ได้อย่างมีพลัง ได้แก่ <strong>มัชฌิมาปฏิปทา</strong> (ทางสายกลาง ความพอดีและการสร้างภูมิคุ้มกัน) <strong>อิทธิบาท 4</strong> (ฉันทะ วิริยะ จิตตะ วิมังสา) <strong>สันโดษ</strong> (ความยินดีพอใจในผลผลิตและรายได้ที่ได้มาจากความเพียรอันสุจริตตามกำลังความสามารถ ไม่โลภเกินตัวจนต้องกู้หนี้ยืมสินเกินศักยภาพ) และ <strong>สังคหวัตถุ 4</strong> (ทาน ปิยวาจา อัตถจริยา สมานัตตตา)</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:20%;">หลักธรรมสำคัญ</th>
+              <th style="width:26%;">การตีความแบบยอมจำนน (คลาดเคลื่อนจากพุทธวิถี)</th>
+              <th style="width:27%;">พุทธวิถีเชิงปัญญา (พระพรหมคุณาภรณ์, 2555)</th>
+              <th style="width:27%;">การประยุกต์ในงานส่งเสริมการเกษตร</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>กฎแห่งกรรมและอิทัปปัจจยตา</strong></td>
+              <td>เชื่อว่าผลผลิตตกต่ำเกิดจากกรรมเก่าที่แก้ไม่ได้ ต้องรอโชคชะตาหรือพิธีแก้กรรม</td>
+              <td>ทุกผลลัพธ์เกิดจากเหตุปัจจัยและต้องแก้ไขที่เหตุปัจจุบันด้วยปัญญาและความเพียร</td>
+              <td>ชวนเกษตรกรวิเคราะห์สาเหตุของปัญหาแปลงเกษตรอย่างเป็นระบบ เช่น ดิน น้ำ ศัตรูพืช</td>
+            </tr>
+            <tr>
+              <td><strong>สันโดษ</strong><br>(ความพอใจในสิ่งที่ได้โดยชอบ)</td>
+              <td>เข้าใจผิดว่าคือการหยุดนิ่งไม่พัฒนา ไม่ยอมรับความรู้หรือเทคโนโลยีใหม่</td>
+              <td>ความพอใจในผลที่ได้จากความเพียรอันสุจริต ไม่โลภเกินกำลังและไม่เบียดเบียน</td>
+              <td>ส่งเสริมการพัฒนาฟาร์มตามศักยภาพทุนที่มี ลดการกู้หนี้ยืมสินลงทุนเกินตัว</td>
+            </tr>
+            <tr>
+              <td><strong>มัชฌิมาปฏิปทา</strong><br>(ทางสายกลาง)</td>
+              <td>ทำเกษตรแบบปล่อยตามยถากรรม หรือเร่งใช้สารเคมีเกินขนาดเพื่อหวังผลเร็ว</td>
+              <td>ความพอดีที่สอดคล้องกับเหตุผล ความสมดุล และการสร้างภูมิคุ้มกันชีวิต</td>
+              <td>ส่งเสริมเกษตรผสมผสาน การจัดการศัตรูพืชแบบพอดี และลดความเสี่ยงทางรายได้</td>
+            </tr>
+            <tr>
+              <td><strong>สังคหวัตถุ 4</strong><br>(ทาน ปิยวาจา อัตถจริยา สมานัตตตา)</td>
+              <td>มองการทำบุญเป็นเพียงเรื่องส่วนบุคคลหรือการแข่งขันสร้างหน้าตาทางสังคม</td>
+              <td>หลักยึดเหนี่ยวน้ำใจเพื่อการแบ่งปัน พูดจาเกื้อกูล ช่วยเหลือ และวางตนเสมอภาค</td>
+              <td>สร้างความเข้มแข็งให้กลุ่มเกษตรกร วิสาหกิจชุมชน และสหกรณ์การเกษตร</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="sec3">
+      <h2 class="sec-title">3. ฐานคิดเรื่องความมั่นคงทางใจของชุมชนเกษตรกรรมและการสื่อสารของนักส่งเสริม</h2>
+
+      <h3 class="sub-title">3.1 การเผชิญปัญหาด้วยศรัทธาและปัญญา (Religious Coping)</h3>
+      <p>Kenneth I. Pargament (1997) อธิบายแนวคิดเรื่อง <strong>การเผชิญปัญหาทางศาสนา (Religious Coping)</strong> ออกเป็นสองลักษณะสำคัญ ได้แก่ <strong>การเผชิญปัญหาทางศาสนาเชิงบวก (Positive Religious Coping)</strong> ซึ่งใช้ศรัทธา พิธีกรรม และกำลังใจจากชุมชนเป็นฐานพลังใจในการตั้งสติ ยอมรับความจริง และลงมือแก้ไขปัญหาอย่างมีความหวัง กับ <strong>การเผชิญปัญหาแบบยอมจำนน (Passive Deferral / Negative Religious Coping)</strong> เช่น การโทษว่าเป็นเวรกรรมที่แก้ไม่ได้หรือรอคอยปาฏิหาริย์โดยไม่ปรับปรุงการจัดการ แนวคิดนี้สอดคล้องกับ Vyse (2013) และชี้ว่าหน้าที่ของนักส่งเสริมการเกษตรคือการประคับประคองให้ศรัทธาเกื้อหนุนการลงมือแก้ปัญหาอย่างเป็นรูปธรรม</p>
+
+      <h3 class="sub-title">3.2 แนวทางการสื่อสารเชิงจิตวิทยาและปฏิทินงานบุญเกษตร</h3>
+      <p>หลักการให้คำปรึกษาเชิงจิตวิทยาของสมโภชน์ เอี่ยมสุภาษิต (2562) และหลักการสื่อสารเพื่อการพัฒนาการเกษตรของประสิทธิ์ มะหะหมัด (2557) ชี้ตรงกันว่า จุดเริ่มต้นที่มีประสิทธิภาพที่สุดคือ <strong>“การรับฟังอย่างตั้งใจโดยไม่ตัดสิน”</strong> และการสะท้อนความรู้สึก เมื่อเกษตรกรผ่อนคลายและเกิดความมั่นคงทางใจแล้ว จึงใช้คำถามปลายเปิดตามหลักโยนิโสมนสิการและประสานเครือข่ายงานบุญตามปฏิทินเกษตร</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22%;">ประเพณีและกิจกรรมทางศาสนา</th>
+              <th style="width:23%;">ช่วงเวลาในปฏิทินเกษตรกรรมไทย</th>
+              <th style="width:27%;">หน้าที่ต่อความมั่นคงทางใจและความสัมพันธ์ชุมชน</th>
+              <th style="width:28%;">โอกาสและแนวทางเชื่อมโยงของนักส่งเสริมการเกษตร</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ทำบุญกลางบ้านและบุญซำฮะ</strong></td>
+              <td>ช่วงก่อนเข้าฤดูฝนและเริ่มต้นฤดูการเพาะปลูก</td>
+              <td>ขจัดความกังวลต่อโรคระบาดภัยแล้ง และสร้างขวัญกำลังใจร่วมกันของคนทั้งหมู่บ้าน</td>
+              <td>ใช้เวทีรวมตัวของชุมชนสื่อสารแผนเพาะปลูก การเตรียมดิน และข้อมูลพยากรณ์อากาศ</td>
+            </tr>
+            <tr>
+              <td><strong>ประเพณีสลากภัตและบุญข้าวประดับดิน</strong></td>
+              <td>ช่วงกลางฤดูเพาะปลูกและฤดูผลไม้ออกผล</td>
+              <td>แสดงความกตัญญูต่อบรรพบุรุษและแบ่งปันผลผลิตช่วงต้นฤดู สร้างความผูกพันระหว่างวัดกับบ้าน</td>
+              <td>ส่งเสริมการแลกเปลี่ยนพันธุ์พืชท้องถิ่นและการเฝ้าระวังศัตรูพืชในสวนผลไม้และแปลงนา</td>
+            </tr>
+            <tr>
+              <td><strong>ประเพณีบุญเดือนสิบและบุญข้าวสาก</strong></td>
+              <td>ช่วงข้าวเริ่มตั้งท้องและก่อนเข้าสู่ฤดูเก็บเกี่ยว</td>
+              <td>เสริมความมั่นคงทางใจผ่านการอุทิศส่วนกุศล ลดความตึงเครียดระหว่างรอผลผลิตออกสู่ตลาด</td>
+              <td>ประสานผู้นำชุมชนและวัดเพื่อสื่อสารการดูแลพืชระยะสำคัญและการวางแผนหลังเก็บเกี่ยว</td>
+            </tr>
+            <tr>
+              <td><strong>งานทอดกฐินและผ้าป่าสามัคคี</strong></td>
+              <td>ช่วงหลังออกพรรษาและเริ่มเข้าสู่ฤดูเก็บเกี่ยว</td>
+              <td>ระดมทุนทางสังคม ความร่วมมือ และความภาคภูมิใจร่วมกันของสมาชิกในชุมชนเกษตรกรรม</td>
+              <td>ต่อยอดเครือข่ายความร่วมมือสู่การรวมกลุ่มวิสาหกิจชุมชนและการตลาดสินค้าเกษตร</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="sec4">
+      <h2 class="sec-title">4. บทเรียนภาคปฏิบัติการ การพยากรณ์เบื้องต้นจาก Case Study ด้วย 12 ภพ และมงคลชีวิต 38 ประการ</h2>
+      <p>ในมิติวิชาการร่วมสมัย โหราศาสตร์เป็นระบบสัญญะและชุดความหมายทางวัฒนธรรมที่ทำหน้าที่เสมือนกลไกให้คำปรึกษาและการเตือนสติ (วรางคณา นิยมฤทธิ์ และ ปัณณทัต โรจนมนต์, 2568; ณิชมน สาริพันธ์ และคณะ, 2564; พระครูอาทรสุตวิธาน, 2567) เอกสารใบดวงต้นฉบับเรื่อง <em>การพยากรณ์ หลักของหมอดู</em> ของ <strong>กริชชัย มหาชนะวงศ์ (ม.ป.ป.)</strong> ได้วางความหมายของภพทั้ง 12 ภพ เคียงคู่กับหลักมงคลชีวิต 38 ประการจากพระไตรปิฎกและแบบฟอร์มบันทึกดวงชะตา สะท้อนหลักการสำคัญว่าผู้ให้คำปรึกษาต้องยึดถือคุณธรรมเป็นแกนนำในการสื่อสาร มิใช่การตัดสินอนาคตแบบตายตัว</p>
+
+      <div class="callout pdpa">
+        <span class="callout-title">กรอบจริยธรรมและการคุ้มครองข้อมูลส่วนบุคคลในชั้นเรียน (Ethical &amp; PDPA Guidelines)</span>
+        <ol style="margin-bottom:0;">
+          <li>วางกรอบการเรียนในฐานะการศึกษาภูมิปัญญาไทย ระบบสัญวิทยาทางวัฒนธรรม และจริยศาสตร์การสื่อสาร ไม่นำเสนอคำพยากรณ์เป็นข้อเท็จจริงทางวิทยาศาสตร์เชิงประจักษ์ และไม่ส่งเสริมความงมงาย</li>
+          <li><strong>คุ้มครองข้อมูลส่วนบุคคลตามหลัก PDPA</strong> ในการฝึกพยากรณ์และการทำใบงานต้องใช้ชื่อและวันเดือนปีเกิดสมมติเท่านั้น ห้ามนำข้อมูลส่วนตัวของบุคคลจริงมาแสดงในพื้นที่สาธารณะโดยไม่ได้รับความยินยอม</li>
+          <li>รักษาความเป็นธรรม ไม่เลือกปฏิบัติ ไม่ใช้ภาษาตัดสิน เหมารวม หรือสร้างความหวาดกลัวต่อผู้รับคำปรึกษา</li>
+        </ol>
+      </div>
+
+      <h3 class="sub-title">4.1 โครงสร้างแบบบันทึกดวงชะตาเบื้องต้น (อ้างอิงเอกสารใบดวงต้นฉบับ กริชชัย มหาชนะวงศ์)</h3>
+      <p>องค์ประกอบ 4 ส่วนในครึ่งล่างของเอกสารใบดวงต้นฉบับ ได้แก่ (1) <strong>ข้อมูลพื้นฐานเจ้าชะตา</strong> (ชื่อ-นามสกุล วันเดือนปีเกิด เวลาตกฟาก) (2) <strong>ข้อมูลดาวประจำดวง</strong> (ดาวประจำตัวลำดับที่ 1–4 พร้อมช่องดาวขึ้น + วันที่ และดาวตก - วันที่) (3) <strong>ตาราง 12 ภพ จำนวน 4 แถว</strong> และ (4) <strong>การสรุปธาตุและเส้นค้ำดวง</strong> (ธาตุทั้ง 4 ธาตุเชื่อมดวง ธาตุรวมดวง และเส้นค้ำดวง ① และ ②)</p>
+
+      <div class="callout">
+        <span class="callout-title">หมายเหตุความโปร่งใสทางวิชาการ</span>
+        หลักการเรื่องภพทั้ง 12 ภพ ธาตุทั้ง 4 และมงคลชีวิต 38 ประการมีแหล่งอ้างอิงวิชาการสาธารณะตรวจสอบได้ครบถ้วน ส่วนสูตรคำนวณเฉพาะสำหรับช่องดาวประจำตัว 1–4 ดาวขึ้นและดาวตก วิธีลงข้อมูลในตาราง 4 แถว ธาตุเชื่อมดวง ธาตุรวมดวง และเส้นค้ำดวง ①–② เป็นองค์ความรู้เฉพาะสายวิชาตามเอกสารต้นฉบับซึ่งอาจารย์ผู้สอนจะสาธิตเพิ่มเติมในชั้นเรียน
+      </div>
+
+      <p><strong>แบบจำลองตาราง 12 ภพ (4 แถว) สำหรับทดลองกรอกข้อมูลกรณีศึกษาสมมติขณะฟังบรรยายในชั้นเรียน</strong></p>
+      <div class="table-wrap">
+        <table class="chart-table">
+          <thead>
+            <tr>
+              <th>1. ตนุ</th><th>2. กดุมภะ</th><th>3. สหัชชะ</th><th>4. พันธุ</th>
+              <th>5. ปุตตะ</th><th>6. อริ</th><th>7. ปัตนิ</th><th>8. มรณะ</th>
+              <th>9. ศุภะ</th><th>10. กัมมะ</th><th>11. ลาภะ</th><th>12. วินาศ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td>
+              <td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td>
+              <td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td>
+            </tr>
+            <tr>
+              <td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td>
+              <td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td>
+              <td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td>
+            </tr>
+            <tr>
+              <td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td>
+              <td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td>
+              <td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td>
+            </tr>
+            <tr>
+              <td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td>
+              <td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td>
+              <td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td><td><input type="text" placeholder="-"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-title">4.2 คลังความหมายภพทั้ง 12 ภพ (จัดกลุ่ม 4 มิติเพื่อใช้วิเคราะห์กรณีศึกษา)</h3>
+      <p>คลิกเลือกมิติชีวิตด้านล่างเพื่อศึกษาความหมายตามเอกสารใบดวงต้นฉบับควบคู่กับการตีความเชิงการสื่อสารและการพัฒนาตน (นิพัทธ์พร เพ็งแก้ว, 2545; กริชชัย มหาชนะวงศ์, ม.ป.ป.)</p>
+      <div class="filter-bar" id="houseFilter">
+        <button class="filter-btn active" data-dim="all">ทั้งหมด (12 ภพ)</button>
+        <button class="filter-btn" data-dim="self">มิติตัวตนและหน้าที่</button>
+        <button class="filter-btn" data-dim="econ">มิติเศรษฐกิจและทรัพย์สิน</button>
+        <button class="filter-btn" data-dim="rel">มิติความสัมพันธ์และสังคม</button>
+        <button class="filter-btn" data-dim="chal">มิติความท้าทายและการเปลี่ยนแปลง</button>
+      </div>
+      <div class="house-grid" id="houseGrid"></div>
+
+      <h3 class="sub-title">4.3 หลักมงคลชีวิต 38 ประการ (อุดมมงคลตามแนวไตรสิกขา)</h3>
+      <p>มงคลสูตรในพระสุตตันตปิฎก ขุททกนิกาย ขุททกปาฐะ (มหาจุฬาลงกรณราชวิทยาลัย, 2539) ชี้ว่ามงคลคือธรรมอันนำมาซึ่งความสุขความเจริญที่เกิดจากการกระทำของตนเอง (สมเด็จพระพุทธโฆษาจารย์, 2564) ประดิษฐ์ ปัญญาจีน (2568) จำแนกโครงสร้างมงคลทั้ง 38 ประการตามแนวไตรสิกขาเป็นระดับศีล (ข้อ 1–26) ระดับสมาธิ (ข้อ 27–30) และระดับปัญญา (ข้อ 31–38) คลิกกรองตามระดับได้ด้านล่าง</p>
+      <div class="filter-bar" id="mongkolFilter">
+        <button class="filter-btn active" data-level="all">ทั้งหมด (38 ประการ)</button>
+        <button class="filter-btn" data-level="sila">ระดับศีล (ข้อ 1–26)</button>
+        <button class="filter-btn" data-level="samadhi">ระดับสมาธิ (ข้อ 27–30)</button>
+        <button class="filter-btn" data-level="panya">ระดับปัญญา (ข้อ 31–38)</button>
+      </div>
+      <div class="mongkol-grid" id="mongkolGrid"></div>
+
+      <h3 class="sub-title">4.4 ตัวอย่างการฝึกพยากรณ์และสื่อสารเชิงจริยธรรมจาก Case Study เบื้องต้น (4 ขั้นตอน)</h3>
+      <div class="callout">
+        <span class="callout-title">กรณีศึกษาสาธิต (ข้อมูลสมมติเพื่อการศึกษาตามหลัก PDPA)</span>
+        <strong>คุณสมชาย (นามสมมติ)</strong> เกษตรกรรุ่นใหม่อายุ 38 ปี ต้องการกู้เงินมาขยายพื้นที่สวนผลไม้ร่วมกับญาติสนิท แต่กำลังกังวลเรื่องสภาพอากาศแปรปรวน ต้นทุนปุ๋ยที่สูงขึ้น และเกรงว่าจะเกิดปัญหาผิดใจเรื่องแบ่งผลประโยชน์กับญาติในอนาคต จึงมาขอคำปรึกษาเรื่องดวงชะตาและการตัดสินใจ
+      </div>
+      <p>คลิกเลือกทีละขั้นตอนด้านล่างเพื่อดูวิธีวิเคราะห์และสื่อสารคำพยากรณ์เชิงสร้างสรรค์</p>
+
+      <div class="step-tabs" id="caseTabs">
+        <button class="step-tab active" data-step="1"><strong>ขั้นที่ 1 ตรวจข้อมูลและ PDPA</strong><span>เตรียมองค์ประกอบใบดวง</span></button>
+        <button class="step-tab" data-step="2"><strong>ขั้นที่ 2 จำแนกภพที่เกี่ยวข้อง</strong><span>เชื่อมสถานการณ์เข้ากับ 12 ภพ</span></button>
+        <button class="step-tab" data-step="3"><strong>ขั้นที่ 3 จับคู่มงคล 38 ประการ</strong><span>เลือกหลักธรรมที่ตอบโจทย์</span></button>
+        <button class="step-tab" data-step="4"><strong>ขั้นที่ 4 สื่อสารคำพยากรณ์</strong><span>เปรียบเทียบภาษาที่เหมาะสม</span></button>
+      </div>
+
+      <div class="step-panel active" data-panel="1">
+        <h4 style="margin-top:0; color:var(--primary);">ขั้นที่ 1 การตรวจสอบองค์ประกอบข้อมูลตามใบดวงต้นฉบับภายใต้หลัก PDPA</h4>
+        <ul>
+          <li><strong>ข้อมูลตั้งต้นสมมติ</strong> ระบุนามสมมติ วันเดือนปีเกิดสมมติ และเวลาตกฟากสมมติ โดยไม่เปิดเผยข้อมูลระบุตัวตนจริงในที่สาธารณะ</li>
+          <li><strong>โครงสร้างการบันทึกในใบดวง</strong> ตรวจสอบตำแหน่งของช่องดาวประจำตัวลำดับที่ 1–4 ช่องดาวขึ้นและดาวตก ตาราง 12 ภพ 4 แถว รวมถึงช่องสรุปธาตุทั้ง 4 ธาตุเชื่อมดวง ธาตุรวมดวง และเส้นค้ำดวง ①–②</li>
+          <li><strong>ท่าทีเริ่มต้นของผู้พยากรณ์</strong> รับฟังความกังวลของคุณสมชายอย่างตั้งใจโดยไม่ตัดสิน เพื่อให้เกิดความมั่นคงทางใจก่อนเริ่มวิเคราะห์ประเด็น</li>
+        </ul>
+      </div>
+
+      <div class="step-panel" data-panel="2">
+        <h4 style="margin-top:0; color:var(--primary);">ขั้นที่ 2 การจำแนกประเด็นปัญหาลงสู่ภพทั้ง 12 ภพ</h4>
+        <ul>
+          <li><strong>ภพที่ 4 พันธุ</strong> (ญาติพี่น้อง เรือกสวนไร่นา) เชื่อมโยงกับพื้นที่สวนผลไม้และการร่วมงานกับญาติสนิท</li>
+          <li><strong>ภพที่ 7 ปัตนิ</strong> (คู่ร่วมผลประโยชน์ หุ้นส่วน) เชื่อมโยงกับข้อตกลงการร่วมทุนและการแบ่งปันผลประโยชน์</li>
+          <li><strong>ภพที่ 2 กดุมภะ</strong> (ทรัพย์สินเงินทอง หลักทรัพย์) เชื่อมโยงกับการวางแผนเงินกู้และต้นทุนการผลิต</li>
+          <li><strong>ภพที่ 6 อริ และ ภพที่ 12 วินาศ</strong> (อุปสรรค ความยุ่งยาก และสิ่งที่เกิดขึ้นอย่างไม่คาดฝัน) เชื่อมโยงกับความกังวลเรื่องภัยแล้ง สภาพอากาศแปรปรวน และความขัดแย้งที่อาจเกิดขึ้น</li>
+        </ul>
+      </div>
+
+      <div class="step-panel" data-panel="3">
+        <h4 style="margin-top:0; color:var(--primary);">ขั้นที่ 3 การเชื่อมโยงหลักมงคลชีวิต 38 ประการ (พุทธวิถีเชิงปัญญา)</h4>
+        <ul>
+          <li><strong>มงคลที่ 10 มีวาจาสุภาษิต</strong> และ <strong>มงคลที่ 17 สงเคราะห์ญาติ</strong> (ตอบโจทย์ภพพันธุและปัตนิ) สื่อสารข้อตกลงการลงทุนและส่วนแบ่งกับญาติให้โปร่งใสเป็นลายลักษณ์อักษรตั้งแต่ต้นด้วยถ้อยคำให้เกียรติ</li>
+          <li><strong>มงคลที่ 24 มีความสันโดษ</strong> และ <strong>มงคลที่ 21 ไม่ประมาทในธรรม</strong> (ตอบโจทย์ภพกดุมภะและอริ) ประเมินขนาดการลงทุนให้พอดีกับกำลังทุน ไม่กู้หนี้เกินศักยภาพ และวางแผนจัดการน้ำรับมือความเสี่ยง</li>
+          <li><strong>มงคลที่ 7 เป็นพหูสูต</strong> (ตอบโจทย์ภพกัมมะ) ศึกษาข้อมูลตลาดและปรึกษานักส่งเสริมการเกษตรก่อนตัดสินใจขยายแปลง</li>
+        </ul>
+      </div>
+
+      <div class="step-panel" data-panel="4">
+        <h4 style="margin-top:0; color:var(--primary);">ขั้นที่ 4 เปรียบเทียบการสื่อสารคำพยากรณ์ (แบบสร้างความกลัว vs เชิงจริยธรรม)</h4>
+        <div class="compare-box">
+          <div class="bad-box">
+            <strong>ตัวอย่างภาษาที่ไม่เหมาะสม (ตัดสินตายตัวและสร้างความกลัว)</strong>
+            <p style="margin:6px 0 0; text-align:left;">“ดวงช่วงนี้ภพอริกับวินาศแรงมาก ถ้าทำสวนกับญาติมีเกณฑ์ล่มจมแตกหักแน่นอน ต้องรีบโอนเงินมาทำพิธีสะเดาะเคราะห์เสริมดวงการเงินก่อน ไม่อย่างนั้นสวนจะเสียหายหมด”</p>
+          </div>
+          <div class="good-box">
+            <strong>ตัวอย่างภาษาเชิงจริยธรรม (เคารพศรัทธาและส่งเสริมเหตุปัจจัย)</strong>
+            <p style="margin:6px 0 0; text-align:left;">“ประเด็นหลักที่คุณสมชายกำลังเผชิญสัมพันธ์กับภพพันธุ ปัตนิ และกดุมภะ ซึ่งเป็นจังหวะสำคัญของการบริหารความร่วมมือและการเงิน การยึดหลักมงคลเรื่องวาจาสุภาษิตด้วยการตกลงส่วนแบ่งกับญาติให้ชัดเจนตั้งแต่ต้น ควบคู่กับความสันโดษและไม่ประมาทโดยเริ่มขยายแปลงตามกำลังทุนและวางระบบน้ำรับมือภัยแล้ง จะช่วยให้ก้าวเดินต่อไปได้อย่างมั่นคงและสบายใจยิ่งขึ้นครับ”</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="sec5">
+      <h2 class="sec-title">5. กิจกรรมอภิปรายกลุ่ม การเตรียมเรียนสัปดาห์ที่ 3 และเกณฑ์การประเมินผล</h2>
+
+      <h3 class="sub-title">5.1 กิจกรรมอภิปรายกลุ่ม แผนที่ศรัทธาและปฏิทินงานบุญในชุมชนเกษตร (90 นาที)</h3>
+      <p>แบ่งกลุ่ม กลุ่มละ 4–5 คน นำข้อมูลกิจกรรมหรืองานบุญทางศาสนาที่ผูกพันกับปฏิทินการเกษตรในภูมิลำเนาของตนเองจากการเตรียมความพร้อมท้ายสัปดาห์ที่ 1 มาแลกเปลี่ยนกัน แล้วเลือกประเพณีเด่นของกลุ่มมา 2 กิจกรรมเพื่อจัดทำ <strong>“แผนที่ศรัทธาและปฏิทินงานบุญ”</strong> บนกระดาษปรู๊ฟหรือสไลด์สั้น และนำเสนอแลกเปลี่ยนหน้าชั้นเรียนกลุ่มละ 5 นาที โดยครอบคลุม 3 ประเด็น</p>
+      <ol>
+        <li>กิจกรรมทางศาสนาที่เลือกจัดขึ้นในช่วงใดของรอบการผลิตทางการเกษตร และมีบทบาทอย่างไรต่อความมั่นคงทางใจและความสัมพันธ์ของคนในชุมชน</li>
+        <li>กิจกรรมดังกล่าวสะท้อนหลักพุทธธรรมใดบ้าง (เช่น อิทัปปัจจยตา สันโดษ มัชฌิมาปฏิปทา หรือสังคหวัตถุ 4) และช่วยสนับสนุนการเผชิญปัญหาเชิงบวก (Positive Religious Coping) ของเกษตรกรอย่างไร</li>
+        <li>ในฐานะนักส่งเสริมการเกษตร หากต้องการใช้ช่วงเวลางานบุญดังกล่าวสื่อสารความรู้ด้านการเกษตรหรือสร้างเครือข่ายความร่วมมือกับชุมชน จะวางแผนดำเนินการอย่างไรให้เหมาะสมและเคารพพื้นที่ทางศาสนา</li>
+      </ol>
+
+      <h3 class="sub-title">5.2 งานศึกษาด้วยตนเองและการเตรียมความพร้อมก่อนเรียนสัปดาห์ที่ 3 (4 ชั่วโมง)</h3>
+      <p>นักศึกษาส่ง <strong>บันทึกสะท้อนคิดความยาว 150–250 คำ</strong> และ <strong>ผลการสำรวจปฏิทินจันทรคติไทย</strong> (วันธงชัย วันอุบาทว์ ข้างขึ้น ข้างแรม หรือฤกษ์ลงแปลงเพาะปลูกอย่างน้อย 1 ตัวอย่าง) ผ่านหน้าบันทึกสะท้อนคิดก่อนเข้าเรียนสัปดาห์ที่ 3 เพื่อเตรียมวิเคราะห์ในหัวข้อ <em>วัฒนธรรมและความเชื่อที่เกี่ยวข้องกับการเกษตร ปฏิทินจันทรคติ ฤกษ์ยาม และพิธีกรรมเพาะปลูกกับการจัดการฟาร์มยุคใหม่</em></p>
+
+      <h3 class="sub-title">5.3 เกณฑ์รูบิคสำหรับการประเมินการบรรลุ CLO1 (อ้างอิง มคอ.3 หมวดที่ 5 ข้อ 2.1)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22%;">ระดับการประเมิน</th>
+              <th style="width:18%;">ช่วงคะแนน (เต็ม 10)</th>
+              <th>คำอธิบายเกณฑ์การประเมิน</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ดีมาก (Excellent)</strong></td>
+              <td>8.5–10.0</td>
+              <td>อธิบายเนื้อหาได้ถูกต้อง ลึกซึ้ง เป็นกลาง ยกตัวอย่างประกอบชัดเจน และเชื่อมโยงกับงานส่งเสริมการเกษตรได้อย่างเป็นระบบ</td>
+            </tr>
+            <tr>
+              <td><strong>ดี (Good)</strong></td>
+              <td>7.0–8.4</td>
+              <td>อธิบายเนื้อหาได้อย่างถูกต้อง ชัดเจน และเชื่อมโยงความสัมพันธ์กับวิถีเกษตรได้ดี</td>
+            </tr>
+            <tr>
+              <td><strong>พอใช้ (Fair)</strong></td>
+              <td>5.0–6.9</td>
+              <td>อธิบายประเพณี วัฒนธรรม และความเชื่อได้บางส่วน แต่ยังขาดความชัดเจนในการเชื่อมโยงกับบริบทเกษตร (เกณฑ์ขั้นต่ำที่ถือว่าผ่าน CLO1)</td>
+            </tr>
+            <tr>
+              <td><strong>อ่อน (Weak)</strong></td>
+              <td>0.0–4.9</td>
+              <td>ไม่สามารถอธิบายหรือระบุประเพณีและความเชื่อได้ เนื้อหาคลาดเคลื่อนและไม่เชื่อมโยงกับวิถีเกษตร</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="action-banner">
+      <div>
+        <h3>พร้อมทำใบงานและส่งงานสัปดาห์ที่ 2 แล้วหรือยัง</h3>
+        <p>ทำใบงานเก็บคะแนนและแบบฝึกหัดท้ายบทในชั้นเรียน จากนั้นส่งบันทึกสะท้อนคิดก่อนเข้าเรียนสัปดาห์ที่ 3</p>
+      </div>
+      <div class="btn-group">
+        <a href="worksheet-week2.html" class="btn-primary">ทำใบงานและแบบฝึกหัด (ส่งในชั้นเรียน)</a>
+        <a href="reflection-week2.html" class="btn-secondary">ส่งบันทึกสะท้อนคิด (ก่อนสัปดาห์ที่ 3)</a>
+      </div>
+    </div>
+
+    <section class="card" style="margin-top:24px;">
+      <h2 class="sec-title">6. เอกสารอ้างอิง (APA ฉบับพิมพ์ครั้งที่ 7)</h2>
+      <div class="ref-list">
+        <p>กริชชัย มหาชนะวงศ์. (ม.ป.ป.). <em>การพยากรณ์ หลักของหมอดู ความหมายของ “ภพ” และมงคลชีวิต 38 ประการ</em> [เอกสารใบดวงต้นฉบับไม่ปรากฏสถานที่พิมพ์].</p>
+        <p>กาญจนา แก้วเทพ. (2552). <em>การสื่อสารกับวัฒนธรรม</em>. ภาพพิมพ์.</p>
+        <p>ณิชมน สาริพันธ์, จรัส ลีกา, พระมหาไพรฑูรย์ สิริธมฺโม, และ พระมหาจิณกมล อภิรตโน (เป็นสุข). (2564). โหราศาสตร์กับการดำเนินชีวิต. <em>วารสารบัณฑิตศึกษามหาจุฬาขอนแก่น</em>, 8(4), 57-68.</p>
+        <p>ไทยรัฐออนไลน์. (2569, 3 พฤศจิกายน). [รายงานข่าวการจับกุมผู้ต้องหาแอบอ้างเป็นหมอดูออนไลน์ใช้ปัญญาประดิษฐ์ (AI) สร้างคำทำนายหลอกโอนเงินสะเดาะเคราะห์ พื้นที่ สภ.บางศรีเมือง จังหวัดนนทบุรี]. <em>ไทยรัฐออนไลน์</em>.</p>
+        <p>นิพัทธ์พร เพ็งแก้ว. (2545). สรรพปัญญาจากตำราดาว. <em>นิตยสารสารคดี</em>, 17(203). https://www.sarakadee.com/feature/2002/01/wisdom_stars.htm</p>
+        <p>แนวหน้า. (2569, 4 พฤศจิกายน). [รายงานข่าวการจับกุมผู้ต้องหาหลอกดูดวงและสะเดาะเคราะห์ออนไลน์ พื้นที่ สภ.บางศรีเมือง จังหวัดนนทบุรี]. <em>แนวหน้าออนไลน์</em>.</p>
+        <p>ประดิษฐ์ ปัญญาจีน. (2568). มงคลสูตร : กระบวนการพัฒนาชีวิตตามแนวไตรสิกขา. <em>วารสารสันติศึกษาปริทรรศน์ มจร</em>, 13(2), 803-815. https://so03.tci-thaijo.org/index.php/journal-peace/article/view/286324</p>
+        <p>ประสิทธิ์ มะหะหมัด. (2557). <em>การสื่อสารเพื่อการพัฒนาการเกษตร</em>. สำนักพิมพ์มหาวิทยาลัยเกษตรศาสตร์.</p>
+        <p>พระครูอาทรสุตวิธาน. (2567). โหราศาสตร์ในพระไตรปิฎก. <em>วารสารศาสตร์แห่งพุทธ</em>, 3(1), 100-111. https://so10.tci-thaijo.org/index.php/JNBS/article/view/2201</p>
+        <p>พระพรหมคุณาภรณ์ (ป. อ. ปยุตฺโต). (2555). <em>พุทธธรรม ฉบับปรับขยาย</em>. โรงพิมพ์มหาวิทยาลัยมหาจุฬาลงกรณราชวิทยาลัย.</p>
+        <p>มหาจุฬาลงกรณราชวิทยาลัย. (2539). <em>พระไตรปิฎกภาษาไทย ฉบับมหาจุฬาลงกรณราชวิทยาลัย เล่ม 25</em> (ขุททกนิกาย ขุททกปาฐะ มงคลสูตร หน้า 6-8 และสุตตนิบาต). โรงพิมพ์มหาจุฬาลงกรณราชวิทยาลัย. https://84000.org/tipitaka/book/m_siri.php?B=25&amp;siri=5</p>
+        <p>วรางคณา นิยมฤทธิ์, และ ปัณณทัต โรจนมนต์. (2568). การวิเคราะห์ความเชื่อเรื่องโหราศาสตร์กับวิถีชีวิตคนไทยกับแนวคิดสัญวิทยา. <em>วารสารร่มยูงทอง</em>, 3(2), 117-130. https://so08.tci-thaijo.org/index.php/romyoongthong/article/view/5438</p>
+        <p>สมเด็จพระพุทธโฆษาจารย์ (ป. อ. ปยุตฺโต). (2564). <em>พจนานุกรมพุทธศาสตร์ ฉบับประมวลธรรม</em> (พิมพ์ครั้งที่ 43) [หัวข้อ 353 มงคล 38]. https://84000.org/tipitaka/dic/d_item.php?i=353</p>
+        <p>สถานีตำรวจนครบาลอุดมสุข. (2566, 4 มิถุนายน). [ประกาศเตือนภัยออนไลน์เรื่องการทำบุญ สะเดาะเคราะห์ แก้กรรม และดูดวงออนไลน์]. สำนักงานตำรวจแห่งชาติ.</p>
+        <p>สมโภชน์ เอี่ยมสุภาษิต. (2562). <em>ทักษะและเทคนิคการให้คำปรึกษาเชิงจิตวิทยา</em>. สำนักพิมพ์แห่งจุฬาลงกรณมหาวิทยาลัย.</p>
+        <p>เสฐียรโกเศศ. (2531). <em>ชีวิตชาวนา</em>. แม่คำผาง.</p>
+        <p>อมรา พงศาพิชญ์. (2547). <em>วัฒนธรรม ศาสนา และชาติพันธุ์: วิเคราะห์สังคมไทยแนวมานุษยวิทยา</em>. สำนักพิมพ์แห่งจุฬาลงกรณมหาวิทยาลัย.</p>
+        <p>Carey, J. W. (1989). <em>Communication as culture: Essays on media and society</em>. Unwin Hyman.</p>
+        <p>Pargament, K. I. (1997). <em>The psychology of religion and coping: Theory, research, practice</em>. Guilford Press.</p>
+        <p>Vyse, S. A. (2013). <em>Believing in magic: The psychology of superstition</em> (Updated ed.). Oxford University Press.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const houses = [
+      { id: 1, name: "1. ตนุ", dim: "self", dimLabel: "มิติตัวตนและหน้าที่", orig: "ตัวตนของเจ้าชะตา เกียรติยศศักดิ์ศรี ชื่อเสียง ตำแหน่ง หน้าที่", comm: "อัตลักษณ์ บุคลิกภาพ ภาพลักษณ์ และความเชื่อมั่นในตนเอง" },
+      { id: 2, name: "2. กดุมภะ", dim: "econ", dimLabel: "มิติเศรษฐกิจและทรัพย์สิน", orig: "ทรัพย์สินเงินทอง หลักทรัพย์", comm: "การบริหารการเงิน รายรับรายจ่าย และการสร้างความมั่นคงทางเศรษฐกิจ" },
+      { id: 3, name: "3. สหัชชะ", dim: "rel", dimLabel: "มิติความสัมพันธ์และสังคม", orig: "เพื่อน การสังคม การติดต่อ การเดินทางใกล้ๆ", comm: "เครือข่ายมิตรสหาย ทักษะการสื่อสาร และการประสานงานในชีวิตประจำวัน" },
+      { id: 4, name: "4. พันธุ", dim: "rel", dimLabel: "มิติความสัมพันธ์และสังคม", orig: "ญาติพี่น้อง อาคารบ้านเรือน สถานที่ เรือกสวนไร่นา ยานพาหนะ ที่อยู่อาศัย", comm: "ความสัมพันธ์ในครอบครัว รากฐานชีวิต และสภาพแวดล้อมการอยู่อาศัย" },
+      { id: 5, name: "5. ปุตตะ", dim: "rel", dimLabel: "มิติความสัมพันธ์และสังคม", orig: "บุตร ลูกน้อง บริวาร ความสนุกสนาน สนามเด็กเล่น สิ่งที่เกิดขึ้นใหม่ๆ ง่ายๆ", comm: "ความคิดริเริ่ม โครงการใหม่ การดูแลบริวาร และการสร้างสรรค์สิ่งใหม่" },
+      { id: 6, name: "6. อริ", dim: "chal", dimLabel: "มิติความท้าทายและการเปลี่ยนแปลง", orig: "อุปสรรค ศัตรู ติดขัดข้อง ความยุ่งยาก การแข่งขัน", comm: "ปัญหาที่ต้องฝึกทักษะการแก้ไข การจัดการความขัดแย้ง และการพัฒนาตนเอง" },
+      { id: 7, name: "7. ปัตนิ", dim: "rel", dimLabel: "มิติความสัมพันธ์และสังคม", orig: "คู่รัก คู่ครอง (คู่สมรส) คู่ร่วมผลประโยชน์ หุ้นส่วน สิ่งที่เกิดขึ้นเฉพาะหน้า ฝ่ายตรงข้าม", comm: "ความสัมพันธ์เชิงคู่สัญญา การทำงานร่วมกับหุ้นส่วน และการเจรจาต่อรอง" },
+      { id: 8, name: "8. มรณะ", dim: "chal", dimLabel: "มิติความท้าทายและการเปลี่ยนแปลง", orig: "เจ็บป่วย ความตาย การสูญเสีย การเดินทางไกล การพลัดพราก ความเศร้าโศก", comm: "การดูแลสุขภาพ การเปลี่ยนผ่านช่วงวัย และการรับมือความสูญเสียอย่างมีสติ" },
+      { id: 9, name: "9. ศุภะ", dim: "rel", dimLabel: "มิติความสัมพันธ์และสังคม", orig: "ความสุข ความสำเร็จ ที่พึ่ง ผู้ใหญ่ การเดินทางไกล ราบรื่น สวยงาม ความสบาย นั่งกินนอนกิน หรือความสุขเกิดจากผู้ใหญ่", comm: "การเรียนรู้ขั้นสูง การได้รับคำชี้แนะจากผู้ทรงคุณวุฒิ และวิสัยทัศน์ระยะยาว" },
+      { id: 10, name: "10. กัมมะ", dim: "self", dimLabel: "มิติตัวตนและหน้าที่", orig: "งานอาชีพ ภาระที่จะต้องทำ หน้าที่ต้องรับผิดชอบ", comm: "บทบาททางวิชาชีพ การวางแผนอาชีพ และความรับผิดชอบต่อสังคม" },
+      { id: 11, name: "11. ลาภะ", dim: "econ", dimLabel: "มิติเศรษฐกิจและทรัพย์สิน", orig: "รายได้พิเศษ ความสำเร็จ ความสะดวกสบาย (ความสุขเกิดจากการเสี่ยง)", comm: "ผลตอบแทน โอกาสทางเศรษฐกิจ และผลลัพธ์จากการตัดสินใจอย่างรอบคอบ" },
+      { id: 12, name: "12. วินาศ", dim: "chal", dimLabel: "มิติความท้าทายและการเปลี่ยนแปลง", orig: "ความวิบัติ เสียหาย สิ่งที่เกิดขึ้นอย่างไม่คาดฝัน ลับๆ ไม่เปิดเผย ซ่อนเร้น", comm: "การบริหารความเสี่ยง ความไม่ประมาท และการทบทวนจุดอ่อนที่มองไม่เห็น" }
+    ];
+
+    const mongkols = [
+      "ไม่คบคนพาล", "คบบัณฑิต", "บูชาบุคคลที่ควรบูชา", "อยู่ในถิ่นที่เหมาะสม", "มีบุญวาสนามาก่อน",
+      "ตั้งตนชอบ", "เป็นพหูสูต", "มีศิลปะ", "มีวินัย", "มีวาจาสุภาษิต",
+      "บำรุงบิดามารดา", "เลี้ยงดูบุตร", "สงเคราะห์ภรรยา (สามี)", "ทำงานไม่คั่งค้าง", "บำเพ็ญทาน",
+      "ประพฤติธรรม", "สงเคราะห์ญาติ", "ทำงานไม่มีโทษ", "งดเว้นบาป", "สำรวมจากการดื่มน้ำเมา",
+      "ไม่ประมาทในธรรม", "มีความเคารพ", "มีความถ่อมตน", "มีความสันโดษ", "มีความกตัญญู",
+      "ฟังธรรมตามกาล", "มีความอดทน", "เป็นคนว่าง่าย", "เห็นสมณะ", "สนทนาธรรมตามกาล",
+      "บำเพ็ญตบะ", "ประพฤติพรหมจรรย์", "เห็นอริยสัจ", "ทำพระนิพพานให้แจ้ง", "จิตไม่หวั่นไหวในโลกธรรม",
+      "จิตไม่โศก", "จิตปราศจากธุลี", "จิตเกษม"
+    ];
+
+    function renderHouses(dim) {
+      const grid = document.getElementById("houseGrid");
+      const list = dim === "all" ? houses : houses.filter(h => h.dim === dim);
+      grid.innerHTML = list.map(h => `
+        <div class="house-card">
+          <span class="house-tag">${h.dimLabel}</span>
+          <h4 class="house-name">${h.name}</h4>
+          <p class="house-orig"><strong>ต้นฉบับ</strong> ${h.orig}</p>
+          <p class="house-comm"><strong>การสื่อสารและพัฒนาตน</strong> ${h.comm}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderMongkol(level) {
+      const grid = document.getElementById("mongkolGrid");
+      const items = mongkols.map((text, idx) => ({ num: idx + 1, text })).filter(item => {
+        if (level === "sila") return item.num <= 26;
+        if (level === "samadhi") return item.num >= 27 && item.num <= 30;
+        if (level === "panya") return item.num >= 31;
+        return true;
+      });
+      grid.innerHTML = items.map(item => `
+        <div class="mongkol-item">
+          <span class="mongkol-num">${item.num}</span>
+          <span>${item.text}</span>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll("#houseFilter .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#houseFilter .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderHouses(btn.dataset.dim);
+      });
+    });
+
+    document.querySelectorAll("#mongkolFilter .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#mongkolFilter .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderMongkol(btn.dataset.level);
+      });
+    });
+
+    document.querySelectorAll("#caseTabs .step-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        const step = tab.dataset.step;
+        document.querySelectorAll("#caseTabs .step-tab").forEach(t => t.classList.remove("active"));
+        document.querySelectorAll(".step-panel").forEach(p => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.querySelector(`.step-panel[data-panel="${step}"]`).classList.add("active");
+      });
+    });
+
+    renderHouses("all");
+    renderMongkol("all");
+  </script>
+</body>
+</html>
