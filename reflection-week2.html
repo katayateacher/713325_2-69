@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บันทึกสะท้อนคิด สัปดาห์ที่ 2 | รายวิชา 713 325</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1E3A3A;
+      --primary-light: #2C5555;
+      --accent: #B7791F;
+      --accent-soft: #FDF6E7;
+      --bg: #F8F6F2;
+      --surface: #FFFFFF;
+      --text: #222B2B;
+      --muted: #5A6767;
+      --border: #E2DDD5;
+      --success-bg: #ECFDF5;
+      --success-text: #065F46;
+      --success-border: #10B981;
+      --warn-bg: #FFFBEB;
+      --warn-border: #D97706;
+      --danger-bg: #FEF2F2;
+      --danger-text: #991B1B;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Sarabun', 'TH Sarabun PSK', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16.5px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(30, 58, 58, 0.96);
+      color: #fff;
+      padding: 12px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar a {
+      color: #F6E0B5;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .nav-right { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-right a {
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.12);
+      font-weight: 500;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #244747 0%, #1E3A3A 65%, #3D5B4F 100%);
+      color: #fff;
+      padding: 34px 20px;
+    }
+    .hero-inner { max-width: 860px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      background: rgba(246, 224, 181, 0.2);
+      border: 1px solid rgba(246, 224, 181, 0.5);
+      color: #F6E0B5;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3.6vw, 29px);
+      line-height: 1.35;
+    }
+    .hero p { margin: 0; color: #E2EFEF; font-size: 16px; }
+
+    .container {
+      max-width: 860px;
+      margin: 24px auto 60px;
+      padding: 0 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+    }
+    h2.sec-title {
+      margin: 0 0 14px;
+      font-size: 20.5px;
+      color: var(--primary);
+      border-left: 5px solid var(--accent);
+      padding-left: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    label.field-label {
+      display: block;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-size: 15.5px;
+    }
+    .req { color: #DC2626; }
+
+    input[type="text"], textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 15.5px;
+      padding: 10px 12px;
+      border: 1.5px solid #D4CEC4;
+      border-radius: 8px;
+      background: #FCFBF9;
+      color: var(--text);
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+    textarea {
+      min-height: 180px;
+      resize: vertical;
+      line-height: 1.75;
+    }
+
+    .guide-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 15px 18px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 15.5px;
+    }
+    .guide-box ul { margin: 8px 0 0; padding-left: 20px; }
+    .guide-box li { margin-bottom: 5px; }
+
+    .word-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #F4F1EA;
+      font-size: 14.5px;
+    }
+    .word-badge {
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+    .word-low { background: #FEF3C7; color: #92400E; }
+    .word-good { background: #D1FAE5; color: #065F46; }
+    .word-high { background: #DBEAFE; color: #1E40AF; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    button.btn {
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    button.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-check { background: var(--primary-light); color: #fff; }
+    .btn-clear { background: #EAE5DC; color: var(--text); }
+    .btn-submit {
+      background: var(--accent);
+      color: #fff;
+      font-size: 17px;
+      padding: 14px 28px;
+      width: 100%;
+    }
+    .btn-submit:hover { background: #9C6516; }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 12px 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      display: none;
+    }
+    .status-msg.ok { display: block; background: var(--success-bg); color: var(--success-text); border: 1px solid var(--success-border); }
+    .status-msg.warn { display: block; background: var(--warn-bg); color: #92400E; border: 1px solid var(--warn-border); }
+    .status-msg.err { display: block; background: var(--danger-bg); color: var(--danger-text); border: 1px solid #EF4444; }
+
+    .result-card {
+      display: none;
+      background: var(--success-bg);
+      border: 2px solid var(--success-border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 20px;
+    }
+    .result-card h3 { margin: 0 0 8px; color: var(--success-text); font-size: 21px; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="lesson-week2.html">← กลับไปหน้าบทเรียนสัปดาห์ที่ 2</a>
+      <div class="nav-right">
+        <a href="index.html">หน้าหลักรายวิชา</a>
+        <a href="worksheet-week2.html">ใบงานในชั้นเรียน</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="badge">การศึกษาด้วยตนเอง (4 ชั่วโมง) • ส่งก่อนเข้าเรียนสัปดาห์ที่ 3</span>
+      <h1>บันทึกสะท้อนคิดถอดบทเรียน สัปดาห์ที่ 2 และการเตรียมความพร้อมสัปดาห์ที่ 3</h1>
+      <p>รายวิชา 713 325 การสื่อสารในบริบทความเชื่อและโหราศาสตร์ (ส่วนหนึ่งของสัดส่วนคะแนนการเข้าชั้นเรียน การมีส่วนร่วม และบันทึกสะท้อนคิด ร้อยละ 10)</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <form id="reflectionForm" novalidate>
+
+      <section class="card">
+        <h2 class="sec-title">ข้อมูลนักศึกษา</h2>
+        <div class="grid-3">
+          <div>
+            <label class="field-label" for="studentId">รหัสนักศึกษา <span class="req">*</span></label>
+            <input type="text" id="studentId" placeholder="เช่น 671110069" required>
+          </div>
+          <div>
+            <label class="field-label" for="studentName">ชื่อ-นามสกุล <span class="req">*</span></label>
+            <input type="text" id="studentName" placeholder="เช่น นางสาวตัวอย่าง รักเรียน" required>
+          </div>
+          <div>
+            <label class="field-label" for="section">ชั้นปี/กลุ่มเรียน <span class="req">*</span></label>
+            <input type="text" id="section" value="ชั้นปีที่ 3 สาขาวิชาส่งเสริมการเกษตร กลุ่ม 1101" required>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-check" id="btnCheckStatus">ตรวจสอบสถานะการส่งงาน</button>
+          <button type="button" class="btn btn-clear" id="btnClearDraft">ล้างฉบับร่าง</button>
+        </div>
+        <div id="statusBox" class="status-msg"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="sec-title">ส่วนที่ 1 บันทึกสะท้อนคิดถอดบทเรียนประจำสัปดาห์ที่ 2 (150–250 คำ)</h2>
+        <div class="guide-box">
+          <strong>คำชี้แจง</strong> เรียบเรียงเป็นความเรียงความยาวประมาณ <strong>150–250 คำ</strong> ส่งก่อนเข้าเรียนสัปดาห์ที่ 3 โดยครอบคลุม 3 ประเด็นสำคัญ
+          <ul>
+            <li>ความเข้าใจใหม่ที่ได้รับเกี่ยวกับบทบาทของปรัชญาศาสนา พุทธวิถี และหลักมงคล 38 ประการต่อความมั่นคงทางใจของเกษตรกร</li>
+            <li>มุมมองของตนเองต่อเส้นแบ่งระหว่าง “ศรัทธาที่เป็นพลังใจ” กับ “ความเชื่อที่อาจนำไปสู่ความเสี่ยงทางเศรษฐกิจ”</li>
+            <li>แนวทางการนำหลักการสื่อสารอย่างไม่ตัดสินและหลักเหตุปัจจัยไปปรับใช้ในการทำงานร่วมกับเกษตรกรในอนาคต</li>
+          </ul>
+        </div>
+        <label class="field-label" for="reflectionText">ข้อความบันทึกสะท้อนคิด <span class="req">*</span></label>
+        <textarea id="reflectionText" placeholder="พิมพ์ความเรียงสะท้อนคิดของนักศึกษาที่นี่..." required></textarea>
+        <div class="word-bar">
+          <span>จำนวนคำโดยประมาณ <strong id="wordCountNum">0</strong> คำ (เป้าหมาย 150–250 คำ)</span>
+          <span id="wordBadge" class="word-badge word-low">ยังเขียนไม่ถึง 150 คำ</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="sec-title">ส่วนที่ 2 การเตรียมความพร้อมก่อนเรียนสัปดาห์ที่ 3</h2>
+        <div class="guide-box" style="background:#EEF6F6; border-left-color:var(--primary);">
+          <strong>คำชี้แจง</strong> สำรวจปฏิทินจันทรคติไทย (เช่น ปฏิทินแขวนที่บ้านหรือแอปพลิเคชันปฏิทินจันทรคติไทย) และสอบถามผู้สูงอายุหรือเกษตรกรในครอบครัวเกี่ยวกับความเชื่อเรื่อง <strong>“วันธงชัย วันอุบาทว์ ข้างขึ้น ข้างแรม หรือฤกษ์ลงแปลงเพาะปลูก”</strong> มาอย่างน้อย 1 ตัวอย่าง เพื่อเตรียมวิเคราะห์ร่วมกับหลักการจัดการฟาร์มยุคใหม่ในสัปดาห์ที่ 3
+        </div>
+        <label class="field-label" for="week3Prep">ผลการสำรวจและตัวอย่างความเชื่อเรื่องปฏิทินจันทรคติหรือฤกษ์เพาะปลูก <span class="req">*</span></label>
+        <textarea id="week3Prep" style="min-height:130px;" placeholder="ระบุแหล่งที่สอบถาม ตัวอย่างความเชื่อเรื่องวันหรือฤกษ์เพาะปลูก และข้อสังเกตเบื้องต้นของนักศึกษา..." required></textarea>
+      </section>
+
+      <div id="formError" class="status-msg err" style="margin-bottom:14px;"></div>
+      <button type="submit" class="btn btn-submit" id="btnSubmit">ส่งบันทึกสะท้อนคิดและงานเตรียมเรียนสัปดาห์ที่ 3</button>
+    </form>
+
+    <div id="resultCard" class="result-card">
+      <h3>บันทึกการส่งงานเรียบร้อยแล้ว</h3>
+      <p id="resSummary" style="margin:6px 0;"></p>
+      <p style="margin:8px 0 0;">อาจารย์ได้รับบันทึกสะท้อนคิดและข้อมูลเตรียมความพร้อมสัปดาห์ที่ 3 ของนักศึกษาในระบบแล้ว สามารถแคปหน้าจอนี้เก็บเป็นหลักฐานได้</p>
+    </div>
+  </main>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbxoOJUcOE5AZ-NKq_jGRfCKSa8gTkr7me3-PNm-lBEyIZmayLkD97gV0IcKO7_dab6O9A/exec";
+    const DRAFT_KEY = "ref_week2_713325_draft_v1";
+
+    function countThaiWords(text) {
+      const clean = text.trim();
+      if (!clean) return 0;
+      if (typeof Intl !== "undefined" && Intl.Segmenter) {
+        const segmenter = new Intl.Segmenter("th", { granularity: "word" });
+        let count = 0;
+        for (const seg of segmenter.segment(clean)) {
+          if (seg.isWordLike) count++;
+        }
+        return count;
+      }
+      return Math.round(clean.replace(/\s+/g, "").length / 4.2);
+    }
+
+    function updateWordCounter() {
+      const text = document.getElementById("reflectionText").value;
+      const count = countThaiWords(text);
+      document.getElementById("wordCountNum").textContent = count;
+      const badge = document.getElementById("wordBadge");
+      if (count < 150) {
+        badge.className = "word-badge word-low";
+        badge.textContent = `ต้องการอีกประมาณ ${150 - count} คำ`;
+      } else if (count <= 250) {
+        badge.className = "word-badge word-good";
+        badge.textContent = "ความยาวอยู่ในเกณฑ์ 150–250 คำ";
+      } else {
+        badge.className = "word-badge word-high";
+        badge.textContent = "เขียนครบถ้วนเกิน 250 คำ (ส่งได้)";
+      }
+      return count;
+    }
+
+    const fieldIds = ["studentId", "studentName", "section", "reflectionText", "week3Prep"];
+    function saveDraft() {
+      const draft = {};
+      fieldIds.forEach(id => draft[id] = document.getElementById(id).value);
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    }
+    function loadDraft() {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      try {
+        const draft = JSON.parse(raw);
+        fieldIds.forEach(id => {
+          if (draft[id]) document.getElementById(id).value = draft[id];
+        });
+      } catch (e) {}
+    }
+
+    loadDraft();
+    updateWordCounter();
+
+    document.getElementById("reflectionText").addEventListener("input", () => {
+      updateWordCounter();
+      saveDraft();
+    });
+    document.getElementById("reflectionForm").addEventListener("input", saveDraft);
+
+    document.getElementById("btnClearDraft").addEventListener("click", () => {
+      if (confirm("ต้องการล้างข้อความฉบับร่างทั้งหมดหรือไม่")) {
+        localStorage.removeItem(DRAFT_KEY);
+        document.getElementById("reflectionForm").reset();
+        document.getElementById("section").value = "ชั้นปีที่ 3 สาขาวิชาส่งเสริมการเกษตร กลุ่ม 1101";
+        updateWordCounter();
+      }
+    });
+
+    document.getElementById("btnCheckStatus").addEventListener("click", async () => {
+      const sid = document.getElementById("studentId").value.trim();
+      const box = document.getElementById("statusBox");
+      if (!sid) {
+        box.className = "status-msg warn";
+        box.textContent = "กรุณากรอกรหัสนักศึกษาก่อนตรวจสอบสถานะ";
+        return;
+      }
+      box.className = "status-msg warn";
+      box.textContent = "กำลังตรวจสอบข้อมูลจากระบบ...";
+      try {
+        const res = await fetch(`${API_URL}?studentId=${encodeURIComponent(sid)}&type=reflection`);
+        const json = await res.json();
+        if (json.submitted) {
+          box.className = "status-msg ok";
+          box.textContent = `พบบันทึกสะท้อนคิดสัปดาห์ที่ 2 ของรหัส ${sid} แล้วจำนวน ${json.count} ครั้ง (ส่งล่าสุดเมื่อ ${json.lastSubmitted})`;
+        } else {
+          box.className = "status-msg warn";
+          box.textContent = `ยังไม่พบการส่งบันทึกสะท้อนคิดสัปดาห์ที่ 2 ของรหัส ${sid} ในระบบ`;
+        }
+      } catch (err) {
+        box.className = "status-msg err";
+        box.textContent = "ไม่สามารถเชื่อมต่อระบบตรวจสอบได้ กรุณาลองใหม่อีกครั้ง";
+      }
+    });
+
+    document.getElementById("reflectionForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById("formError");
+      errBox.style.display = "none";
+
+      const sid = document.getElementById("studentId").value.trim();
+      const sname = document.getElementById("studentName").value.trim();
+      const sec = document.getElementById("section").value.trim();
+      const refText = document.getElementById("reflectionText").value.trim();
+      const prep = document.getElementById("week3Prep").value.trim();
+      const words = updateWordCounter();
+
+      if (!sid || !sname || !sec || !refText || !prep) {
+        errBox.textContent = "กรุณากรอกข้อมูลและคำตอบให้ครบทุกช่องที่มีเครื่องหมาย *";
+        errBox.style.display = "block";
+        return;
+      }
+
+      if (words < 80) {
+        if (!confirm(`ตอนนี้จำนวนคำอยู่ที่ประมาณ ${words} คำ ซึ่งน้อยกว่าเกณฑ์ 150–250 คำ ต้องการส่งเลยหรือไม่`)) {
+          return;
+        }
+      }
+
+      const btn = document.getElementById("btnSubmit");
+      btn.disabled = true;
+      btn.textContent = "กำลังส่งข้อมูล...";
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            type: "reflection",
+            studentId: sid,
+            studentName: sname,
+            section: sec,
+            wordCount: words,
+            reflectionText: refText,
+            week3Prep: prep
+          })
+        });
+        const result = await res.json();
+        if (result.status === "success") {
+          const card = document.getElementById("resultCard");
+          document.getElementById("resSummary").textContent =
+            `ผู้ส่ง ${sname} (${sid}) | จำนวนคำประมาณ ${words} คำ | บันทึกการส่งครั้งที่ ${result.attempt}`;
+          card.style.display = "block";
+          card.scrollIntoView({ behavior: "smooth" });
+        } else {
+          throw new Error(result.message || "เกิดข้อผิดพลาดจากระบบหลังบ้าน");
+        }
+      } catch (err) {
+        errBox.textContent = "ส่งข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง (" + err.message + ")";
+        errBox.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "ส่งบันทึกสะท้อนคิดและงานเตรียมเรียนสัปดาห์ที่ 3";
+      }
+    });
+  </script>
+</body>
+</html>
