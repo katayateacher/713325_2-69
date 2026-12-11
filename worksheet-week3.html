@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ใบงานและแบบฝึกหัดสัปดาห์ที่ 3 | 713 325 การสื่อสารในบริบทความเชื่อและโหราศาสตร์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --su-green: #164e3f;
+      --su-green-dark: #0f382d;
+      --su-green-soft: #eef5f2;
+      --su-gold: #b0842c;
+      --su-gold-soft: #fbf6eb;
+      --paper: #faf8f4;
+      --surface: #ffffff;
+      --ink: #1f2933;
+      --muted: #52606d;
+      --border: #d9e2de;
+      --danger: #b42318;
+      --success: #067647;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(15, 56, 45, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Sarabun', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.72;
+      font-size: 16px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(22, 78, 63, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--su-gold);
+      color: #fff;
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .brand-badge {
+      background: var(--su-gold);
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-btn {
+      text-decoration: none;
+      color: #e9f3ef;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.14); color: #fff; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--su-green-dark) 0%, var(--su-green) 70%, #1f6451 100%);
+      color: #fff;
+      padding: 36px 20px 46px;
+    }
+    .hero-inner { max-width: 940px; margin: 0 auto; }
+    .kicker {
+      display: inline-block;
+      background: rgba(176, 132, 44, 0.28);
+      border: 1px solid rgba(235, 200, 118, 0.55);
+      color: #f8e4b0;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-family: 'Noto Serif Thai', serif;
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      margin: 0 0 8px;
+      line-height: 1.38;
+    }
+    .hero p { margin: 0; color: #dfece7; font-size: 15.5px; }
+
+    .container {
+      max-width: 940px;
+      margin: -22px auto 64px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .part-badge {
+      display: inline-block;
+      background: var(--su-green-soft);
+      color: var(--su-green);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-family: 'Noto Serif Thai', serif;
+      color: var(--su-green-dark);
+      font-size: 1.32rem;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--su-green-soft);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+    label.field-label {
+      display: block;
+      font-weight: 600;
+      color: var(--su-green-dark);
+      margin-bottom: 6px;
+      font-size: 15.5px;
+    }
+    .req { color: var(--danger); }
+
+    input[type="text"], input[type="date"], textarea {
+      width: 100%;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 15.5px;
+      padding: 10px 13px;
+      border: 1.5px solid #cbd5d1;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--su-green);
+      box-shadow: 0 0 0 3px rgba(22, 78, 63, 0.12);
+    }
+    textarea {
+      min-height: 118px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    .status-bar {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--su-green);
+      border: 1.5px solid var(--su-green);
+      font-family: 'Sarabun', sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: var(--su-green-soft); }
+    .status-msg { font-size: 14.5px; color: var(--muted); }
+    .draft-pill {
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--su-gold-soft);
+      border: 1px solid #ead8ae;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .mcq-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background: #fcfdfb;
+    }
+    .mcq-q {
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 10px;
+    }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-bottom: 4px;
+    }
+    .option-label:hover { background: var(--su-green-soft); }
+    .option-label input { margin-top: 4px; accent-color: var(--su-green); transform: scale(1.1); }
+
+    .case-box {
+      background: var(--su-gold-soft);
+      border: 1px solid #e7d2a1;
+      border-left: 5px solid var(--su-gold);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+    }
+    .case-box h3 {
+      font-family: 'Noto Serif Thai', serif;
+      margin: 0 0 8px;
+      color: #6e4e10;
+      font-size: 1.12rem;
+    }
+    .case-note {
+      font-size: 14px;
+      color: #7c5914;
+      margin-bottom: 10px;
+      font-style: italic;
+    }
+    .case-box p { margin: 0 0 10px; text-align: justify; }
+    .case-box p:last-child { margin-bottom: 0; }
+
+    .hint {
+      font-size: 14px;
+      color: var(--muted);
+      margin: -2px 0 8px;
+    }
+
+    .submit-zone {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-submit {
+      background: var(--su-green);
+      color: #fff;
+      border: none;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      padding: 13px 28px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-submit:hover { background: var(--su-green-dark); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-clear {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid #cbd5d1;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 14.5px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-clear:hover { background: #f3f4f6; }
+
+    .alert {
+      display: none;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 18px;
+      font-size: 15.5px;
+    }
+    .alert.success {
+      display: block;
+      background: #ecfdf3;
+      border: 1.5px solid #6ce9a6;
+      color: #054f31;
+    }
+    .alert.error {
+      display: block;
+      background: #fef3f2;
+      border: 1.5px solid #fda29b;
+      color: #7a271a;
+    }
+    .receipt-score {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--su-green);
+      color: #fff;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 20px 20px 42px;
+    }
+
+    @media (max-width: 640px) {
+      .card { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">713 325</span>
+        <span>ใบงานและแบบฝึกหัดสัปดาห์ที่ 3</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="index.html">หน้าหลัก</a>
+        <a class="nav-btn" href="lesson-week3.html">อ่านบทเรียน W3</a>
+        <a class="nav-btn" href="reflection-week3.html">ส่งสะท้อนคิด W3</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="kicker">สัปดาห์ที่ 3 • งานเดี่ยวในชั้นเรียน (เต็ม 20 คะแนน เทียบ CLO1 เต็ม 10)</span>
+      <h1>ใบงานที่ 3 และแบบฝึกหัดทบทวนความเข้าใจท้ายบทเรียน</h1>
+      <p>หัวข้อ: ปฏิทินจันทรคติ ฤกษ์ยาม และพิธีกรรมเพาะปลูกกับการจัดการฟาร์มยุคใหม่ | ปรนัย 5 คะแนน (ตรวจอัตโนมัติ) + อัตนัย 5 คะแนน + กรณีศึกษา 10 คะแนน</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <form id="week3WorksheetForm" novalidate>
+
+      <section class="card">
+        <div class="part-badge">ข้อมูลผู้ส่งงาน</div>
+        <h2>ข้อมูลนักศึกษา</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label class="field-label" for="studentId">รหัสนักศึกษา (9 หลัก) <span class="req">*</span></label>
+            <input type="text" id="studentId" name="studentId" placeholder="เช่น 671110069" inputmode="numeric" required />
+          </div>
+          <div class="field">
+            <label class="field-label" for="studentName">ชื่อ-นามสกุล <span class="req">*</span></label>
+            <input type="text" id="studentName" name="studentName" placeholder="เช่น นางสาวลันตา พุทธสุขา" required />
+          </div>
+          <div class="field">
+            <label class="field-label" for="studentGroup">ชั้นปี / กลุ่มเรียน</label>
+            <input type="text" id="studentGroup" name="studentGroup" value="ชั้นปีที่ 3 สาขาวิชาส่งเสริมการเกษตร" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="workDate">วันที่ทำใบงาน</label>
+            <input type="date" id="workDate" name="workDate" />
+          </div>
+        </div>
+        <div class="status-bar">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-outline" id="btnCheckStatus">ตรวจสอบสถานะการส่งงาน W3</button>
+            <span class="status-msg" id="statusMsg">กรอกรหัสนักศึกษาแล้วกดปุ่มเพื่อตรวจว่าส่งงานแล้วหรือยัง</span>
+          </div>
+          <span class="draft-pill" id="draftStatus">ระบบบันทึกฉบับร่างอัตโนมัติพร้อมทำงาน</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="part-badge">ตอนที่ 1 • แบบฝึกหัดปรนัย (5 คะแนน)</div>
+        <h2>คำถามปรนัยทบทวนความเข้าใจ (ข้อละ 1 คะแนน ตรวจคะแนนอัตโนมัติ)</h2>
+
+        <div class="mcq-item">
+          <p class="mcq-q">1. ในมุมมองมานุษยวิทยาและภูมิปัญญาท้องถิ่น เหตุใดปฏิทินจันทรคติไทยจึงมีบทบาทสำคัญต่อเกษตรกรไทยในอดีตนอกเหนือจากการกำหนดวันประกอบพิธีกรรมทางศาสนา <span class="req">*</span></p>
+          <label class="option-label"><input type="radio" name="q1" value="ก" required /> <span>ก. เป็นข้อกำหนดบังคับทางกฎหมายในการจัดเก็บภาษีที่ดินเกษตรกรรมทุกจังหวัด</span></label>
+          <label class="option-label"><input type="radio" name="q1" value="ข" /> <span>ข. เป็นระบบบันทึกความทรงจำเชิงนิเวศวิทยาที่เชื่อมโยงรอบเดือนกับฤดูกาล มรสุม และระดับน้ำขึ้นน้ำลง</span></label>
+          <label class="option-label"><input type="radio" name="q1" value="ค" /> <span>ค. ใช้สำหรับคำนวณราคาซื้อขายผลผลิตทางการเกษตรล่วงหน้าในตลาดต่างประเทศ</span></label>
+          <label class="option-label"><input type="radio" name="q1" value="ง" /> <span>ง. ช่วยลดต้นทุนค่าแรงงานและค่าเครื่องจักรกลทางการเกษตรในขั้นตอนการเก็บเกี่ยว</span></label>
+        </div>
+
+        <div class="mcq-item">
+          <p class="mcq-q">2. ตามคติกาลโยคในปฏิทินจันทรคติไทย วันคู่ใดที่เกษตรกรนิยมเลือกใช้เป็นฤกษ์มงคลสำหรับการเริ่มต้นไถหว่านหรือเปิดแปลงเพาะปลูก <span class="req">*</span></p>
+          <label class="option-label"><input type="radio" name="q2" value="ก" required /> <span>ก. วันอุบาทว์ และวันโลกาวินาศ</span></label>
+          <label class="option-label"><input type="radio" name="q2" value="ข" /> <span>ข. วันแรม 15 ค่ำ และวันอุบาทว์</span></label>
+          <label class="option-label"><input type="radio" name="q2" value="ค" /> <span>ค. วันโลกาวินาศ และวันธงชัย</span></label>
+          <label class="option-label"><input type="radio" name="q2" value="ง" /> <span>ง. วันธงชัย และวันอธิบดี</span></label>
+        </div>
+
+        <div class="mcq-item">
+          <p class="mcq-q">3. การที่เกษตรกรคัดเลือกรวงข้าวที่สมบูรณ์ที่สุดไว้ประกอบพิธีสู่ขวัญข้าวและเก็บแยกไว้ต่างหากก่อนนำผลผลิตขึ้นยุ้ง สะท้อนภูมิปัญญาการจัดการฟาร์มด้านใดมากที่สุด <span class="req">*</span></p>
+          <label class="option-label"><input type="radio" name="q3" value="ก" required /> <span>ก. การคัดเลือกและเก็บรักษาเมล็ดพันธุ์คุณภาพดีสำหรับใช้เพาะปลูกในฤดูกาลถัดไป</span></label>
+          <label class="option-label"><input type="radio" name="q3" value="ข" /> <span>ข. การควบคุมราคาข้าวเปลือกในตลาดชุมชนให้สูงขึ้นหลังฤดูเก็บเกี่ยว</span></label>
+          <label class="option-label"><input type="radio" name="q3" value="ค" /> <span>ค. การใช้สารเคมีป้องกันกำจัดแมลงศัตรูพืชในโรงเก็บผลผลิตอย่างเข้มข้น</span></label>
+          <label class="option-label"><input type="radio" name="q3" value="ง" /> <span>ง. การเปลี่ยนระบบการปลูกข้าวแบบดั้งเดิมไปสู่การปลูกพืชไร่เชิงเดี่ยว</span></label>
+        </div>
+
+        <div class="mcq-item">
+          <p class="mcq-q">4. แนวทาง “ปฏิทินคู่ขนาน” (Dual-Calendar Approach) ในงานส่งเสริมการเกษตรหมายถึงข้อใด <span class="req">*</span></p>
+          <label class="option-label"><input type="radio" name="q4" value="ก" required /> <span>ก. การยกเลิกการใช้ปฏิทินจันทรคติในชุมชนแล้วเปลี่ยนไปใช้ปฏิทินสุริยคติสากลเพียงอย่างเดียว</span></label>
+          <label class="option-label"><input type="radio" name="q4" value="ข" /> <span>ข. การกำหนดให้เกษตรกรเลือกปฏิบัติตามฤกษ์ยามโดยไม่ต้องอ้างอิงข้อมูลพยากรณ์อากาศ</span></label>
+          <label class="option-label"><input type="radio" name="q4" value="ค" /> <span>ค. การวางแผนการผลิตโดยเทียบเคียงปฏิทินจันทรคติ และงานประเพณีท้องถิ่น เข้ากับข้อมูลวิชาการเกษตร และภูมิอากาศ</span></label>
+          <label class="option-label"><input type="radio" name="q4" value="ง" /> <span>ง. การแยกปฏิทินการเกษตรของเกษตรกรสูงอายุออกจากปฏิทินของเกษตรกรรุ่นใหม่อย่างเด็ดขาด</span></label>
+        </div>
+
+        <div class="mcq-item">
+          <p class="mcq-q">5. หากวันธงชัยที่เกษตรกรนิยมรอคอยไม่ตรงกับช่วงเวลาความชื้นดินที่เหมาะสมตามข้อมูลพยากรณ์อากาศ นักส่งเสริมการเกษตรควรสื่อสารด้วยแนวทางใดจึงจะสอดคล้องกับหลักความเข้ากันได้ (Compatibility) ของ Rogers (2003) <span class="req">*</span></p>
+          <label class="option-label"><input type="radio" name="q5" value="ก" required /> <span>ก. ชี้แจงในที่ประชุมว่าปฏิทินจันทรคติเป็นความเชื่อล้าสมัยที่ไม่สามารถนำมาใช้ในยุคปัจจุบันได้</span></label>
+          <label class="option-label"><input type="radio" name="q5" value="ข" /> <span>ข. ร่วมหารือกับผู้นำชุมชนเพื่อเลือกวันมงคลอื่นในปฏิทินที่สอดคล้องกับช่วงเวลาความชื้นและพยากรณ์ฝน</span></label>
+          <label class="option-label"><input type="radio" name="q5" value="ค" /> <span>ค. ปล่อยให้เกษตรกรรอวันธงชัยเดิมโดยไม่ต้องแจ้งข้อมูลพยากรณ์อากาศเรื่องฝนทิ้งช่วง</span></label>
+          <label class="option-label"><input type="radio" name="q5" value="ง" /> <span>ง. บังคับให้เกษตรกรทุกคนลงแปลงตามวันที่หน่วยงานกำหนดโดยไม่เปิดโอกาสให้ซักถาม</span></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="part-badge">ตอนที่ 2 • แบบฝึกหัดอัตนัยแบบสั้น (5 คะแนน)</div>
+        <h2>คำถามอัตนัยท้ายบทเรียน (ข้อละ 2.5 คะแนน)</h2>
+
+        <div class="field">
+          <label class="field-label" for="shortQ6">
+            6. จงอธิบายว่าเหตุใดการนำข้อมูลภูมิอากาศและเทคโนโลยีการจัดการฟาร์มยุคใหม่มาเชื่อมโยงกับปฏิทินจันทรคติ จึงมีความสำคัญต่อเกษตรกรไทยในยุคที่สภาพอากาศแปรปรวน (2.5 คะแนน) <span class="req">*</span>
+          </label>
+          <textarea id="shortQ6" name="shortQ6" placeholder="อธิบายเหตุผลพร้อมยกตัวอย่างความเสี่ยงจากสภาพอากาศแปรปรวนและข้อดีของการเชื่อมโยงทั้งสองระบบ..." required></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="shortQ7">
+            7. ให้นักศึกษายกตัวอย่างพิธีกรรมเพาะปลูกของไทยมา 1 พิธีกรรม แล้ววิเคราะห์ว่าพิธีกรรมนั้นแฝงภูมิปัญญาการจัดการแปลงอย่างไร และสามารถต่อยอดเชื่อมโยงกับหลักวิชาการเกษตรสมัยใหม่ได้อย่างไร (2.5 คะแนน) <span class="req">*</span>
+          </label>
+          <textarea id="shortQ7" name="shortQ7" placeholder="ระบุชื่อพิธีกรรม เช่น พิธีแฮกนา พิธีทำขวัญข้าว พิธีสู่ขวัญข้าว หรือพิธีท้องถิ่นอื่น แล้ววิเคราะห์ภูมิปัญญาและแนวทางต่อยอด..." required></textarea>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="part-badge">ตอนที่ 3 • ใบงานที่ 3 วิเคราะห์กรณีศึกษา (10 คะแนน)</div>
+        <h2>กรณีศึกษา: ปฏิทินจันทรคติกับแผนรับมือฝนทิ้งช่วง (ข้อละ 2.5 คะแนน)</h2>
+
+        <div class="case-box">
+          <h3>กรณีศึกษาจำลอง: ปฏิทินจันทรคติกับแผนรับมือฝนทิ้งช่วง</h3>
+          <div class="case-note">หมายเหตุ: กรณีศึกษานี้เป็นสถานการณ์จำลองที่สังเคราะห์ขึ้นจากบริบทการทำงานส่งเสริมการเกษตรจริงในพื้นที่เพาะปลูกพืชไร่ของไทย เพื่อใช้ฝึกทักษะการวิเคราะห์และการสื่อสารตามแนวทางปฏิทินคู่ขนาน</div>
+          <p>
+            กลุ่มเกษตรกรผู้ปลูกข้าวโพดเลี้ยงสัตว์และถั่วเขียวในชุมชนเกษตรกรรมแห่งหนึ่งมีสมาชิกส่วนใหญ่เป็นผู้สูงอายุและวัยกลางคน
+            ซึ่งยึดถือธรรมเนียมการดูปฏิทินจันทรคติไทยเพื่อเลือก <strong>วันธงชัยในช่วงเดือนเจ็ด</strong> สำหรับเริ่มต้นไถหว่านพร้อมกันทั้งกลุ่ม
+            โดยเชื่อว่าการลงแปลงในวันมงคลจะช่วยให้พืชงอกงามและไม่มีศัตรูพืชรบกวน อย่างไรก็ตาม ในฤดูการผลิตปีนี้
+            ข้อมูลพยากรณ์อากาศระยะปานกลางจากกรมอุตุนิยมวิทยาและแผนที่ความชื้นดินชี้ว่า <strong>ฝนต้นฤดูมาเร็วกว่าปกติและมีแนวโน้มเกิดฝนทิ้งช่วงยาวในเดือนถัดไป</strong>
+            หากเกษตรกรรอจนถึงวันธงชัยปลายเดือนเจ็ด พืชจะเข้าสู่ระยะออกดอกตรงกับช่วงฝนทิ้งช่วงพอดี และอาจเสียหายหนัก
+          </p>
+          <p>
+            นักส่งเสริมการเกษตรประจำพื้นที่ได้รับมอบหมายให้เข้าไปวางแผนร่วมกับกลุ่มเกษตรกร โดยพบว่าในปฏิทินจันทรคติของ
+            <strong>เดือนหกยังมีวันอธิบดีและวันข้างขึ้นที่เหมาะสมซึ่งเร็วกว่ากำหนดเดิมประมาณ 10–14 วัน</strong>
+            อีกทั้งกลุ่มยังมีเกษตรกรรุ่นใหม่บางส่วนที่พร้อมทดลองใช้พันธุ์พืชอายุสั้นและระบบน้ำหยดเสริมในแปลงสาธิต
+          </p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="caseQ1">
+            ข้อ 1. จากกรณีศึกษา ความเชื่อเรื่องการรอวันธงชัยในเดือนเจ็ดสะท้อนบทบาทของปฏิทินจันทรคติและฤกษ์ยามต่อเกษตรกรอย่างไร และเพราะเหตุใดเกษตรกรกลุ่มนี้จึงลังเลที่จะปรับเปลี่ยนวันเพาะปลูก เมื่ออธิบายผ่านแนวคิดของ Vyse (2013) และ Rogers (2003) (2.5 คะแนน) <span class="req">*</span>
+          </label>
+          <p class="hint">แนวทาง: อธิบายบทบาททางจิตใจ/ความพร้อมเพรียงของชุมชนตาม Vyse (2013) และปัจจัยความเข้ากันได้ทางวัฒนธรรม (Compatibility) ตาม Rogers (2003)</p>
+          <textarea id="caseQ1" name="caseQ1" placeholder="เขียนคำวิเคราะห์ข้อ 1..." required></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="caseQ2">
+            ข้อ 2. หากนักส่งเสริมการเกษตรเลือกใช้ข้อมูลพยากรณ์อากาศเพียงอย่างเดียวเพื่อสั่งให้ชาวบ้านยกเลิกการดูฤกษ์ยาม จะเกิดผลกระทบต่อความสัมพันธ์และความไว้วางใจอย่างไร เมื่อวิเคราะห์ตามมุมมองการสื่อสารของ Carey (1989) (2.5 คะแนน) <span class="req">*</span>
+          </label>
+          <p class="hint">แนวทาง: เปรียบเทียบมุมมองการส่งผ่านสารทางเดียว (Transmission View) กับมุมมองเชิงพิธีกรรม (Ritual View) ของ Carey (1989)</p>
+          <textarea id="caseQ2" name="caseQ2" placeholder="เขียนคำวิเคราะห์ข้อ 2..." required></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="caseQ3">
+            ข้อ 3. นักศึกษาจะประยุกต์ใช้แนวทาง “ปฏิทินคู่ขนาน” (Dual-Calendar Approach) ในกรณีศึกษานี้อย่างไร เพื่อเชื่อมโยงวันอธิบดีหรือวันข้างขึ้นในเดือนหกเข้ากับข้อมูลพยากรณ์อากาศและแผนการจัดการฟาร์มยุคใหม่ (2.5 คะแนน) <span class="req">*</span>
+          </label>
+          <p class="hint">แนวทาง: เชื่อมโยงวันอธิบดี/ข้างขึ้นเดือนหก (เร็วขึ้น 10–14 วัน) + ข้อมูลพยากรณ์ฝน/ความชื้นดิน + พันธุ์พืชอายุสั้นและระบบน้ำหยด</p>
+          <textarea id="caseQ3" name="caseQ3" placeholder="เขียนแนวทางปฏิทินคู่ขนานข้อ 3..." required></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="caseQ4">
+            ข้อ 4. จงออกแบบขั้นตอนการสื่อสารและจัดทำแปลงสาธิตอย่างน้อย 3 ขั้นตอน โดยดึงบทบาทของผู้นำชุมชนและเกษตรกรรุ่นใหม่มาร่วมขับเคลื่อนเพื่อให้สมาชิกทั้งกลุ่มยอมรับแผนรับมือฝนทิ้งช่วงได้อย่างเต็มใจ (2.5 คะแนน) <span class="req">*</span>
+          </label>
+          <p class="hint">แนวทาง: แบ่งเป็น ขั้นที่ 1, ขั้นที่ 2, ขั้นที่ 3 อย่างชัดเจน พร้อมระบุบทบาทผู้นำชุมชนและเกษตรกรรุ่นใหม่ในแต่ละขั้น</p>
+          <textarea id="caseQ4" name="caseQ4" style="min-height:150px;" placeholder="ขั้นที่ 1: ...
+ขั้นที่ 2: ...
+ขั้นที่ 3: ..." required></textarea>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="submit-zone">
+          <button type="button" class="btn-clear" id="btnClearDraft">ล้างฉบับร่างที่พิมพ์ไว้</button>
+          <button type="submit" class="btn-submit" id="btnSubmit">ส่งใบงานและแบบฝึกหัดสัปดาห์ที่ 3</button>
+        </div>
+        <div id="resultBox" class="alert" role="alert"></div>
+      </section>
+
+    </form>
+  </main>
+
+  <footer>
+    รายวิชา 713 325 การสื่อสารในบริบทความเชื่อและโหราศาสตร์ • อาจารย์ กตญ มหาชนะวงศ์ สุวรรณแพทย์ และ ผศ.ดร.พิสิษฐ์ สุวรรณแพทย์
+  </footer>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzmybbl97IWBQzmExM31EY7xBvPGjAm5J1pFrNQDumj9iEcFS98s6BJ82BheYk_v5Nm/exec";
+    const DRAFT_KEY = "draft_713325_w3_worksheet_v1";
+
+    const form = document.getElementById("week3WorksheetForm");
+    const workDateEl = document.getElementById("workDate");
+    const statusMsg = document.getElementById("statusMsg");
+    const draftStatus = document.getElementById("draftStatus");
+    const resultBox = document.getElementById("resultBox");
+    const btnSubmit = document.getElementById("btnSubmit");
+
+    (function initDate() {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, "0");
+      const dd = String(today.getDate()).padStart(2, "0");
+      workDateEl.value = `${yyyy}-${mm}-${dd}`;
+    })();
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        ["studentId", "studentName", "studentGroup", "workDate", "shortQ6", "shortQ7", "caseQ1", "caseQ2", "caseQ3", "caseQ4"].forEach(id => {
+          if (d[id] !== undefined && d[id] !== "") {
+            const el = document.getElementById(id);
+            if (el) el.value = d[id];
+          }
+        });
+        for (let i = 1; i <= 5; i++) {
+          const val = d["q" + i];
+          if (val) {
+            const radio = form.querySelector(`input[name="q${i}"][value="${val}"]`);
+            if (radio) radio.checked = true;
+          }
+        }
+        draftStatus.textContent = "กู้คืนฉบับร่างล่าสุดแล้ว";
+      } catch (e) {}
+    }
+
+    function saveDraft() {
+      try {
+        const d = {};
+        ["studentId", "studentName", "studentGroup", "workDate", "shortQ6", "shortQ7", "caseQ1", "caseQ2", "caseQ3", "caseQ4"].forEach(id => {
+          d[id] = document.getElementById(id).value;
+        });
+        for (let i = 1; i <= 5; i++) {
+          const checked = form.querySelector(`input[name="q${i}"]:checked`);
+          d["q" + i] = checked ? checked.value : "";
+        }
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+        const now = new Date();
+        draftStatus.textContent = `บันทึกฉบับร่างอัตโนมัติ ${now.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" })}`;
+      } catch (e) {}
+    }
+
+    form.addEventListener("input", saveDraft);
+    form.addEventListener("change", saveDraft);
+    loadDraft();
+
+    document.getElementById("btnClearDraft").addEventListener("click", () => {
+      if (!confirm("ต้องการล้างคำตอบทั้งหมดที่พิมพ์ไว้ใช่หรือไม่?")) return;
+      localStorage.removeItem(DRAFT_KEY);
+      form.reset();
+      document.getElementById("studentGroup").value = "ชั้นปีที่ 3 สาขาวิชาส่งเสริมการเกษตร";
+      const today = new Date();
+      workDateEl.value = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+      draftStatus.textContent = "ล้างฉบับร่างแล้ว";
+      resultBox.className = "alert";
+      resultBox.innerHTML = "";
+    });
+
+    document.getElementById("btnCheckStatus").addEventListener("click", async () => {
+      const sid = document.getElementById("studentId").value.trim();
+      if (!sid) {
+        statusMsg.style.color = "#b42318";
+        statusMsg.textContent = "กรุณากรอกรหัสนักศึกษาก่อนตรวจสอบสถานะ";
+        return;
+      }
+      statusMsg.style.color = "#52606d";
+      statusMsg.textContent = "กำลังตรวจสอบข้อมูลในระบบ...";
+      try {
+        const url = `${SCRIPT_URL}?studentId=${encodeURIComponent(sid)}&formType=worksheet_w3`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.submitted) {
+          statusMsg.style.color = "#067647";
+          statusMsg.innerHTML = `<strong>พบข้อมูลการส่งแล้ว</strong> (${data.studentName}) ส่งครั้งล่าสุด ${data.submittedAt} | ส่งทั้งหมด ${data.count} ครั้ง | คะแนนปรนัย ${data.mcqScore}/${data.mcqTotal}`;
+        } else {
+          statusMsg.style.color = "#92400e";
+          statusMsg.textContent = `ยังไม่พบประวัติการส่งใบงานสัปดาห์ที่ 3 ของรหัส ${sid}`;
+        }
+      } catch (err) {
+        statusMsg.style.color = "#b42318";
+        statusMsg.textContent = "ไม่สามารถตรวจสอบสถานะได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง";
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      resultBox.className = "alert";
+      resultBox.innerHTML = "";
+
+      const studentId = document.getElementById("studentId").value.trim();
+      const studentName = document.getElementById("studentName").value.trim();
+      if (!studentId || !studentName) {
+        showError("กรุณากรอกรหัสนักศึกษาและชื่อ-นามสกุลให้ครบถ้วน");
+        document.getElementById("studentId").focus();
+        return;
+      }
+
+      const mcqAnswers = {};
+      for (let i = 1; i <= 5; i++) {
+        const checked = form.querySelector(`input[name="q${i}"]:checked`);
+        if (!checked) {
+          showError(`กรุณาเลือกคำตอบข้อสอบปรนัย ตอนที่ 1 ข้อที่ ${i} ให้ครบทั้ง 5 ข้อ`);
+          return;
+        }
+        mcqAnswers["q" + i] = checked.value;
+      }
+
+      const requiredTextIds = [
+        ["shortQ6", "ตอนที่ 2 อัตนัยข้อ 6"],
+        ["shortQ7", "ตอนที่ 2 อัตนัยข้อ 7"],
+        ["caseQ1", "ตอนที่ 3 กรณีศึกษาข้อ 1"],
+        ["caseQ2", "ตอนที่ 3 กรณีศึกษาข้อ 2"],
+        ["caseQ3", "ตอนที่ 3 กรณีศึกษาข้อ 3"],
+        ["caseQ4", "ตอนที่ 3 กรณีศึกษาข้อ 4"]
+      ];
+      for (const [id, label] of requiredTextIds) {
+        if (!document.getElementById(id).value.trim()) {
+          showError(`กรุณากรอกคำตอบในส่วน ${label} ให้ครบถ้วนก่อนส่งงาน`);
+          document.getElementById(id).focus();
+          return;
+        }
+      }
+
+      const payload = {
+        formType: "worksheet_w3",
+        week: "3",
+        studentId,
+        studentName,
+        studentGroup: document.getElementById("studentGroup").value.trim() || "ชั้นปีที่ 3 สาขาวิชาส่งเสริมการเกษตร",
+        workDate: workDateEl.value,
+        mcqAnswers,
+        shortQ6: document.getElementById("shortQ6").value.trim(),
+        shortQ7: document.getElementById("shortQ7").value.trim(),
+        caseQ1: document.getElementById("caseQ1").value.trim(),
+        caseQ2: document.getElementById("caseQ2").value.trim(),
+        caseQ3: document.getElementById("caseQ3").value.trim(),
+        caseQ4: document.getElementById("caseQ4").value.trim()
+      };
+
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = "กำลังบันทึกข้อมูลเข้าสู่ระบบ...";
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (data.ok || data.success || data.status === "success") {
+          localStorage.removeItem(DRAFT_KEY);
+          draftStatus.textContent = "ส่งงานเรียบร้อยแล้ว";
+          resultBox.className = "alert success";
+          resultBox.innerHTML = `
+            <strong>บันทึกใบงานและแบบฝึกหัดสัปดาห์ที่ 3 สำเร็จเรียบร้อยแล้ว!</strong><br />
+            ผู้ส่ง: <strong>${data.studentName || studentName}</strong> (รหัส ${data.studentId || studentId}) • ครั้งที่ส่ง: ${data.attempt || 1}<br />
+            เวลาที่ระบบบันทึก: ${data.submittedAt || new Date().toLocaleString("th-TH")}<br />
+            <span class="receipt-score">คะแนนปรนัยเบื้องต้น: ${data.mcqScore ?? "-"} / ${data.mcqTotal ?? 5} คะแนน (${data.mcqLevel || "บันทึกแล้ว"})</span>
+            <div style="margin-top:10px; font-size:14.5px;">ส่วนอัตนัยและกรณีศึกษา (15 คะแนน) อาจารย์ผู้สอนจะตรวจและประเมินตามเกณฑ์รูบิค CLO1 ต่อไป • อย่าลืมไปส่ง <a href="reflection-week3.html" style="color:#065f46; font-weight:700;">บันทึกสะท้อนคิดสัปดาห์ที่ 3</a> ก่อนเข้าเรียนสัปดาห์ที่ 4 นะคะ</div>
+          `;
+          resultBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          showError(data.message || "เกิดข้อผิดพลาดในการบันทึกข้อมูล กรุณาลองใหม่อีกครั้ง");
+        }
+      } catch (err) {
+        showError("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์รับส่งงานได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วกดส่งใหม่อีกครั้ง");
+      } finally {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = "ส่งใบงานและแบบฝึกหัดสัปดาห์ที่ 3";
+      }
+    });
+
+    function showError(msg) {
+      resultBox.className = "alert error";
+      resultBox.innerHTML = `<strong>ไม่สามารถส่งงานได้:</strong> ${msg}`;
+      resultBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  </script>
+
+</body>
+</html>
