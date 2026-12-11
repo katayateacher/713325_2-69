@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>บันทึกสะท้อนคิดสัปดาห์ที่ 3 | 713 325 การสื่อสารในบริบทความเชื่อและโหราศาสตร์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --su-green: #164e3f;
+      --su-green-dark: #0f382d;
+      --su-green-soft: #eef5f2;
+      --su-gold: #b0842c;
+      --su-gold-soft: #fbf6eb;
+      --paper: #faf8f4;
+      --surface: #ffffff;
+      --ink: #1f2933;
+      --muted: #52606d;
+      --border: #d9e2de;
+      --danger: #b42318;
+      --success: #067647;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(15, 56, 45, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Sarabun', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.72;
+      font-size: 16px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(22, 78, 63, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--su-gold);
+      color: #fff;
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .brand-badge {
+      background: var(--su-gold);
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-btn {
+      text-decoration: none;
+      color: #e9f3ef;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.14); color: #fff; }
+
+    .hero {
+      background: linear-gradient(135deg, #6e4e10 0%, #8f681c 45%, var(--su-green) 100%);
+      color: #fff;
+      padding: 36px 20px 46px;
+    }
+    .hero-inner { max-width: 880px; margin: 0 auto; }
+    .kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff6df;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-family: 'Noto Serif Thai', serif;
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      margin: 0 0 8px;
+      line-height: 1.38;
+    }
+    .hero p { margin: 0; color: #f6efe0; font-size: 15.5px; }
+
+    .container {
+      max-width: 880px;
+      margin: -22px auto 64px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .part-badge {
+      display: inline-block;
+      background: var(--su-gold-soft);
+      color: #7c5914;
+      border: 1px solid #ead8ae;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-family: 'Noto Serif Thai', serif;
+      color: var(--su-green-dark);
+      font-size: 1.3rem;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--su-green-soft);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+    label.field-label {
+      display: block;
+      font-weight: 600;
+      color: var(--su-green-dark);
+      margin-bottom: 6px;
+      font-size: 15.5px;
+    }
+    .req { color: var(--danger); }
+
+    input[type="text"], textarea {
+      width: 100%;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 15.5px;
+      padding: 10px 13px;
+      border: 1.5px solid #cbd5d1;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--su-green);
+      box-shadow: 0 0 0 3px rgba(22, 78, 63, 0.12);
+    }
+    textarea {
+      resize: vertical;
+      line-height: 1.7;
+    }
+
+    .guide-box {
+      background: var(--su-green-soft);
+      border-left: 4px solid var(--su-green);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+    .guide-box ul { margin: 6px 0 0; padding-left: 20px; }
+    .guide-box li { margin-bottom: 4px; }
+
+    .word-meter {
+      margin-top: 10px;
+      background: #f6f8f7;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .word-meter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 14.5px;
+      margin-bottom: 6px;
+    }
+    .word-badge {
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 13.5px;
+    }
+    .word-badge.low { background: #fef3c7; color: #92400e; }
+    .word-badge.good { background: #d1fae5; color: #065f46; }
+    .word-badge.high { background: #e0f2fe; color: #075985; }
+    .progress-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--su-gold);
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    .status-bar {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--su-green);
+      border: 1.5px solid var(--su-green);
+      font-family: 'Sarabun', sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: var(--su-green-soft); }
+    .status-msg { font-size: 14.5px; color: var(--muted); }
+    .draft-pill {
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--su-gold-soft);
+      border: 1px solid #ead8ae;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .submit-zone {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-submit {
+      background: var(--su-green);
+      color: #fff;
+      border: none;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      padding: 13px 28px;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+    .btn-submit:hover { background: var(--su-green-dark); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-clear {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid #cbd5d1;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 14.5px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .alert {
+      display: none;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 18px;
+      font-size: 15.5px;
+    }
+    .alert.success {
+      display: block;
+      background: #ecfdf3;
+      border: 1.5px solid #6ce9a6;
+      color: #054f31;
+    }
+    .alert.error {
+      display: block;
+      background: #fef3f2;
+      border: 1.5px solid #fda29b;
+      color: #7a271a;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 20px 20px 42px;
+    }
+
+    @media (max-width: 640px) {
+      .card { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">713 325</span>
+        <span>บันทึกสะท้อนคิดสัปดาห์ที่ 3</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="index.html">หน้าหลัก</a>
+        <a class="nav-btn" href="lesson-week3.html">อ่านบทเรียน W3</a>
+        <a class="nav-btn" href="worksheet-week3.html">ทำใบงาน W3</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="kicker">ศึกษาด้วยตนเอง 4 ชั่วโมง • ส่งก่อนเข้าเรียนสัปดาห์ที่ 4</span>
+      <h1>บันทึกสะท้อนคิดถอดบทเรียนประจำสัปดาห์ที่ 3 และเตรียมเรียนสัปดาห์ที่ 4</h1>
+      <p>ส่วนหนึ่งของสัดส่วนคะแนนการเข้าชั้นเรียน การมีส่วนร่วม และบันทึกสะท้อนคิด (ร้อยละ 10 ตลอดภาคการศึกษา)</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <form id="week3ReflectionForm" novalidate>
+
+      <section class="card">
+        <div class="part-badge">ข้อมูลผู้ส่งงาน</div>
+        <h2>ข้อมูลนักศึกษา</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label class="field-label" for="studentId">รหัสนักศึกษา (9 หลัก) <span class="req">*</span></label>
+            <input type="text" id="studentId" name="studentId" placeholder="เช่น 671110069" inputmode="numeric" required />
+          </div>
+          <div class="field">
+            <label class="field-label" for="studentName">ชื่อ-นามสกุล <span class="req">*</span></label>
+            <input type="text" id="studentName" name="studentName" placeholder="เช่น นางสาวลันตา พุทธสุขา" required />
+          </div>
+          <div class="field">
+            <label class="field-label" for="studentGroup">ชั้นปี / กลุ่มเรียน</label>
+            <input type="text" id="studentGroup" name="studentGroup" value="ชั้นปีที่ 3 สาขาวิชาส่งเสริมการเกษตร" />
+          </div>
+        </div>
+        <div class="status-bar">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-outline" id="btnCheckStatus">ตรวจสอบสถานะสะท้อนคิด W3</button>
+            <span class="status-msg" id="statusMsg">กรอกรหัสนักศึกษาเพื่อตรวจประวัติการส่ง</span>
+          </div>
+          <span class="draft-pill" id="draftStatus">บันทึกฉบับร่างอัตโนมัติพร้อมทำงาน</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="part-badge">ส่วนที่ 1 • ความเรียง 150–250 คำ</div>
+        <h2>บันทึกสะท้อนคิดถอดบทเรียนประจำสัปดาห์ที่ 3</h2>
+        <div class="guide-box">
+          <strong>ประเด็นสำคัญที่ต้องครอบคลุมครบทั้ง 3 ประเด็น (เรียบเรียงเป็นความเรียงต่อเนื่อง):</strong>
+          <ul>
+            <li>ความเข้าใจใหม่ที่ได้รับเกี่ยวกับความสัมพันธ์ระหว่างปฏิทินจันทรคติกับการจัดการฟาร์มยุคใหม่</li>
+            <li>มุมมองของตนเองต่อการประยุกต์ใช้แนวทาง “ปฏิทินคู่ขนาน” (Dual-Calendar Approach) ในการทำงานร่วมกับเกษตรกรต่างช่วงวัย</li>
+            <li>แนวทางที่ตั้งใจจะนำไปปรับใช้เมื่อต้องสื่อสารเทคโนโลยีการเกษตรในชุมชนที่มีความเชื่อเรื่องฤกษ์ยาม</li>
+          </ul>
+        </div>
+        <div class="field">
+          <label class="field-label" for="reflectionText">เขียนบันทึกสะท้อนคิดของนักศึกษา <span class="req">*</span></label>
+          <textarea id="reflectionText" name="reflectionText" style="min-height:220px;" placeholder="เรียบเรียงความเรียงสะท้อนคิดให้ครอบคลุมทั้ง 3 ประเด็น ความยาวเป้าหมาย 150–250 คำ..." required></textarea>
+          <div class="word-meter">
+            <div class="word-meter-top">
+              <span>จำนวนคำปัจจุบัน: <strong id="wordCountNum">0</strong> คำ (เป้าหมาย 150–250 คำ)</span>
+              <span class="word-badge low" id="wordBadge">กำลังเริ่มเขียน</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="part-badge">ส่วนที่ 2 • เตรียมความพร้อมก่อนเรียนสัปดาห์ที่ 4</div>
+        <h2>สำรวจสื่อโหราศาสตร์ในชีวิตประจำวัน (1 ตัวอย่าง)</h2>
+        <div class="guide-box">
+          ให้นักศึกษาสำรวจรูปแบบการดูดวงหรือสื่อโหราศาสตร์ที่พบเห็นบ่อยในชีวิตประจำวันของคนไทย
+          (เช่น โหราศาสตร์ไทย โหราศาสตร์สากล ไพ่ยิปซี หรือการดูดวงตามวันเกิด) มาคนละ <strong>1 ตัวอย่าง</strong>
+          พร้อมตั้งข้อสังเกตว่า <strong>เหตุใดผู้รับสารจึงรู้สึกว่าคำทำนายเหล่านั้นสื่อสารได้ตรงใจ</strong>
+          เพื่อเตรียมเชื่อมโยงเข้าสู่หัวข้อ “ความรู้เบื้องต้นเกี่ยวกับโหราศาสตร์และหลักการสื่อสารของนักโหราศาสตร์” ในสัปดาห์ที่ 4
+        </div>
+        <div class="field">
+          <label class="field-label" for="astroMediaSurvey">ตัวอย่างสื่อโหราศาสตร์และข้อสังเกตของนักศึกษา <span class="req">*</span></label>
+          <textarea id="astroMediaSurvey" name="astroMediaSurvey" style="min-height:150px;" placeholder="ระบุรูปแบบสื่อ/ช่องทางที่สำรวจ + ตัวอย่างลักษณะการสื่อสาร + ข้อสังเกตว่าเหตุใดผู้รับสารจึงรู้สึกตรงใจ..." required></textarea>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="submit-zone">
+          <button type="button" class="btn-clear" id="btnClearDraft">ล้างฉบับร่าง</button>
+          <button type="submit" class="btn-submit" id="btnSubmit">ส่งบันทึกสะท้อนคิดสัปดาห์ที่ 3</button>
+        </div>
+        <div id="resultBox" class="alert" role="alert"></div>
+      </section>
+
+    </form>
+  </main>
+
+  <footer>
+    รายวิชา 713 325 การสื่อสารในบริบทความเชื่อและโหราศาสตร์ • อาจารย์ กตญ มหาชนะวงศ์ สุวรรณแพทย์ และ ผศ.ดร.พิสิษฐ์ สุวรรณแพทย์
+  </footer>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzmybbl97IWBQzmExM31EY7xBvPGjAm5J1pFrNQDumj9iEcFS98s6BJ82BheYk_v5Nm/exec";
+    const DRAFT_KEY = "draft_713325_w3_reflection_v1";
+
+    const form = document.getElementById("week3ReflectionForm");
+    const reflectionEl = document.getElementById("reflectionText");
+    const wordCountNum = document.getElementById("wordCountNum");
+    const wordBadge = document.getElementById("wordBadge");
+    const progressFill = document.getElementById("progressFill");
+    const statusMsg = document.getElementById("statusMsg");
+    const draftStatus = document.getElementById("draftStatus");
+    const resultBox = document.getElementById("resultBox");
+    const btnSubmit = document.getElementById("btnSubmit");
+
+    const thaiSegmenter = (typeof Intl !== "undefined" && Intl.Segmenter)
+      ? new Intl.Segmenter("th", { granularity: "word" })
+      : null;
+
+    function countThaiWords(text) {
+      const cleaned = (text || "").trim();
+      if (!cleaned) return 0;
+      if (thaiSegmenter) {
+        let count = 0;
+        for (const seg of thaiSegmenter.segment(cleaned)) {
+          if (seg.isWordLike) count++;
+        }
+        return count;
+      }
+      const spaces = cleaned.split(/\s+/).filter(Boolean).length;
+      const approxThai = Math.round(cleaned.replace(/\s+/g, "").length / 4.2);
+      return Math.max(spaces, approxThai);
+    }
+
+    function updateWordMeter() {
+      const count = countThaiWords(reflectionEl.value);
+      wordCountNum.textContent = count;
+      const pct = Math.min(100, Math.round((count / 250) * 100));
+      progressFill.style.width = pct + "%";
+
+      if (count === 0) {
+        wordBadge.className = "word-badge low";
+        wordBadge.textContent = "กำลังเริ่มเขียน";
+        progressFill.style.background = "#d97706";
+      } else if (count < 150) {
+        wordBadge.className = "word-badge low";
+        wordBadge.textContent = `เพิ่มอีกอย่างน้อย ${150 - count} คำ`;
+        progressFill.style.background = "#d97706";
+      } else if (count <= 250) {
+        wordBadge.className = "word-badge good";
+        wordBadge.textContent = "อยู่ในเกณฑ์เป้าหมาย (150–250 คำ)";
+        progressFill.style.background = "#164e3f";
+      } else {
+        wordBadge.className = "word-badge high";
+        wordBadge.textContent = "ครบถ้วน (ยาวกว่าเป้าหมายเล็กน้อย ส่งได้)";
+        progressFill.style.background = "#0284c7";
+      }
+      return count;
+    }
+
+    function saveDraft() {
+      try {
+        const d = {
+          studentId: document.getElementById("studentId").value,
+          studentName: document.getElementById("studentName").value,
+          studentGroup: document.getElementById("studentGroup").value,
+          reflectionText: reflectionEl.value,
+          astroMediaSurvey: document.getElementById("astroMediaSurvey").value
+        };
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+        const now = new Date();
+        draftStatus.textContent = `บันทึกฉบับร่างอัตโนมัติ ${now.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" })}`;
+      } catch (e) {}
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        ["studentId", "studentName", "studentGroup", "reflectionText", "astroMediaSurvey"].forEach(id => {
+          if (d[id]) document.getElementById(id).value = d[id];
+        });
+        draftStatus.textContent = "กู้คืนฉบับร่างล่าสุดแล้ว";
+        updateWordMeter();
+      } catch (e) {}
+    }
+
+    reflectionEl.addEventListener("input", updateWordMeter);
+    form.addEventListener("input", saveDraft);
+    loadDraft();
+
+    document.getElementById("btnClearDraft").addEventListener("click", () => {
+      if (!confirm("ต้องการล้างข้อความที่พิมพ์ไว้ทั้งหมดใช่หรือไม่?")) return;
+      localStorage.removeItem(DRAFT_KEY);
+      form.reset();
+      document.getElementById("studentGroup").value = "ชั้นปีที่ 3 สาขาวิชาส่งเสริมการเกษตร";
+      updateWordMeter();
+      draftStatus.textContent = "ล้างฉบับร่างแล้ว";
+      resultBox.className = "alert";
+      resultBox.innerHTML = "";
+    });
+
+    document.getElementById("btnCheckStatus").addEventListener("click", async () => {
+      const sid = document.getElementById("studentId").value.trim();
+      if (!sid) {
+        statusMsg.style.color = "#b42318";
+        statusMsg.textContent = "กรุณากรอกรหัสนักศึกษาก่อนตรวจสอบสถานะ";
+        return;
+      }
+      statusMsg.style.color = "#52606d";
+      statusMsg.textContent = "กำลังตรวจสอบข้อมูลในระบบ...";
+      try {
+        const url = `${SCRIPT_URL}?studentId=${encodeURIComponent(sid)}&formType=reflection_w3`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.submitted) {
+          statusMsg.style.color = "#067647";
+          statusMsg.innerHTML = `<strong>พบข้อมูลการส่งแล้ว</strong> (${data.studentName}) ส่งล่าสุด ${data.submittedAt} | ส่ง ${data.count} ครั้ง | จำนวนคำ ${data.wordCount} คำ`;
+        } else {
+          statusMsg.style.color = "#92400e";
+          statusMsg.textContent = `ยังไม่พบประวัติการส่งบันทึกสะท้อนคิดสัปดาห์ที่ 3 ของรหัส ${sid}`;
+        }
+      } catch (err) {
+        statusMsg.style.color = "#b42318";
+        statusMsg.textContent = "ไม่สามารถตรวจสอบสถานะได้ในขณะนี้";
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      resultBox.className = "alert";
+      resultBox.innerHTML = "";
+
+      const studentId = document.getElementById("studentId").value.trim();
+      const studentName = document.getElementById("studentName").value.trim();
+      const reflectionText = reflectionEl.value.trim();
+      const astroMediaSurvey = document.getElementById("astroMediaSurvey").value.trim();
+      const wordCount = updateWordMeter();
+
+      if (!studentId || !studentName) {
+        showError("กรุณากรอกรหัสนักศึกษาและชื่อ-นามสกุลให้ครบถ้วน");
+        document.getElementById("studentId").focus();
+        return;
+      }
+      if (!reflectionText) {
+        showError("กรุณาเขียนบันทึกสะท้อนคิดในส่วนที่ 1");
+        reflectionEl.focus();
+        return;
+      }
+      if (wordCount < 100) {
+        if (!confirm(`ตอนนี้ความยาวอยู่ที่ ${wordCount} คำ (เป้าหมาย 150–250 คำ) ต้องการส่งเลยหรือกลับไปเขียนเพิ่มเติม? กด "ตกลง" เพื่อส่งเลย หรือ "ยกเลิก" เพื่อเขียนต่อ`)) {
+          reflectionEl.focus();
+          return;
+        }
+      }
+      if (!astroMediaSurvey) {
+        showError("กรุณากรอกส่วนที่ 2 การสำรวจสื่อโหราศาสตร์เตรียมเรียนสัปดาห์ที่ 4");
+        document.getElementById("astroMediaSurvey").focus();
+        return;
+      }
+
+      const payload = {
+        formType: "reflection_w3",
+        week: "3",
+        studentId,
+        studentName,
+        studentGroup: document.getElementById("studentGroup").value.trim() || "ชั้นปีที่ 3 สาขาวิชาส่งเสริมการเกษตร",
+        wordCount,
+        reflectionText,
+        astroMediaSurvey
+      };
+
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = "กำลังบันทึกข้อมูลเข้าสู่ระบบ...";
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (data.ok || data.success || data.status === "success") {
+          localStorage.removeItem(DRAFT_KEY);
+          draftStatus.textContent = "ส่งบันทึกสะท้อนคิดเรียบร้อยแล้ว";
+          resultBox.className = "alert success";
+          resultBox.innerHTML = `
+            <strong>บันทึกสะท้อนคิดประจำสัปดาห์ที่ 3 สำเร็จเรียบร้อยแล้ว!</strong><br />
+            ผู้ส่ง: <strong>${data.studentName || studentName}</strong> (รหัส ${data.studentId || studentId}) • ครั้งที่ส่ง: ${data.attempt || 1}<br />
+            จำนวนคำที่บันทึก: <strong>${data.wordCount ?? wordCount} คำ</strong> • เวลาที่ระบบบันทึก: ${data.submittedAt || new Date().toLocaleString("th-TH")}
+          `;
+          resultBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          showError(data.message || "เกิดข้อผิดพลาดในการบันทึกข้อมูล");
+        }
+      } catch (err) {
+        showError("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์รับส่งงานได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง");
+      } finally {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = "ส่งบันทึกสะท้อนคิดสัปดาห์ที่ 3";
+      }
+    });
+
+    function showError(msg) {
+      resultBox.className = "alert error";
+      resultBox.innerHTML = `<strong>ไม่สามารถส่งงานได้:</strong> ${msg}`;
+      resultBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  </script>
+
+</body>
+</html>
