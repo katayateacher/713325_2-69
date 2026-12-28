@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สัปดาห์ที่ 6: การฟังอย่างเข้าอกเข้าใจและบทบาทสมมติ | 713 325 การสื่อสารในบริบทความเชื่อและโหราศาสตร์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            su: {
+              50: '#f3f8f5',
+              100: '#e2efe7',
+              200: '#c5dfd0',
+              600: '#216e45',
+              700: '#1b5e3a',
+              800: '#14492c',
+              900: '#0e3621'
+            }
+          },
+          fontFamily: {
+            sans: ['Sarabun', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { font-size: 16px; scroll-behavior: smooth; }
+    html.font-large { font-size: 18px; }
+    body {
+      font-family: 'Sarabun', 'Inter', sans-serif;
+      background-color: #f6f9f7;
+      color: #1f2937;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .choice-btn.active {
+      background-color: #1b5e3a;
+      color: #ffffff;
+      border-color: #1b5e3a;
+    }
+    .quiz-opt.selected { border-color: #1b5e3a; background-color: #f3f8f5; }
+    .quiz-opt.correct { border-color: #15803d; background-color: #dcfce7; }
+    .quiz-opt.wrong { border-color: #dc2626; background-color: #fee2e2; }
+    @media print {
+      .no-print { display: none !important; }
+      .tab-panel { display: block !important; page-break-inside: avoid; }
+      body { background: #ffffff; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-30 no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-su-700 text-white font-bold flex items-center justify-center shrink-0 text-sm tracking-wide shadow-sm">SU</div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold text-gray-900 truncate">713 325 การสื่อสารในบริบทความเชื่อและโหราศาสตร์</h1>
+          <p class="text-xs text-gray-500 truncate">สาขาวิชาส่งเสริมการเกษตร คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1 bg-gray-100 p-1 rounded-full border border-gray-200 text-xs font-medium">
+        <span class="px-2 text-gray-500">อักษร</span>
+        <button id="btnFontNormal" type="button" class="px-3 py-1 rounded-full bg-su-700 text-white transition">ปกติ</button>
+        <button id="btnFontLarge" type="button" class="px-3 py-1 rounded-full text-gray-700 hover:bg-gray-200 transition">ใหญ่</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="bg-gradient-to-br from-su-800 via-su-700 to-su-600 text-white">
+    <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+      <div class="flex flex-wrap items-center gap-2 mb-3 text-xs font-medium">
+        <span class="px-2.5 py-1 rounded-full bg-white/15 border border-white/25">สัปดาห์ที่ 6 • ศุกร์ที่ 8 ม.ค. 2570</span>
+        <span class="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-100 border border-amber-300/30">CLO2 (PLO8)</span>
+        <span class="px-2.5 py-1 rounded-full bg-white/15 border border-white/25">5 ชม. (2-3)</span>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-400/20 text-emerald-100 border border-emerald-300/30">ปฏิบัติการที่ 2 • เต็ม 10 คะแนน (ดิบ 20)</span>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-bold leading-snug mb-2">
+        ทักษะการฟังอย่างเข้าอกเข้าใจ (Empathy) และการให้คำปรึกษาเบื้องต้นเมื่อความเชื่อสวนทางกับหลักวิชาการเกษตร
+      </h2>
+      <p class="text-su-100 text-sm sm:text-base max-w-3xl leading-relaxed">
+        ผู้สอน: อาจารย์ กตญ มหาชนะวงศ์ สุวรรณแพทย์ และ ผศ.ดร.พิสิษฐ์ สุวรรณแพทย์ • การสอน: TA7 การแสดงบทบาทสมมติ • การเรียนรู้: LA7 การจำลองสถานการณ์และฝึกปฏิบัติ
+      </p>
+
+      <!-- Progress Bar -->
+      <div class="mt-5 bg-white/10 border border-white/20 rounded-xl p-3.5 max-w-2xl no-print">
+        <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+          <span class="font-medium text-white">ความก้าวหน้าการเรียนรู้และส่งงาน (สัปดาห์ที่ 6)</span>
+          <span id="progressText" class="font-semibold text-amber-200">0% (0/4 ขั้นตอน)</span>
+        </div>
+        <div class="w-full h-2.5 bg-black/20 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-amber-300 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-su-100">
+          <span id="stepBadge1">○ 1. ศึกษาทักษะ Empathy</span>
+          <span id="stepBadge2">○ 2. ฝึกบทบาทสมมติ</span>
+          <span id="stepBadge3">○ 3. เช็กความเข้าใจ 4 ข้อ</span>
+          <span id="stepBadge4">○ 4. ส่งบันทึกปฏิบัติการที่ 2</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab Navigation -->
+  <nav class="bg-white border-b border-gray-200 sticky top-[64px] z-20 no-print">
+    <div class="max-w-5xl mx-auto px-4 flex overflow-x-auto gap-1 py-2" role="tablist">
+      <button type="button" data-tab="lesson" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap bg-su-700 text-white transition">
+        1. บทเรียน &amp; ฝึกปรับถ้อยคำ
+      </button>
+      <button type="button" data-tab="roleplay" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap text-gray-600 hover:bg-gray-100 transition">
+        2. บทบาทสมมติ (TA7/LA7)
+      </button>
+      <button type="button" data-tab="quiz" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap text-gray-600 hover:bg-gray-100 transition">
+        3. เช็กความเข้าใจ (4 ข้อ)
+      </button>
+      <button type="button" data-tab="submit" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap text-gray-600 hover:bg-gray-100 transition">
+        4. ส่งปฏิบัติการที่ 2 (10 คะแนน)
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto w-full px-4 py-6 flex-1 space-y-6">
+
+    <!-- TAB 1: LESSON -->
+    <section id="tab-lesson" class="tab-panel active space-y-6">
+      <div class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-lg font-bold text-su-800">6.1 เงื่อนไขพื้นฐานของการสื่อสารอย่างเข้าอกเข้าใจ (Carl Rogers, 1957)</h3>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-su-50 text-su-700 font-medium border border-su-200">บรรยาย 2 ชั่วโมง</span>
+        </div>
+        <p class="text-sm sm:text-base text-gray-700 leading-relaxed">
+          เมื่อความเชื่อของเกษตรกรขัดแย้งกับข้อแนะนำทางวิชาการเกษตร การโต้แย้งด้วยข้อมูลวิทยาศาสตร์เพียงอย่างเดียวอาจทำให้ผู้รับสารรู้สึกถูกตัดสินและเกิด<strong>การต่อต้านทางจิตใจ (Psychological Reactance)</strong> แนวคิดการให้คำปรึกษาแบบเน้นบุคคลเป็นศูนย์กลางของ Carl Rogers (1957) และงานวิชาการด้านการให้คำปรึกษาในบริบทไทย (วัชรี ทรัพย์มี, 2554) ระบุเงื่อนไขพื้นฐาน 3 ประการที่สร้างความไว้วางใจได้แก่
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-su-50 border border-su-200">
+            <div class="text-xs font-bold uppercase tracking-wide text-su-700 mb-1">เงื่อนไขที่ 1</div>
+            <h4 class="font-bold text-gray-900 mb-1.5">ความจริงใจ (Congruence)</h4>
+            <p class="text-sm text-gray-700 leading-relaxed">แสดงท่าทีเปิดเผย ซื่อสัตย์ต่อความรู้สึก ไม่เสแสร้ง และไม่แสดงท่าทีเหนือกว่าเกษตรกร</p>
+          </div>
+          <div class="p-4 rounded-xl bg-su-50 border border-su-200">
+            <div class="text-xs font-bold uppercase tracking-wide text-su-700 mb-1">เงื่อนไขที่ 2</div>
+            <h4 class="font-bold text-gray-900 mb-1.5">การยอมรับอย่างไม่มีเงื่อนไข (Unconditional Positive Regard)</h4>
+            <p class="text-sm text-gray-700 leading-relaxed">ยอมรับในศักดิ์ศรีและเจตนาดีของเกษตรกร แม้จะยังไม่เห็นพ้องกับวิธีการปฏิบัติบางประการ</p>
+          </div>
+          <div class="p-4 rounded-xl bg-su-50 border border-su-200">
+            <div class="text-xs font-bold uppercase tracking-wide text-su-700 mb-1">เงื่อนไขที่ 3</div>
+            <h4 class="font-bold text-gray-900 mb-1.5">ความเข้าใจอย่างเข้าอกเข้าใจ (Empathic Understanding)</h4>
+            <p class="text-sm text-gray-700 leading-relaxed">รับรู้ความรู้สึก ความกังวล และกรอบความคิดจากมุมมองของเกษตรกร แล้วสะท้อนกลับได้อย่างถูกต้อง</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Core Skills -->
+      <div class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <h3 class="text-lg font-bold text-su-800">6.2 ทักษะการฟังเชิงรุกและการปรับกรอบความคิด (Egan &amp; Reese, 2019; สมโภชน์ เอี่ยมสุภาษิต, 2567)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl border border-gray-200 bg-gray-50/70">
+            <h4 class="font-bold text-su-800 mb-1">1. การใส่ใจด้วยวัจนภาษาและอวัจนภาษา (Attending)</h4>
+            <p class="text-sm text-gray-700 leading-relaxed">สบตาอย่างสุภาพ ท่าทีผ่อนคลาย พยักหน้ารับรู้ และไม่ขัดจังหวะขณะเกษตรกรอธิบายเหตุผลของความเชื่อ</p>
+          </div>
+          <div class="p-4 rounded-xl border border-gray-200 bg-gray-50/70">
+            <h4 class="font-bold text-su-800 mb-1">2. การสะท้อนความรู้สึกและทวนความ (Reflecting &amp; Paraphrasing)</h4>
+            <p class="text-sm text-gray-700 leading-relaxed">เช่น <em>"ฟังดูเหมือนพี่กังวลว่าถ้าเปลี่ยนวันปลูกโดยไม่ได้ดูฤกษ์ อาจทำให้ปีนี้ไม่สบายใจและกลัวผลผลิตเสียหายใช่ไหมครับ/คะ"</em></p>
+          </div>
+          <div class="p-4 rounded-xl border border-gray-200 bg-gray-50/70">
+            <h4 class="font-bold text-su-800 mb-1">3. การตั้งคำถามปลายเปิดเพื่อหาเป้าหมายร่วม (Open-Ended Probing)</h4>
+            <p class="text-sm text-gray-700 leading-relaxed">เช่น <em>"เป้าหมายสำคัญที่สุดของพี่ในการทำแปลงรอบนี้คืออะไรครับ/คะ"</em> เพื่อดึงบทสนทนากลับสู่เป้าหมายร่วม</p>
+          </div>
+          <div class="p-4 rounded-xl border border-gray-200 bg-gray-50/70">
+            <h4 class="font-bold text-su-800 mb-1">4. การปรับกรอบความคิดเชิงบวกและหาจุดร่วม (Positive Reframing)</h4>
+            <p class="text-sm text-gray-700 leading-relaxed">คงพิธีกรรมหรือความสบายใจไว้ ควบคู่กับการจัดการน้ำ ปุ๋ย หรือการดูแลสัตว์ตามหลักวิชาการที่ปลอดภัย</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Reframing Simulator -->
+      <div class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <h3 class="text-lg font-bold text-su-800">ห้องฝึกเปรียบเทียบถ้อยคำ: โต้แย้ง vs. สื่อสารอย่างเข้าอกเข้าใจ</h3>
+          <p class="text-sm text-gray-600 mt-1">คลิกเลือกคำพูดของเกษตรกรด้านล่างเพื่อดูความแตกต่างระหว่างการโต้แย้งกับการปรับกรอบความคิดเชิงบวก</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="reframeBtns">
+          <button type="button" data-reframe="0" class="choice-btn active px-3.5 py-2 rounded-xl border border-gray-300 text-sm font-semibold transition">กรณี 1: คอกวัวผิดทิศ</button>
+          <button type="button" data-reframe="1" class="choice-btn px-3.5 py-2 rounded-xl border border-gray-300 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition">กรณี 2: รดน้ำหมักแก้เคราะห์</button>
+          <button type="button" data-reframe="2" class="choice-btn px-3.5 py-2 rounded-xl border border-gray-300 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition">กรณี 3: ดวงห้ามลงทุนร่วม</button>
+        </div>
+        <div id="reframeCard" class="rounded-xl border border-su-200 bg-su-50/60 p-4 sm:p-5 space-y-3"></div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" id="btnNextToRoleplay" class="px-5 py-2.5 rounded-xl bg-su-700 hover:bg-su-800 text-white font-semibold text-sm shadow-sm transition">
+          ไปขั้นตอนที่ 2: สถานการณ์บทบาทสมมติ →
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 2: ROLEPLAY -->
+    <section id="tab-roleplay" class="tab-panel space-y-6">
+      <div class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-lg font-bold text-su-800">6.3 สถานการณ์สมมติสำหรับการฝึกปฏิบัติ (TA7 / LA7)</h3>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 font-medium border border-amber-200">กลุ่มละ 3 คน • 7–10 นาที/กลุ่ม</span>
+        </div>
+        <p class="text-sm text-gray-700 leading-relaxed">
+          ผลัดเปลี่ยนบทบาทเป็น <strong>(1) นักส่งเสริมการเกษตร</strong> <strong>(2) เกษตรกร</strong> และ <strong>(3) ผู้สังเกตการณ์</strong> คลิกเลือกสถานการณ์ของกลุ่มเพื่อดูรายละเอียดและแนวทางฝึกปฏิบัติ
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="scenarioCards">
+          <button type="button" data-scenario="1" class="choice-btn active text-left p-4 rounded-xl border border-gray-300 transition">
+            <div class="text-xs font-bold opacity-80 mb-1">สถานการณ์ที่ 1</div>
+            <div class="font-bold text-sm">คอกโคผิดทิศ vs. วัคซีนและกักแยกสัตว์ป่วย</div>
+          </button>
+          <button type="button" data-scenario="2" class="choice-btn text-left p-4 rounded-xl border border-gray-300 text-gray-800 hover:bg-gray-50 transition">
+            <div class="text-xs font-bold opacity-80 mb-1">สถานการณ์ที่ 2</div>
+            <div class="font-bold text-sm">น้ำหมักคืนวันพระ vs. สำรวจแปลงและชีวภัณฑ์</div>
+          </button>
+          <button type="button" data-scenario="3" class="choice-btn text-left p-4 rounded-xl border border-gray-300 text-gray-800 hover:bg-gray-50 transition">
+            <div class="text-xs font-bold opacity-80 mb-1">สถานการณ์ที่ 3</div>
+            <div class="font-bold text-sm">หมอดูทักห้ามลงทุน vs. ยืมเครื่องจักรวิสาหกิจชุมชน</div>
+          </button>
+        </div>
+
+        <div id="scenarioDetail" class="p-4 sm:p-5 rounded-xl bg-su-50 border border-su-200 space-y-3"></div>
+      </div>
+
+      <!-- Timer & Observer Checklist -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm space-y-4">
+          <h4 class="font-bold text-su-800">นาฬิกาจับเวลาบทบาทสมมติ (7–10 นาที)</h4>
+          <div class="text-center py-4 bg-gray-50 rounded-xl border border-gray-200">
+            <div id="timerDisplay" class="text-4xl font-bold tracking-wider text-su-800 font-mono">08:00</div>
+            <p id="timerStatus" class="text-xs text-gray-500 mt-1">พร้อมเริ่มจับเวลาแสดงบทบาทสมมติ</p>
+          </div>
+          <div class="flex flex-wrap gap-2 justify-center">
+            <button type="button" id="btnTimer7" class="px-3 py-1.5 rounded-lg border border-gray-300 text-xs font-semibold hover:bg-gray-50">ตั้ง 7 นาที</button>
+            <button type="button" id="btnTimer8" class="px-3 py-1.5 rounded-lg border border-su-600 bg-su-50 text-su-800 text-xs font-semibold">ตั้ง 8 นาที</button>
+            <button type="button" id="btnTimer10" class="px-3 py-1.5 rounded-lg border border-gray-300 text-xs font-semibold hover:bg-gray-50">ตั้ง 10 นาที</button>
+          </div>
+          <div class="flex gap-2 justify-center">
+            <button type="button" id="btnTimerStart" class="px-4 py-2 rounded-xl bg-su-700 hover:bg-su-800 text-white text-sm font-semibold transition">เริ่มจับเวลา</button>
+            <button type="button" id="btnTimerPause" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold transition">พัก</button>
+            <button type="button" id="btnTimerReset" class="px-4 py-2 rounded-xl border border-gray-300 text-gray-700 hover:bg-gray-100 text-sm font-semibold transition">รีเซ็ต</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm space-y-3">
+          <h4 class="font-bold text-su-800">เช็กลิสต์ผู้สังเกตการณ์ (Observer Checklist)</h4>
+          <p class="text-xs text-gray-600">ติ๊กประเมินพฤติกรรมเพื่อนระหว่างแสดงบทบาทสมมติเพื่อใช้ให้ข้อมูลป้อนกลับ</p>
+          <div class="space-y-2 text-sm" id="observerChecklist">
+            <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-gray-50 cursor-pointer">
+              <input type="checkbox" class="obs-chk mt-1 accent-su-700" />
+              <span><strong>Attending:</strong> สบตา พยักหน้า ไม่ขัดจังหวะขณะเกษตรกรพูด</span>
+            </label>
+            <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-gray-50 cursor-pointer">
+              <input type="checkbox" class="obs-chk mt-1 accent-su-700" />
+              <span><strong>Reflecting Feeling:</strong> สะท้อนความกังวล/ความรู้สึกได้ตรงประเด็น</span>
+            </label>
+            <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-gray-50 cursor-pointer">
+              <input type="checkbox" class="obs-chk mt-1 accent-su-700" />
+              <span><strong>Open-Ended Probing:</strong> ถามคำถามปลายเปิดเพื่อหาเป้าหมายร่วม</span>
+            </label>
+            <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-gray-50 cursor-pointer">
+              <input type="checkbox" class="obs-chk mt-1 accent-su-700" />
+              <span><strong>Positive Reframing:</strong> เสนอทางออกวิชาการโดยไม่ลดทอนความเชื่อ</span>
+            </label>
+          </div>
+          <div id="obsSummary" class="text-xs font-semibold text-su-700 bg-su-50 border border-su-200 rounded-lg px-3 py-2">
+            ผ่านการสังเกตแล้ว 0 / 4 ทักษะ
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" id="btnNextToQuiz" class="px-5 py-2.5 rounded-xl bg-su-700 hover:bg-su-800 text-white font-semibold text-sm shadow-sm transition">
+          ไปขั้นตอนที่ 3: เช็กความเข้าใจ 4 ข้อ →
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 3: QUIZ -->
+    <section id="tab-quiz" class="tab-panel space-y-5">
+      <div class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-lg font-bold text-su-800">6.4 แบบทดสอบเช็กความเข้าใจ สัปดาห์ที่ 6 (4 ข้อ)</h3>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-su-50 text-su-700 border border-su-200 font-medium">บันทึกคะแนนเช็กความเข้าใจประกอบใบงาน</span>
+        </div>
+        <div id="quizContainer" class="space-y-5"></div>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button type="button" id="btnCheckQuiz" class="px-5 py-2.5 rounded-xl bg-su-700 hover:bg-su-800 text-white font-semibold text-sm shadow-sm transition">
+            ตรวจคำตอบ
+          </button>
+          <button type="button" id="btnResetQuiz" class="px-4 py-2.5 rounded-xl border border-gray-300 text-gray-700 hover:bg-gray-100 font-semibold text-sm transition">
+            ทำใหม่
+          </button>
+          <span id="quizScoreBadge" class="text-sm font-bold text-su-800"></span>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" id="btnNextToSubmit" class="px-5 py-2.5 rounded-xl bg-su-700 hover:bg-su-800 text-white font-semibold text-sm shadow-sm transition">
+          ไปขั้นตอนที่ 4: ส่งบันทึกปฏิบัติการที่ 2 →
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 4: SUBMIT -->
+    <section id="tab-submit" class="tab-panel space-y-6">
+      <!-- Rubric Summary -->
+      <div class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-lg font-bold text-su-800">6.5 เกณฑ์การประเมินปฏิบัติการที่ 2 (CLO2 — เต็ม 10 คะแนน)</h3>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">คะแนนดิบ 20 ÷ 2 = 10 คะแนน (เกณฑ์ผ่าน ≥ 7.0)</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="bg-su-700 text-white text-left">
+                <th class="p-2.5 rounded-tl-lg">เกณฑ์ประเมิน</th>
+                <th class="p-2.5 text-center w-24">คะแนนเต็ม</th>
+                <th class="p-2.5 rounded-tr-lg">แนวทางระดับดีมาก (เต็ม)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 border border-gray-200">
+              <tr><td class="p-2.5 font-medium">1. การแสดงความเข้าอกเข้าใจและอวัจนภาษา</td><td class="p-2.5 text-center font-bold">5</td><td class="p-2.5 text-gray-600">ท่าทีอบอุ่น สบตา ไม่ขัดจังหวะ ไม่ตัดสินความเชื่อ</td></tr>
+              <tr class="bg-gray-50"><td class="p-2.5 font-medium">2. ทักษะการทวนความและสะท้อนความรู้สึก</td><td class="p-2.5 text-center font-bold">5</td><td class="p-2.5 text-gray-600">สะท้อนทั้งเนื้อหาและความรู้สึกได้ตรงประเด็นอย่างเป็นธรรมชาติ</td></tr>
+              <tr><td class="p-2.5 font-medium">3. การปรับกรอบความคิดและหาจุดร่วมกับหลักวิชาการ</td><td class="p-2.5 text-center font-bold">5</td><td class="p-2.5 text-gray-600">เสนอทางออกที่รักษาความสบายใจควบคู่ความถูกต้องทางวิชาการได้จริง</td></tr>
+              <tr class="bg-gray-50"><td class="p-2.5 font-medium">4. คุณภาพบันทึกสะท้อนการฝึกปฏิบัติและการให้ข้อมูลป้อนกลับ</td><td class="p-2.5 text-center font-bold">5</td><td class="p-2.5 text-gray-600">วิเคราะห์จุดแข็ง-จุดพัฒนาและเชื่อมโยงแนวคิดทฤษฎีได้ครบถ้วน</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Submission Form -->
+      <form id="w6Form" class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm space-y-5" novalidate>
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-lg font-bold text-su-800">แบบฟอร์มส่งบันทึกสะท้อนปฏิบัติการที่ 2 เข้า Gradebook</h3>
+          <span class="text-xs text-gray-500">ระบบบันทึกแบบร่างอัตโนมัติในเครื่อง</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="studentId" class="block text-sm font-semibold text-gray-800 mb-1">รหัสนักศึกษา <span class="text-red-600">*</span></label>
+            <input id="studentId" type="text" placeholder="เช่น 670110001" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-su-600" />
+          </div>
+          <div>
+            <label for="studentName" class="block text-sm font-semibold text-gray-800 mb-1">ชื่อ-นามสกุล <span class="text-red-600">*</span></label>
+            <input id="studentName" type="text" placeholder="เช่น นางสาวสมใจ ส่งเสริม" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-su-600" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="scenarioGroup" class="block text-sm font-semibold text-gray-800 mb-1">กลุ่ม / สถานการณ์สมมติที่ฝึก <span class="text-red-600">*</span></label>
+            <select id="scenarioGroup" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-su-600">
+              <option value="">-- เลือกสถานการณ์ที่ฝึก --</option>
+              <option value="สถานการณ์ที่ 1: คอกโคผิดทิศ vs. วัคซีน/กักแยกสัตว์ป่วย">สถานการณ์ที่ 1: คอกโคผิดทิศ vs. วัคซีน/กักแยกสัตว์ป่วย</option>
+              <option value="สถานการณ์ที่ 2: น้ำหมักคืนวันพระ vs. สำรวจแปลงและชีวภัณฑ์">สถานการณ์ที่ 2: น้ำหมักคืนวันพระ vs. สำรวจแปลงและชีวภัณฑ์</option>
+              <option value="สถานการณ์ที่ 3: หมอดูทักห้ามลงทุน vs. ยืมเครื่องจักรวิสาหกิจชุมชน">สถานการณ์ที่ 3: หมอดูทักห้ามลงทุน vs. ยืมเครื่องจักรวิสาหกิจชุมชน</option>
+            </select>
+          </div>
+          <div>
+            <label for="rolePlayed" class="block text-sm font-semibold text-gray-800 mb-1">บทบาทที่สวมหลัก (หรือผลัดเปลี่ยนครบ 3 บทบาท) <span class="text-red-600">*</span></label>
+            <select id="rolePlayed" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-su-600">
+              <option value="">-- เลือกบทบาท --</option>
+              <option value="ผลัดเปลี่ยนครบทั้ง 3 บทบาท (นักส่งเสริม / เกษตรกร / ผู้สังเกตการณ์)">ผลัดเปลี่ยนครบทั้ง 3 บทบาท</option>
+              <option value="นักส่งเสริมการเกษตร">นักส่งเสริมการเกษตร</option>
+              <option value="เกษตรกร">เกษตรกร</option>
+              <option value="ผู้สังเกตการณ์">ผู้สังเกตการณ์</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="dialogueHighlight" class="block text-sm font-semibold text-gray-800 mb-1">
+            (ก) ตัวอย่างประโยคที่สื่อสารได้ดี และประโยคที่ควรปรับปรุง <span class="text-red-600">*</span>
+          </label>
+          <textarea id="dialogueHighlight" rows="4" placeholder="ระบุตัวอย่างประโยคสะท้อนความรู้สึก/ปรับกรอบความคิดที่ได้ผลดี และจุดที่ควรปรับปรุง..." class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-su-600"></textarea>
+        </div>
+
+        <div>
+          <label for="roleEmpathyReflection" class="block text-sm font-semibold text-gray-800 mb-1">
+            (ข) ความรู้สึกเมื่อสวมบทบาทเกษตรกร เทียบกับบทบาทนักส่งเสริมการเกษตร <span class="text-red-600">*</span>
+          </label>
+          <textarea id="roleEmpathyReflection" rows="4" placeholder="อธิบายมุมมองและความรู้สึกที่เกิดขึ้นในทั้งสองบทบาท พร้อมเชื่อมโยงแนวคิด Carl Rogers หรือ Egan &amp; Reese..." class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-su-600"></textarea>
+        </div>
+
+        <div>
+          <label for="observerFeedbackNote" class="block text-sm font-semibold text-gray-800 mb-1">
+            (ค) ข้อค้นพบจากการรับฟังข้อมูลป้อนกลับของผู้สังเกตการณ์ <span class="text-red-600">*</span>
+          </label>
+          <textarea id="observerFeedbackNote" rows="3" placeholder="สรุปคำแนะนำที่ได้รับจากผู้สังเกตการณ์ และแนวทางพัฒนาทักษะการฟังในสัปดาห์ต่อไป..." class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-su-600"></textarea>
+        </div>
+
+        <div id="submitStatusBox" class="hidden rounded-xl p-4 text-sm border"></div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button type="submit" id="btnSubmitSheet" class="px-6 py-2.5 rounded-xl bg-su-700 hover:bg-su-800 text-white font-semibold text-sm shadow-sm transition">
+            ส่งบันทึกปฏิบัติการที่ 2 เข้า Gradebook
+          </button>
+          <button type="button" id="btnDownloadTxt" class="px-4 py-2.5 rounded-xl border border-su-700 text-su-800 hover:bg-su-50 font-semibold text-sm transition">
+            ดาวน์โหลดสำเนา (.txt)
+          </button>
+        </div>
+      </form>
+
+      <!-- References -->
+      <div class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm text-xs sm:text-sm text-gray-600 space-y-1.5">
+        <h4 class="font-bold text-gray-800">เอกสารอ้างอิงประจำสัปดาห์ที่ 6 (APA 7th Edition)</h4>
+        <p>วัชรี ทรัพย์มี. (2554). <em>ทฤษฎีให้บริการปรึกษา</em> (พิมพ์ครั้งที่ 6). โรงพิมพ์แห่งจุฬาลงกรณ์มหาวิทยาลัย.</p>
+        <p>สมโภชน์ เอี่ยมสุภาษิต. (2567). <em>หลักการและเทคนิคการบำบัดพฤติกรรมทางปัญญา</em>. สำนักพิมพ์จุฬาลงกรณ์มหาวิทยาลัย.</p>
+        <p>Egan, G., &amp; Reese, R. J. (2019). <em>The skilled helper: A problem-management and opportunity-development approach to helping</em> (11th ed.). Cengage Learning.</p>
+        <p>Rogers, C. R. (1957). The necessary and sufficient conditions of therapeutic personality change. <em>Journal of Consulting Psychology</em>, 21(2), 95–103.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-gray-200 py-4 text-center text-xs text-gray-500 mt-8">
+    713 325-167 การสื่อสารในบริบทความเชื่อและโหราศาสตร์ • สาขาวิชาส่งเสริมการเกษตร มหาวิทยาลัยศิลปากร วิทยาเขตสารสนเทศเพชรบุรี
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden max-w-sm rounded-xl bg-gray-900 text-white px-4 py-3 text-sm shadow-lg"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'su_713325_w6_ws_v1';
+      const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx2mCrsM7xOvng_j2LOXdznRrRvVgJzPaA0XxYfxD5R9Y5_MwGrdunUzEmi1upBmGVytA/exec';
+
+      const REFRAME_DATA = [
+        {
+          farmer: '“วัวป่วยติดกันสองตัวแบบนี้ ต้องเป็นเพราะหันหน้าคอกผิดทิศแน่ๆ เดี๋ยวพี่จะรื้อคอกย้ายทิศก่อน ยังไม่ฉีดวัคซีนหรอก”',
+          avoid: '“ทิศคอกไม่เกี่ยวกับเชื้อโรคครับพี่ ถ้ามัวแต่ย้ายคอกเดี๋ยววัวตายหมดคอกนะครับ ต้องรีบฉีดวัคซีนเดี๋ยวนี้”',
+          empathy: '“พี่คงกังวลและเป็นห่วงวัวมากใช่ไหมครับ อยากทำทุกอย่างให้คอกกลับมาปลอดภัยเร็วที่สุด (สะท้อนความรู้สึก) เรายังดูเรื่องทิศทางลมและพื้นที่คอกให้พี่สบายใจได้ครับ แต่ระหว่างนี้ขอให้เราแยกวัวป่วยและฉีดวัคซีนป้องกันตัวที่เหลือไว้ก่อน เพื่อลดความสูญเสียให้พี่ได้มากที่สุด พี่เห็นว่าเริ่มจากจุดนี้ก่อนดีไหมครับ (ปรับกรอบและหาจุดร่วม)”'
+        },
+        {
+          farmer: '“เพจดูดวงบอกว่าปีนี้ดวงสวนมีเคราะห์แมลงลง ต้องรดน้ำหมักสูตรพิเศษคืนวันพระอย่างเดียว ห้ามใช้สารอื่น”',
+          avoid: '“เพจออนไลน์พวกนั้นเชื่อไม่ได้หรอกครับพี่ น้ำหมักคืนวันพระฆ่าแมลงไม่ได้ เดี๋ยวผลผลิตเสียหายหมด”',
+          empathy: '“พี่ตั้งใจดูแลสวนเต็มที่และอยากให้ปีนี้ผ่านพ้นเรื่องแมลงไปได้อย่างราบรื่นใช่ไหมครับ (ยอมรับเจตนาดี) พี่สามารถทำตามพิธีให้สบายใจได้เลยครับ ควบคู่กันนั้นผมชวนพี่เดินสำรวจแปลงดูระยะแมลงแล้วเสริมด้วยสารชีวภัณฑ์ที่ปลอดภัยต่อคนและสิ่งแวดล้อม เพื่อช่วยคุ้มกันผลผลิตอีกชั้นหนึ่งดีไหมครับ (ปรับกรอบความคิด)”'
+        },
+        {
+          farmer: '“หมอดูทักว่าปีนี้ห้ามลงทุนหรือทำธุรกรรมร่วมกับใคร พี่คงไม่กล้าเข้ากลุ่มวิสาหกิจชุมชนยืมเครื่องจักรแล้วล่ะ”',
+          avoid: '“ดวงไม่เกี่ยวกับการลดต้นทุนครับพี่ ไม่ยืมเครื่องจักรพี่ก็ต้องจ่ายค่าแรงแพงกว่าเดิมอยู่ดี”',
+          empathy: '“พี่ระมัดระวังเรื่องเงินทุนและไม่อยากเสี่ยงขาดทุนในปีนี้ใช่ไหมครับ ซึ่งเป็นเรื่องรอบคอบมากเลยครับ (สะท้อนและยอมรับ) ถ้าเรามองว่าการยืมเครื่องจักรของกลุ่มไม่ใช่การกู้หนี้ก้อนใหญ่ แต่เป็นการช่วยประหยัดค่าแรงต่อไร่ โดยเราลองดูระเบียบการใช้ร่วมกันให้โปร่งใสและชัดเจนก่อนตัดสินใจ พี่อยากลองดูตัวเลขต้นทุนเปรียบเทียบด้วยกันไหมครับ (คำถามปลายเปิด)”'
+        }
+      ];
+
+      const SCENARIO_DATA = {
+        '1': {
+          title: 'สถานการณ์ที่ 1: คอกโคผิดทิศ vs. การฉีดวัคซีนและกักแยกสัตว์ป่วย',
+          desc: 'เกษตรกรผู้เลี้ยงโคเชื่อว่าการเกิดโรคในคอกเกิดจากการตั้งโรงเรือนผิดทิศ จึงเตรียมย้ายคอกแทนการฉีดวัคซีนและกักแยกสัตว์ป่วยตามคำแนะนำของสัตวบาล',
+          goal: 'รับฟังความห่วงใยต่อสัตว์เลี้ยง สะท้อนความกังวล และเชื่อมโยงการดูแลสุขาภิบาล/วัคซีนควบคู่การจัดสภาพแวดล้อมคอกที่เกษตรกรสบายใจ'
+        },
+        '2': {
+          title: 'สถานการณ์ที่ 2: รดน้ำหมักคืนวันพระ vs. สำรวจแปลงและใช้สารชีวภัณฑ์',
+          desc: 'เกษตรกรชาวสวนผลไม้เชื่อคำแนะนำจากเพจดูดวงออนไลน์ให้รดน้ำหมักสูตรพิเศษในคืนวันพระเพื่อแก้เคราะห์แมลงระบาด แต่ไม่ยอมสำรวจแปลงและใช้สารชีวภัณฑ์ตามระยะระบาดของศัตรูพืช',
+          goal: 'ไม่ตำหนิความเชื่อหรือเพจออนไลน์ แต่ชวนตั้งเป้าหมายร่วมเรื่องคุณภาพผลผลิต และเสริมการสำรวจแปลงร่วมกับสารชีวภัณฑ์อย่างปลอดภัย'
+        },
+        '3': {
+          title: 'สถานการณ์ที่ 3: หมอดูทักห้ามลงทุน vs. ยืมเครื่องจักรวิสาหกิจชุมชน',
+          desc: 'เกษตรกรลังเลที่จะกู้ยืมเครื่องจักรกลการเกษตรร่วมกับกลุ่มวิสาหกิจชุมชน เพราะหมอดูทักว่าปีนี้ไม่ควรลงทุนหรือทำธุรกรรมร่วมกับผู้อื่น',
+          goal: 'ยอมรับความรอบคอบเรื่องความเสี่ยงทางการเงิน แล้วปรับกรอบการยืมเครื่องจักรให้เห็นเป็นการลดต้นทุนและมีกติกาชัดเจนโปร่งใส'
+        }
+      };
+
+      const QUIZ_QUESTIONS = [
+        {
+          q: '1. ในสถานการณ์ที่เกษตรกรยืนยันว่าจะไม่ใช้สารชีวภัณฑ์เพราะเชื่อเรื่องเคราะห์กรรม ขั้นตอนแรกที่นักส่งเสริมการเกษตรควรทำตามแนวคิด Carl Rogers (1957) คือข้อใด',
+          opts: [
+            'ก. แจกเอกสารงานวิจัยเพื่อพิสูจน์ว่าความเชื่อดังกล่าวไม่เป็นความจริง',
+            'ข. เตือนเกษตรกรทันทีว่าผลผลิตจะเสียหายทั้งหมดหากไม่เชื่อนักวิชาการ',
+            'ค. รับฟังด้วยท่าทีเปิดกว้างและสะท้อนความรู้สึกกังวลของเกษตรกรโดยไม่ตัดสิน',
+            'ง. ยุติการสนทนาและเปลี่ยนไปให้คำปรึกษากับเกษตรกรรายอื่นแทน'
+          ],
+          ans: 2,
+          exp: 'แนวคิดเน้นบุคคลเป็นศูนย์กลางของ Carl Rogers เริ่มต้นจากการสร้างความปลอดภัยทางใจด้วยการรับฟังและสะท้อนความรู้สึกโดยไม่ตัดสิน'
+        },
+        {
+          q: '2. ข้อใดเป็นตัวอย่างของประโยคการสะท้อนความรู้สึก (Reflecting Feeling) ที่เหมาะสมที่สุด',
+          opts: [
+            'ก. "ความเชื่อเรื่องทิศโรงเรือนไม่มีผลต่อเชื้อโรคครับ พี่ควรรีบฉีดวัคซีนทันที"',
+            'ข. "พี่กังวลมากใช่ไหมครับว่าสัตว์เลี้ยงจะป่วยหนักกว่าเดิม จึงอยากทำทุกวิถีทางให้สบายใจที่สุด"',
+            'ค. "ทำไมพี่ถึงเชื่อเพจออนไลน์มากกว่าเจ้าหน้าที่ส่งเสริมการเกษตรครับ"',
+            'ง. "ถ้าพี่ไม่แยกสัตว์ป่วย คอกข้างเคียงจะติดโรคไปด้วยนะครับ"'
+          ],
+          ans: 1,
+          exp: 'การสะท้อนความรู้สึกคือการจับอารมณ์ความกังวลที่ซ่อนอยู่หลังคำพูดแล้วทวนกลับด้วยน้ำเสียงที่เข้าอกเข้าใจ'
+        },
+        {
+          q: '3. เป้าหมายของการใช้เทคนิคการปรับกรอบความคิดเชิงบวก (Positive Reframing) ในงานส่งเสริมการเกษตรคือข้อใด',
+          opts: [
+            'ก. การลบล้างความเชื่อท้องถิ่นทั้งหมดออกจากชุมชนให้เร็วที่สุด',
+            'ข. การเปลี่ยนหัวข้อสนทนาเพื่อไม่ให้พูดถึงเรื่องความเชื่ออีก',
+            'ค. การยอมทำตามความเชื่อของเกษตรกรทั้งหมดโดยไม่ให้ข้อมูลทางวิชาการ',
+            'ง. การเชื่อมโยงคุณค่าหรือความสบายใจจากความเชื่อเข้ากับทางเลือกทางวิชาการที่ปลอดภัยและได้ผลจริง'
+          ],
+          ans: 3,
+          exp: 'Positive Reframing มุ่งหาจุดร่วมที่รักษาความสบายใจของเกษตรกรควบคู่ความถูกต้องทางวิชาการเกษตร'
+        },
+        {
+          q: '4. บทบาทของผู้สังเกตการณ์ (Observer) ในกิจกรรมการแสดงบทบาทสมมติ (LA7) มีความสำคัญอย่างไร',
+          opts: [
+            'ก. ทำหน้าที่บันทึกพฤติกรรมการฟัง คำพูดที่สร้างหรือลดความไว้วางใจ และให้ข้อมูลป้อนกลับเชิงสร้างสรรค์',
+            'ข. ทำหน้าที่ตัดสินว่าฝ่ายเกษตรกรหรือฝ่ายนักส่งเสริมการเกษตรเป็นฝ่ายชนะในการโต้เถียง',
+            'ค. ทำหน้าที่อ่านบทพูดแทนนักส่งเสริมการเกษตรเมื่อเกิดความเงียบ',
+            'ง. ทำหน้าที่จดบันทึกเฉพาะข้อผิดพลาดทางวิชาการเกษตรเท่านั้น'
+          ],
+          ans: 0,
+          exp: 'ผู้สังเกตการณ์ช่วยให้ผู้ฝึกเห็นทั้งจุดแข็งและจุดพัฒนาด้านวัจนภาษาและอวัจนภาษาผ่านข้อมูลป้อนกลับเชิงสร้างสรรค์'
+        }
+      ];
+
+      let state = {
+        activeTab: 'lesson',
+        steps: { lesson: true, roleplay: false, quiz: false, submit: false },
+        quizAnswers: {},
+        quizChecked: false,
+        form: {
+          studentId: '',
+          studentName: '',
+          scenarioGroup: '',
+          rolePlayed: '',
+          dialogueHighlight: '',
+          roleEmpathyReflection: '',
+          observerFeedbackNote: ''
+        }
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state = Object.assign({}, state, parsed);
+            state.steps = Object.assign({ lesson: true, roleplay: false, quiz: false, submit: false }, parsed.steps || {});
+            state.form = Object.assign(state.form, parsed.form || {});
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+      }
+
+      function updateProgress() {
+        const done = [state.steps.lesson, state.steps.roleplay, state.steps.quiz, state.steps.submit].filter(Boolean).length;
+        const pct = Math.round((done / 4) * 100);
+        document.getElementById('progressText').textContent = pct + '% (' + done + '/4 ขั้นตอน)';
+        document.getElementById('progressBar').style.width = pct + '%';
+        document.getElementById('stepBadge1').textContent = (state.steps.lesson ? '✓ ' : '○ ') + '1. ศึกษาทักษะ Empathy';
+        document.getElementById('stepBadge2').textContent = (state.steps.roleplay ? '✓ ' : '○ ') + '2. ฝึกบทบาทสมมติ';
+        document.getElementById('stepBadge3').textContent = (state.steps.quiz ? '✓ ' : '○ ') + '3. เช็กความเข้าใจ 4 ข้อ';
+        document.getElementById('stepBadge4').textContent = (state.steps.submit ? '✓ ' : '○ ') + '4. ส่งบันทึกปฏิบัติการที่ 2';
+      }
+
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        if (tabId === 'roleplay') state.steps.roleplay = true;
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        const panel = document.getElementById('tab-' + tabId);
+        if (panel) panel.classList.add('active');
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const active = btn.dataset.tab === tabId;
+          btn.className = 'tab-btn px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition ' +
+            (active ? 'bg-su-700 text-white' : 'text-gray-600 hover:bg-gray-100');
+        });
+        updateProgress();
+        saveState();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderReframe(idx) {
+        const item = REFRAME_DATA[idx];
+        document.querySelectorAll('#reframeBtns .choice-btn').forEach(b => {
+          const isAct = Number(b.dataset.reframe) === idx;
+          b.classList.toggle('active', isAct);
+          if (!isAct) b.classList.add('text-gray-700');
+          else b.classList.remove('text-gray-700');
+        });
+        document.getElementById('reframeCard').innerHTML = `
+          <div class="text-sm font-bold text-gray-900">คำพูดเกษตรกร: <span class="font-normal text-gray-800">${item.farmer}</span></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+            <div class="p-3.5 rounded-xl bg-red-50 border border-red-200 text-sm">
+              <div class="font-bold text-red-800 mb-1">✕ ควรหลีกเลี่ยง (โต้แย้ง/ตัดสิน)</div>
+              <p class="text-red-900/90 leading-relaxed">${item.avoid}</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm">
+              <div class="font-bold text-emerald-800 mb-1">✓ แนวทางเข้าอกเข้าใจ &amp; ปรับกรอบความคิด</div>
+              <p class="text-emerald-950 leading-relaxed">${item.empathy}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderScenario(id) {
+        const sc = SCENARIO_DATA[id];
+        document.querySelectorAll('#scenarioCards .choice-btn').forEach(b => {
+          const isAct = b.dataset.scenario === id;
+          b.classList.toggle('active', isAct);
+          if (!isAct) b.classList.add('text-gray-800');
+          else b.classList.remove('text-gray-800');
+        });
+        document.getElementById('scenarioDetail').innerHTML = `
+          <h4 class="font-bold text-su-900 text-base">${sc.title}</h4>
+          <p class="text-sm text-gray-800 leading-relaxed"><strong>บริบท:</strong> ${sc.desc}</p>
+          <p class="text-sm text-su-800 leading-relaxed bg-white/80 rounded-lg p-3 border border-su-200"><strong>เป้าหมายการฝึกปฏิบัติ:</strong> ${sc.goal}</p>
+        `;
+      }
+
+      // Roleplay Timer
+      let timerTotal = 480;
+      let timerRemaining = 480;
+      let timerInterval = null;
+      function updateTimerUI() {
+        const m = String(Math.floor(timerRemaining / 60)).padStart(2, '0');
+        const s = String(timerRemaining % 60).padStart(2, '0');
+        document.getElementById('timerDisplay').textContent = m + ':' + s;
+      }
+      function setTimerMinutes(mins) {
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        timerTotal = mins * 60;
+        timerRemaining = timerTotal;
+        updateTimerUI();
+        document.getElementById('timerStatus').textContent = 'ตั้งเวลาไว้ที่ ' + mins + ' นาที';
+      }
+
+      // Quiz
+      function computeQuizScore() {
+        let score = 0;
+        QUIZ_QUESTIONS.forEach((item, i) => {
+          if (state.quizAnswers[i] === item.ans) score += 1;
+        });
+        return score;
+      }
+
+      function renderQuiz() {
+        const container = document.getElementById('quizContainer');
+        container.innerHTML = QUIZ_QUESTIONS.map((item, idx) => {
+          const picked = state.quizAnswers[idx];
+          const optsHtml = item.opts.map((opt, oi) => {
+            let cls = 'quiz-opt w-full text-left px-4 py-2.5 rounded-xl border border-gray-200 text-sm transition hover:bg-gray-50';
+            if (state.quizChecked) {
+              if (oi === item.ans) cls += ' correct font-semibold text-emerald-900';
+              else if (picked === oi && oi !== item.ans) cls += ' wrong text-red-900';
+            } else if (picked === oi) {
+              cls += ' selected font-semibold text-su-900';
+            }
+            return `<button type="button" data-q="${idx}" data-o="${oi}" class="${cls}">${opt}</button>`;
+          }).join('');
+          const expHtml = state.quizChecked
+            ? `<div class="mt-2 p-3 rounded-lg bg-su-50 border border-su-200 text-xs text-su-900"><strong>เฉลย/เหตุผล:</strong> ${item.exp}</div>`
+            : '';
+          return `<div class="p-4 rounded-xl border border-gray-200 bg-gray-50/50 space-y-2.5"><p class="font-semibold text-sm sm:text-base text-gray-900">${item.q}</p><div class="space-y-2">${optsHtml}</div>${expHtml}</div>`;
+        }).join('');
+
+        container.querySelectorAll('.quiz-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state.quizChecked) return;
+            state.quizAnswers[Number(btn.dataset.q)] = Number(btn.dataset.o);
+            saveState();
+            renderQuiz();
+          });
+        });
+
+        document.getElementById('quizScoreBadge').textContent = state.quizChecked
+          ? 'คะแนนเช็กความเข้าใจ: ' + computeQuizScore() + ' / 4 คะแนน'
+          : '';
+      }
+
+      function showSubmitStatus(type, title, detail) {
+        const box = document.getElementById('submitStatusBox');
+        const styles = {
+          success: 'bg-emerald-50 border-emerald-300 text-emerald-900',
+          warning: 'bg-amber-50 border-amber-300 text-amber-900',
+          error: 'bg-red-50 border-red-300 text-red-900'
+        };
+        box.className = 'rounded-xl p-4 text-sm border ' + (styles[type] || styles.warning);
+        box.innerHTML = `<div class="font-bold mb-1">${title}</div><div>${detail}</div>`;
+        box.classList.remove('hidden');
+      }
+
+      // Bind form fields
+      const FIELD_IDS = ['studentId', 'studentName', 'scenarioGroup', 'rolePlayed', 'dialogueHighlight', 'roleEmpathyReflection', 'observerFeedbackNote'];
+      function hydrateForm() {
+        FIELD_IDS.forEach(id => {
+          const el = document.getElementById(id);
+          if (el && state.form[id]) el.value = state.form[id];
+          if (el) {
+            el.addEventListener('input', () => {
+              state.form[id] = el.value;
+              saveState();
+            });
+            el.addEventListener('change', () => {
+              state.form[id] = el.value;
+              saveState();
+            });
+          }
+        });
+      }
+
+      // Init events
+      loadState();
+      hydrateForm();
+      renderReframe(0);
+      renderScenario('1');
+      renderQuiz();
+      updateTimerUI();
+      updateProgress();
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.getElementById('btnNextToRoleplay').addEventListener('click', () => switchTab('roleplay'));
+      document.getElementById('btnNextToQuiz').addEventListener('click', () => switchTab('quiz'));
+      document.getElementById('btnNextToSubmit').addEventListener('click', () => switchTab('submit'));
+
+      document.querySelectorAll('#reframeBtns .choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => renderReframe(Number(btn.dataset.reframe)));
+      });
+      document.querySelectorAll('#scenarioCards .choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => renderScenario(btn.dataset.scenario));
+      });
+
+      document.getElementById('btnFontNormal').addEventListener('click', () => {
+        document.documentElement.classList.remove('font-large');
+        document.getElementById('btnFontNormal').className = 'px-3 py-1 rounded-full bg-su-700 text-white transition';
+        document.getElementById('btnFontLarge').className = 'px-3 py-1 rounded-full text-gray-700 hover:bg-gray-200 transition';
+      });
+      document.getElementById('btnFontLarge').addEventListener('click', () => {
+        document.documentElement.classList.add('font-large');
+        document.getElementById('btnFontLarge').className = 'px-3 py-1 rounded-full bg-su-700 text-white transition';
+        document.getElementById('btnFontNormal').className = 'px-3 py-1 rounded-full text-gray-700 hover:bg-gray-200 transition';
+      });
+
+      document.getElementById('btnTimer7').addEventListener('click', () => setTimerMinutes(7));
+      document.getElementById('btnTimer8').addEventListener('click', () => setTimerMinutes(8));
+      document.getElementById('btnTimer10').addEventListener('click', () => setTimerMinutes(10));
+      document.getElementById('btnTimerStart').addEventListener('click', () => {
+        if (timerInterval) clearInterval(timerInterval);
+        document.getElementById('timerStatus').textContent = 'กำลังจับเวลาแสดงบทบาทสมมติ...';
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining -= 1;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            document.getElementById('timerStatus').textContent = 'หมดเวลาแสดงบทบาทสมมติแล้ว — เข้าสู่ช่วงสะท้อนผลและให้ข้อมูลป้อนกลับ';
+            showToast('ครบเวลาการแสดงบทบาทสมมติแล้วค่ะ');
+          }
+        }, 1000);
+      });
+      document.getElementById('btnTimerPause').addEventListener('click', () => {
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        document.getElementById('timerStatus').textContent = 'พักการจับเวลาชั่วคราว';
+      });
+      document.getElementById('btnTimerReset').addEventListener('click', () => {
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        timerRemaining = timerTotal;
+        updateTimerUI();
+        document.getElementById('timerStatus').textContent = 'รีเซ็ตเวลาเรียบร้อยแล้ว';
+      });
+
+      document.querySelectorAll('.obs-chk').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const cnt = document.querySelectorAll('.obs-chk:checked').length;
+          document.getElementById('obsSummary').textContent = 'ผ่านการสังเกตแล้ว ' + cnt + ' / 4 ทักษะ';
+        });
+      });
+
+      document.getElementById('btnCheckQuiz').addEventListener('click', () => {
+        if (Object.keys(state.quizAnswers).length < QUIZ_QUESTIONS.length) {
+          showToast('กรุณาตอบให้ครบทั้ง 4 ข้อก่อนตรวจคำตอบค่ะ');
+          return;
+        }
+        state.quizChecked = true;
+        state.steps.quiz = true;
+        saveState();
+        renderQuiz();
+        updateProgress();
+        showToast('ตรวจคำตอบแล้ว ได้ ' + computeQuizScore() + ' / 4 คะแนน');
+      });
+
+      document.getElementById('btnResetQuiz').addEventListener('click', () => {
+        state.quizAnswers = {};
+        state.quizChecked = false;
+        saveState();
+        renderQuiz();
+      });
+
+      document.getElementById('btnDownloadTxt').addEventListener('click', () => {
+        const f = state.form;
+        const lines = [
+          '713 325-167 ปฏิบัติการที่ 2 (สัปดาห์ที่ 6): บทบาทสมมติการฟังอย่างเข้าอกเข้าใจ',
+          'รหัสนักศึกษา: ' + (f.studentId || '-'),
+          'ชื่อ-นามสกุล: ' + (f.studentName || '-'),
+          'สถานการณ์: ' + (f.scenarioGroup || '-'),
+          'บทบาทที่ฝึก: ' + (f.rolePlayed || '-'),
+          'คะแนนเช็กความเข้าใจ: ' + (state.quizChecked ? computeQuizScore() + '/4' : 'ยังไม่ตรวจ'),
+          '',
+          '(ก) ตัวอย่างประโยคที่สื่อสารได้ดี / ควรปรับปรุง:',
+          f.dialogueHighlight || '-',
+          '',
+          '(ข) ความรู้สึกในบทบาทเกษตรกร vs นักส่งเสริม:',
+          f.roleEmpathyReflection || '-',
+          '',
+          '(ค) ข้อค้นพบจากข้อมูลป้อนกลับผู้สังเกตการณ์:',
+          f.observerFeedbackNote || '-'
+        ];
+        const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = '713325_W6_' + (f.studentId || 'draft').trim() + '.txt';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('ดาวน์โหลดสำเนาบันทึก (.txt) เรียบร้อยแล้ว');
+      });
+
+      document.getElementById('w6Form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const f = state.form;
+        if (!f.studentId.trim() || !f.studentName.trim() || !f.scenarioGroup || !f.rolePlayed) {
+          showSubmitStatus('warning', 'กรุณากรอกข้อมูลให้ครบถ้วน', 'โปรดระบุรหัสนักศึกษา ชื่อ-นามสกุล สถานการณ์สมมติ และบทบาทที่ฝึกปฏิบัติค่ะ');
+          return;
+        }
+        if (!f.dialogueHighlight.trim() || !f.roleEmpathyReflection.trim() || !f.observerFeedbackNote.trim()) {
+          showSubmitStatus('warning', 'กรุณาเขียนบันทึกสะท้อนผลให้ครบทั้ง 3 ประเด็น', 'โปรดกรอกช่อง (ก), (ข) และ (ค) ให้ครบก่อนกดส่งค่ะ');
+          return;
+        }
+
+        const btn = document.getElementById('btnSubmitSheet');
+        const originalLabel = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'กำลังส่งข้อมูลเข้า Gradebook...';
+
+        const payload = {
+          week: 'W6',
+          sheetName: 'Sync_W6_WS',
+          studentId: f.studentId.trim(),
+          studentName: f.studentName.trim(),
+          scenarioGroup: f.scenarioGroup,
+          rolePlayed: f.rolePlayed,
+          quizScore: state.quizChecked ? computeQuizScore() : '',
+          dialogueHighlight: f.dialogueHighlight.trim(),
+          roleEmpathyReflection: f.roleEmpathyReflection.trim(),
+          observerFeedbackNote: f.observerFeedbackNote.trim()
+        };
+
+        try {
+          await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const sentAt = new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+          state.steps.submit = true;
+          saveState();
+          updateProgress();
+          showSubmitStatus('success', 'ส่งบันทึกปฏิบัติการที่ 2 สำเร็จแล้ว', 'บันทึกข้อมูลของ ' + payload.studentName + ' (' + payload.studentId + ') เข้าแท็บ Sync_W6_WS เมื่อ ' + sentAt + ' เรียบร้อยแล้วค่ะ');
+          showToast('ส่งข้อมูลเข้า Gradebook เรียบร้อยแล้วค่ะ');
+        } catch (err) {
+          showSubmitStatus('error', 'ไม่สามารถส่งข้อมูลได้ในขณะนี้', 'กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่ หรือกดดาวน์โหลดสำเนา (.txt) เก็บไว้ก่อนค่ะ');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = originalLabel;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

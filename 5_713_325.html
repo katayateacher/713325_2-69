@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สัปดาห์ที่ 5 (ศึกษาด้วยตนเอง) | 713 325 การสื่อสารในบริบทความเชื่อและโหราศาสตร์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            su: {
+              50: '#f3f8f5',
+              100: '#e2efe7',
+              200: '#c5dfd0',
+              600: '#216e45',
+              700: '#1b5e3a',
+              800: '#14492c',
+              900: '#0e3621'
+            }
+          },
+          fontFamily: {
+            sans: ['Sarabun', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { font-size: 16px; scroll-behavior: smooth; }
+    html.font-large { font-size: 18px; }
+    body {
+      font-family: 'Sarabun', 'Inter', sans-serif;
+      background-color: #f6f9f7;
+      color: #1f2937;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .gen-btn.active {
+      background-color: #1b5e3a;
+      color: #ffffff;
+      border-color: #1b5e3a;
+    }
+    .quiz-opt.selected {
+      border-color: #1b5e3a;
+      background-color: #f3f8f5;
+    }
+    .quiz-opt.correct {
+      border-color: #15803d;
+      background-color: #dcfce7;
+    }
+    .quiz-opt.wrong {
+      border-color: #dc2626;
+      background-color: #fee2e2;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      .tab-panel { display: block !important; page-break-inside: avoid; }
+      body { background: #ffffff; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar (Matches SU 713 325 Portal Style) -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-30 no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-su-700 text-white font-bold flex items-center justify-center shrink-0 text-sm tracking-wide shadow-sm">
+          SU
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold text-gray-900 truncate">
+            713 325 การสื่อสารในบริบทความเชื่อและโหราศาสตร์
+          </h1>
+          <p class="text-xs text-gray-500 truncate">
+            สาขาวิชาส่งเสริมการเกษตร คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร
+          </p>
+        </div>
+      </div>
+
+      <!-- Font Size Toggle (Matches Portal) -->
+      <div class="flex items-center gap-1 bg-gray-100 p-1 rounded-full border border-gray-200 text-xs font-medium">
+        <span class="px-2 text-gray-500">อักษร</span>
+        <button id="btnFontNormal" type="button" class="px-3 py-1 rounded-full bg-su-700 text-white transition">ปกติ</button>
+        <button id="btnFontLarge" type="button" class="px-3 py-1 rounded-full text-gray-700 hover:bg-gray-200 transition">ใหญ่</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="bg-gradient-to-br from-su-800 via-su-700 to-su-600 text-white">
+    <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+      <div class="flex flex-wrap items-center gap-2 mb-3 text-xs font-medium">
+        <span class="px-2.5 py-1 rounded-full bg-white/15 border border-white/25">สัปดาห์ที่ 5 • ศึกษาด้วยตนเอง (วันหยุดปีใหม่)</span>
+        <span class="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-100 border border-amber-300/30">CLO2 (PLO8)</span>
+        <span class="px-2.5 py-1 rounded-full bg-white/15 border border-white/25">5 ชม. (2-3)</span>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-400/20 text-emerald-100 border border-emerald-300/30">ไม่คิดคะแนน • บันทึกการเข้าอ่าน</span>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-bold leading-snug mb-2">
+        การวิเคราะห์และประเมินผู้รับสาร (Audience Analysis) ตามช่วงวัยและชุดความเชื่อในงานส่งเสริมการเกษตร
+      </h2>
+      <p class="text-su-100 text-sm sm:text-base max-w-3xl leading-relaxed">
+        ผู้สอน: อาจารย์ กตญ มหาชนะวงศ์ สุวรรณแพทย์ และ ผศ.ดร.พิสิษฐ์ สุวรรณแพทย์ • การสอน: TA6 การใช้กรณีศึกษา • การเรียนรู้: LA6 การวิเคราะห์และแก้ปัญหา (รูปแบบศึกษาด้วยตนเองช่วงวันหยุดเทศกาลปีใหม่)
+      </p>
+
+      <!-- Self-Study Progress Bar -->
+      <div class="mt-5 bg-white/10 border border-white/20 rounded-xl p-3.5 max-w-2xl no-print">
+        <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+          <span class="font-medium text-white">สถานะการเข้าศึกษาด้วยตนเอง (สัปดาห์ที่ 5)</span>
+          <span id="progressText" class="font-semibold text-amber-200">0% (0/4 ขั้นตอน)</span>
+        </div>
+        <div class="w-full h-2.5 bg-black/20 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-amber-300 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-su-100">
+          <span id="stepBadge1">○ 1. อ่านบทเรียน</span>
+          <span id="stepBadge2">○ 2. ศึกษากรณีศึกษา</span>
+          <span id="stepBadge3">○ 3. ลองเช็กความเข้าใจ</span>
+          <span id="stepBadge4">○ 4. ยืนยันการเข้าอ่าน</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Tab Navigation -->
+  <nav class="bg-white border-b border-gray-200 sticky top-[64px] z-20 no-print">
+    <div class="max-w-5xl mx-auto px-4 flex overflow-x-auto gap-1 py-2" role="tablist">
+      <button type="button" data-tab="lesson" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap bg-su-700 text-white transition">
+        1. บทเรียน & ช่วงวัย
+      </button>
+      <button type="button" data-tab="case" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap text-gray-600 hover:bg-gray-100 transition">
+        2. กรณีศึกษา (TA6)
+      </button>
+      <button type="button" data-tab="quiz" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap text-gray-600 hover:bg-gray-100 transition">
+        3. เช็กความเข้าใจ (4 ข้อ)
+      </button>
+      <button type="button" data-tab="checkin" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap text-gray-600 hover:bg-gray-100 transition">
+        4. ยืนยันการเข้าอ่าน (Check-in)
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto w-full px-4 py-6 flex-1 space-y-6">
+
+    <!-- TAB 1: LESSON -->
+    <section id="tab-lesson" class="tab-panel active space-y-6">
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 sm:p-5">
+        <h3 class="text-base font-bold text-amber-900 mb-1.5">คำชี้แจงสำหรับนักศึกษา (วันศุกร์ที่ 1 มกราคม 2570 — วันหยุดเทศกาลปีใหม่)</h3>
+        <p class="text-sm text-amber-900/90 leading-relaxed">
+          สวัสดีนักศึกษาทุกคนค่ะ เนื่องจากสัปดาห์ที่ 5 ตรงกับวันหยุดเทศกาลปีใหม่ จึงไม่มีการเรียนการสอนในห้องเรียนและ<strong>ไม่เก็บคะแนนในสัปดาห์นี้</strong> ขอให้นักศึกษาอ่านเนื้อหาในหน้านี้ให้ครบทั้ง 3 ส่วน (บทเรียน กรณีศึกษา และแบบทดสอบเช็กความเข้าใจ) แล้วกดลงชื่อยืนยันการเข้าอ่านในแท็บที่ 4 เพื่อให้อาจารย์ตรวจสอบการเข้าศึกษาและเตรียมความพร้อมก่อนฝึกบทบาทสมมติในสัปดาห์ที่ 6 ค่ะ
+        </p>
+      </div>
+
+      <!-- 3 Dimensions Card -->
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <h3 class="text-lg font-bold text-su-800">1.1 กรอบแนวคิดการวิเคราะห์ผู้รับสาร (Audience Analysis) ในงานส่งเสริมการเกษตร</h3>
+        <p class="text-sm sm:text-base text-gray-700 leading-relaxed">
+          การวิเคราะห์ผู้รับสารคือกระบวนการทำความเข้าใจคุณลักษณะทางประชากรศาสตร์ จิตวิทยา และวัฒนธรรมของผู้ฟัง เพื่อออกแบบสารและช่องทางการสื่อสารให้สอดคล้องกับบริบทจริง (DeVito, 2019) ในงานส่งเสริมการเกษตร การสื่อสารไม่ได้เป็นเพียงการส่งข้อมูลทางเดียว แต่เป็นกระบวนการทางวัฒนธรรมที่เชื่อมโยงความหมาย ค่านิยม และความเชื่อร่วมของชุมชน (Carey, 1989; กาญจนา แก้วเทพ, 2552)
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <div class="rounded-xl bg-su-50 border border-su-200 p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-su-700 mb-1">มิติที่ 1</div>
+            <h4 class="font-bold text-gray-900 mb-1.5">ช่วงวัยและประสบการณ์ (Generations)</h4>
+            <p class="text-sm text-gray-700 leading-relaxed">
+              ช่วงวัยช่วยสะท้อนบริบททางประวัติศาสตร์และสื่อที่หล่อหลอมกลุ่มคนแต่ละรุ่น แต่เป็นเพียงเครื่องมือวิเคราะห์แนวโน้ม ไม่ใช่ข้อสรุปตายตัวสำหรับบุคคลทุกคน (Dimock, 2019)
+            </p>
+          </div>
+          <div class="rounded-xl bg-su-50 border border-su-200 p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-su-700 mb-1">มิติที่ 2</div>
+            <h4 class="font-bold text-gray-900 mb-1.5">ชุดความเชื่อและหน้าที่ทางใจ</h4>
+            <p class="text-sm text-gray-700 leading-relaxed">
+              เกษตรกรรมเผชิญความไม่แน่นอนสูงทั้งสภาพอากาศและราคาผลผลิต ความเชื่อและฤกษ์ยามจึงทำหน้าที่ช่วยสร้างความมั่นใจและลดความวิตกกังวลทางใจ (Vyse, 2013)
+            </p>
+          </div>
+          <div class="rounded-xl bg-su-50 border border-su-200 p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-su-700 mb-1">มิติที่ 3</div>
+            <h4 class="font-bold text-gray-900 mb-1.5">ความน่าเชื่อถือของผู้ส่งสาร</h4>
+            <p class="text-sm text-gray-700 leading-relaxed">
+              ผู้รับสารประเมินนักส่งเสริมจาก 3 ด้าน ได้แก่ ความเชี่ยวชาญ (Competence) ความไว้วางใจได้ (Trustworthiness) และความปรารถนาดี (Goodwill) (Hovland et al., 1953; McCroskey &amp; Teven, 1999)
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Generational Explorer -->
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-su-800">1.2 สำรวจและเปรียบเทียบผู้รับสาร 4 ช่วงวัย (Interactive Explorer)</h3>
+            <p class="text-xs sm:text-sm text-gray-500">คลิกเลือกอ่านให้ครบทั้ง 4 ช่วงวัยเพื่อศึกษารูปแบบการเปิดรับสื่อ ชุดความเชื่อ และแนวทางการสื่อสารที่เหมาะสม (อ้างอิงกรอบปีเกิดตาม Dimock, 2019)</p>
+          </div>
+          <span id="genCountBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-su-100 text-su-800">สำรวจแล้ว 1/4 ช่วงวัย</span>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="genSelector">
+          <button type="button" data-gen="boomer" class="gen-btn active px-3.5 py-2 rounded-lg border border-gray-300 text-sm font-semibold transition">Baby Boomers (2489–2507)</button>
+          <button type="button" data-gen="genx" class="gen-btn px-3.5 py-2 rounded-lg border border-gray-300 text-sm font-semibold bg-white text-gray-700 hover:bg-gray-50 transition">Gen X (2508–2523)</button>
+          <button type="button" data-gen="geny" class="gen-btn px-3.5 py-2 rounded-lg border border-gray-300 text-sm font-semibold bg-white text-gray-700 hover:bg-gray-50 transition">Gen Y (2524–2539)</button>
+          <button type="button" data-gen="genz" class="gen-btn px-3.5 py-2 rounded-lg border border-gray-300 text-sm font-semibold bg-white text-gray-700 hover:bg-gray-50 transition">Gen Z (2540–2555)</button>
+        </div>
+
+        <div id="genDetailBox" class="rounded-xl border border-su-200 bg-su-50/60 p-4 sm:p-5 space-y-3">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-gray-100">
+          <p class="text-xs text-gray-500">หมายเหตุทางจริยธรรม: หลีกเลี่ยงการเหมารวม (Stereotyping) และตรวจสอบบริบทเฉพาะของเกษตรกรแต่ละรายเสมอ</p>
+          <button id="btnMarkLessonDone" type="button" class="px-4 py-2 rounded-lg bg-su-700 hover:bg-su-800 text-white text-sm font-semibold transition">
+            ✓ ยืนยันการอ่านบทเรียนและไปกรณีศึกษา
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CASE STUDY -->
+    <section id="tab-case" class="tab-panel space-y-6">
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-2 text-xs font-semibold text-su-700">
+          <span class="px-2.5 py-1 rounded-full bg-su-100">TA6 การใช้กรณีศึกษา</span>
+          <span class="px-2.5 py-1 rounded-full bg-su-100">LA6 การวิเคราะห์และแก้ปัญหา</span>
+        </div>
+        <h3 class="text-lg font-bold text-su-800">2.1 กรณีศึกษาสมมติ: ความต่างช่วงวัยกับการกำหนดปฏิทินเพาะปลูก (ตำบลบ้านนา)</h3>
+        <div class="bg-gray-50 border-l-4 border-su-700 rounded-r-xl p-4 text-sm sm:text-base text-gray-800 leading-relaxed space-y-2">
+          <p>
+            <strong>สถานการณ์:</strong> ในชุมชนเกษตรกรรมตำบลบ้านนา (นามสมมติ) เจ้าหน้าที่ส่งเสริมการเกษตรได้รับมอบหมายให้สื่อสารเรื่องการปรับปฏิทินการเพาะปลูกเพื่อลดความเสี่ยงจากภาวะฝนทิ้งช่วงและแมลงศัตรูพืช
+          </p>
+          <p>
+            กลุ่มเกษตรกรอาวุโส (ช่วงวัย Baby Boomers) นิยมกำหนดวันหว่านข้าวตามปฏิทินจันทรคติและคำแนะนำของผู้อาวุโสในหมู่บ้าน เพื่อความเป็นสิริมงคลและความอุ่นใจ ขณะที่ทายาทเกษตรกรรุ่นใหม่ (Gen Y และ Gen Z) ที่กลับมาช่วยงานครอบครัวต้องการยึดข้อมูลพยากรณ์อากาศจากกรมอุตุนิยมวิทยาและแอปพลิเคชันเกษตร ทำให้เกิดความเห็นต่างในครอบครัวจนการตัดสินใจล่าช้า
+          </p>
+        </div>
+
+        <h4 class="font-bold text-gray-900 pt-2">ลองวิเคราะห์แนวทางการสื่อสารของกรณีศึกษานี้ (คลิกเพื่อเปิดดูแนวคิดประกอบ)</h4>
+        <div class="space-y-3" id="caseAccordion">
+          <div class="border border-gray-200 rounded-xl overflow-hidden">
+            <button type="button" class="case-toggle w-full text-left px-4 py-3 bg-white hover:bg-gray-50 font-semibold text-sm flex justify-between items-center" data-target="ans1">
+              <span>คำถามชวนคิด 1: ความเชื่อเรื่องวันหว่านข้าวของเกษตรกรอาวุโสทำหน้าที่ใดในทางจิตวิทยาและวัฒนธรรม?</span>
+              <span class="text-su-700 font-bold">+</span>
+            </button>
+            <div id="ans1" class="hidden px-4 py-3 bg-su-50 border-t border-gray-200 text-sm text-gray-700 leading-relaxed">
+              ทำหน้าที่สร้างความมั่นคงทางใจในภาวะที่สภาพอากาศคาดเดาได้ยาก (Vyse, 2013) และเป็นพิธีกรรมทางวัฒนธรรมที่เชื่อมโยงสายสัมพันธ์ระหว่างคนในครอบครัวกับผู้อาวุโสในชุมชน (Carey, 1989)
+            </div>
+          </div>
+          <div class="border border-gray-200 rounded-xl overflow-hidden">
+            <button type="button" class="case-toggle w-full text-left px-4 py-3 bg-white hover:bg-gray-50 font-semibold text-sm flex justify-between items-center" data-target="ans2">
+              <span>คำถามชวนคิด 2: หากเจ้าหน้าที่เลือกเข้าข้างทายาทรุ่นใหม่และวิจารณ์ปฏิทินจันทรคติ จะเกิดผลอย่างไร?</span>
+              <span class="text-su-700 font-bold">+</span>
+            </button>
+            <div id="ans2" class="hidden px-4 py-3 bg-su-50 border-t border-gray-200 text-sm text-gray-700 leading-relaxed">
+              จะทำให้เกษตรกรอาวุโสรับรู้ว่าเจ้าหน้าที่ขาดความปรารถนาดี (Goodwill) ไม่เคารพประสบการณ์เดิม และเกิดแรงต้านต่อข้อแนะนำทางวิชาการทั้งระบบ รวมถึงเพิ่มความตึงเครียดภายในครอบครัว
+            </div>
+          </div>
+          <div class="border border-gray-200 rounded-xl overflow-hidden">
+            <button type="button" class="case-toggle w-full text-left px-4 py-3 bg-white hover:bg-gray-50 font-semibold text-sm flex justify-between items-center" data-target="ans3">
+              <span>คำถามชวนคิด 3: แนวทางสื่อสารที่เชื่อมประสานทั้งสองช่วงวัยควรเป็นอย่างไร?</span>
+              <span class="text-su-700 font-bold">+</span>
+            </button>
+            <div id="ans3" class="hidden px-4 py-3 bg-su-50 border-t border-gray-200 text-sm text-gray-700 leading-relaxed">
+              เสนอทางออกร่วม เช่น คงพิธีมงคลแรกเริ่มในวันที่ผู้อาวุโสสบายใจเป็นเชิงสัญลักษณ์ (เช่น การทำพิธีบอกกล่าวหรือเตรียมเมล็ดพันธุ์) ควบคู่กับการใช้ข้อมูลพยากรณ์อากาศของคนรุ่นใหม่ในการวางแผนวันลงแปลงหลักและการจัดการน้ำ
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-3 flex justify-end">
+          <button id="btnMarkCaseDone" type="button" class="px-4 py-2 rounded-lg bg-su-700 hover:bg-su-800 text-white text-sm font-semibold transition">
+            ✓ บันทึกว่าศึกษากรณีศึกษาแล้วและไปเช็กความเข้าใจ
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SELF-CHECK QUIZ -->
+    <section id="tab-quiz" class="tab-panel space-y-6">
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-su-800">3. แบบทดสอบเช็กความเข้าใจ สัปดาห์ที่ 5 (4 ข้อ)</h3>
+            <p class="text-xs sm:text-sm text-gray-500">ไม่คิดคะแนน ใช้สำหรับทบทวนความเข้าใจด้วยตนเองก่อนกดลงชื่อยืนยันการเข้าอ่าน</p>
+          </div>
+          <div id="quizScoreBadge" class="hidden px-3 py-1.5 rounded-full bg-su-100 text-su-800 text-sm font-bold"></div>
+        </div>
+
+        <div id="quizContainer" class="space-y-5">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-gray-100">
+          <button id="btnResetQuiz" type="button" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 text-sm font-semibold transition">
+            ทำแบบทดสอบใหม่
+          </button>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnCheckQuiz" type="button" class="px-5 py-2 rounded-lg bg-su-700 hover:bg-su-800 text-white text-sm font-semibold transition">
+              ตรวจคำตอบ
+            </button>
+            <button id="btnGoCheckin" type="button" class="hidden px-5 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold transition">
+              ไปยืนยันการเข้าอ่าน →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: READING CHECK-IN (NO GRADE / VERIFY READING ONLY) -->
+    <section id="tab-checkin" class="tab-panel space-y-6">
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap gap-2 mb-1.5 text-xs font-semibold">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">ไม่คิดคะแนน</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-su-100 text-su-800">บันทึกหลักฐานการเข้าอ่าน สัปดาห์ที่ 5</span>
+            </div>
+            <h3 class="text-lg font-bold text-su-800">4. ลงชื่อยืนยันการเข้าศึกษาด้วยตนเอง (Reading Check-in)</h3>
+            <p class="text-sm text-gray-600 mt-1">
+              กรอกรหัสนักศึกษา ชื่อ-นามสกุล และสรุปประเด็นสำคัญที่ได้อ่านสั้นๆ 1–2 ประโยค เพื่อบันทึกประวัติการเข้าศึกษาลงในชีตของอาจารย์ (ระบบจะแนบสถานะการอ่านบทเรียน กรณีศึกษา และแบบทดสอบเช็กความเข้าใจให้อัตโนมัติค่ะ)
+            </p>
+          </div>
+          <span id="autoSaveStatus" class="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded-full">บันทึกอัตโนมัติในเครื่อง</span>
+        </div>
+
+        <!-- Automatic Reading Telemetry Summary -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-su-50 border border-su-200 rounded-xl p-4 text-center">
+          <div>
+            <div class="text-xs text-gray-500">1. บทเรียน & ช่วงวัย</div>
+            <div id="telLesson" class="text-sm font-bold text-gray-800 mt-0.5">ยังไม่ยืนยัน</div>
+          </div>
+          <div>
+            <div class="text-xs text-gray-500">2. กรณีศึกษา (TA6)</div>
+            <div id="telCase" class="text-sm font-bold text-gray-800 mt-0.5">ยังไม่ยืนยัน</div>
+          </div>
+          <div>
+            <div class="text-xs text-gray-500">3. เช็กความเข้าใจ</div>
+            <div id="telQuiz" class="text-sm font-bold text-gray-800 mt-0.5">ยังไม่ทำ</div>
+          </div>
+          <div>
+            <div class="text-xs text-gray-500">เวลาที่ใช้ศึกษาในหน้านี้</div>
+            <div id="telTime" class="text-sm font-bold text-su-800 mt-0.5">0 นาที</div>
+          </div>
+        </div>
+
+        <!-- Student Info -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-gray-50 p-4 rounded-xl border border-gray-200">
+          <div>
+            <label for="stdId" class="block text-xs font-semibold text-gray-700 mb-1">รหัสนักศึกษา (9 หลัก) *</label>
+            <input id="stdId" type="text" placeholder="เช่น 671110xxx" class="ws-input w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-su-600" />
+          </div>
+          <div>
+            <label for="stdName" class="block text-xs font-semibold text-gray-700 mb-1">ชื่อ-นามสกุล *</label>
+            <input id="stdName" type="text" placeholder="นาย/นางสาว..." class="ws-input w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-su-600" />
+          </div>
+        </div>
+
+        <!-- Short Reading Reflection -->
+        <div class="space-y-4">
+          <div>
+            <label for="keyTakeaway" class="block text-xs font-semibold text-gray-700 mb-1">สรุปประเด็นสำคัญที่ได้เรียนรู้จากการอ่านบทเรียนสัปดาห์ที่ 5 (1–2 ประโยค) *</label>
+            <textarea id="keyTakeaway" rows="3" placeholder="เช่น เข้าใจว่ากรอบช่วงวัยเป็นเพียงแนวโน้ม ไม่ควรเหมารวมเกษตรกร และต้องสร้างความปรารถนาดี (Goodwill) ก่อนเสนอข้อมูลวิชาการ..." class="ws-input w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-su-600"></textarea>
+          </div>
+          <div>
+            <label for="holidayNote" class="block text-xs font-semibold text-gray-700 mb-1">ข้อสังเกตสั้นๆ เกี่ยวกับความเชื่อต่างช่วงวัยที่พบช่วงวันหยุดปีใหม่ (ไม่บังคับ — ใช้นามสมมติตามหลัก PDPA)</label>
+            <textarea id="holidayNote" rows="2" placeholder="เช่น ญาติผู้ใหญ่นิยมดูฤกษ์วันขึ้นปีใหม่ ขณะที่คนรุ่นน้องเน้นตั้งเป้าหมายผ่านโซเชียล..." class="ws-input w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-su-600"></textarea>
+          </div>
+        </div>
+
+        <!-- Reading Confirmation Checkbox -->
+        <label class="flex items-start gap-2.5 text-xs sm:text-sm text-gray-700 cursor-pointer bg-su-50 border border-su-200 rounded-xl p-3.5">
+          <input id="readConfirmCheck" type="checkbox" class="ws-input mt-0.5 rounded border-gray-300 text-su-700 focus:ring-su-600" />
+          <span>ข้าพเจ้ายืนยันว่าได้ศึกษาเนื้อหาบทเรียน กรณีศึกษา และแบบทดสอบเช็กความเข้าใจสัปดาห์ที่ 5 ด้วยตนเองครบถ้วนแล้ว</span>
+        </label>
+
+        <!-- Submission Status Banner -->
+        <div id="submitStatusBox" class="hidden rounded-xl border p-4 text-sm space-y-1 no-print"></div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 no-print">
+          <button id="btnClearForm" type="button" class="px-4 py-2 rounded-lg border border-red-200 text-red-700 hover:bg-red-50 text-sm font-semibold transition">
+            ล้างข้อมูลฟอร์ม
+          </button>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnCopyWork" type="button" class="px-4 py-2 rounded-lg border border-su-700 text-su-800 hover:bg-su-50 text-sm font-semibold transition">
+              คัดลอกบันทึกการอ่าน
+            </button>
+            <button id="btnDownloadTxt" type="button" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 text-sm font-semibold transition">
+              ดาวน์โหลดไฟล์บันทึก (.txt)
+            </button>
+            <button id="btnPrintWork" type="button" class="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-900 text-white text-sm font-semibold transition">
+              พิมพ์ / บันทึก PDF
+            </button>
+            <button id="btnSubmitSheet" type="button" class="px-5 py-2 rounded-lg bg-su-700 hover:bg-su-800 text-white text-sm font-bold shadow-sm transition">
+              บันทึกยืนยันการเข้าอ่าน
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-gray-900 text-white text-sm px-4 py-3 rounded-xl shadow-lg no-print"></div>
+
+  <!-- Clear Confirm Modal -->
+  <div id="clearModal" class="fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+      <h4 class="font-bold text-gray-900 text-base">ยืนยันการล้างข้อมูล</h4>
+      <p class="text-sm text-gray-600">ข้อมูลที่กรอกไว้ในหน้ายืนยันการเข้าอ่านจะถูกลบออกจากเบราว์เซอร์ ต้องการดำเนินการต่อหรือไม่คะ</p>
+      <div class="flex justify-end gap-2">
+        <button id="btnCancelClear" type="button" class="px-4 py-2 rounded-lg border border-gray-300 text-sm font-semibold text-gray-700 hover:bg-gray-50">ยกเลิก</button>
+        <button id="btnConfirmClear" type="button" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-sm font-semibold text-white">ล้างข้อมูล</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-gray-200 mt-10 py-5 text-center text-xs text-gray-500">
+    <div class="max-w-5xl mx-auto px-4 space-y-1">
+      <p class="font-semibold text-gray-700">รายวิชา 713 325-167 การสื่อสารในบริบทความเชื่อและโหราศาสตร์ • ภาคการศึกษาปลาย ปีการศึกษา 2569</p>
+      <p>สาขาวิชาส่งเสริมการเกษตร คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร วิทยาเขตสารสนเทศเพชรบุรี</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'su_713325_w5_readlog_v2';
+      // วางลิงก์ Web App URL จาก Google Apps Script ของชีต Gradebook_713325_167_Sec1101_2569_2-v2 ที่นี่
+      const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx2mCrsM7xOvng_j2LOXdznRrRvVgJzPaA0XxYfxD5R9Y5_MwGrdunUzEmi1upBmGVytA/exec';
+
+      const GEN_DATA = {
+        boomer: {
+          title: 'Baby Boomers (พ.ศ. 2489–2507 / ค.ศ. 1946–1964)',
+          media: 'เชื่อถือบุคคลต้นแบบ ผู้นำชุมชน การสนทนาแบบเผชิญหน้า วิทยุ โทรทัศน์ และกลุ่ม LINE ครอบครัว',
+          belief: 'ให้ความสำคัญกับขนบธรรมเนียม พิธีกรรมเกษตรดั้งเดิม (เช่น การแรกนา การบูชาแม่โพสพ การดูฤกษ์ปลูก-เก็บเกี่ยว) เพื่อความอุ่นใจและความเป็นสิริมงคลของครอบครัว',
+          strategy: 'ให้เกียรติประสบการณ์และภูมิปัญญาเดิม รับฟังเหตุผลก่อนเสนอแนะ เชื่อมโยงข้อมูลทางวิชาการเกษตรเข้ากับความคุ้นเคยเดิมโดยไม่ลดทอนคุณค่าของพิธีกรรม'
+        },
+        genx: {
+          title: 'Generation X (พ.ศ. 2508–2523 / ค.ศ. 1965–1980)',
+          media: 'ใช้ทั้งสื่อดั้งเดิมและสื่อดิจิทัล (Facebook, YouTube, LINE) เปรียบเทียบข้อมูลเชิงปฏิบัติและต้นทุน-กำไรก่อนตัดสินใจ',
+          belief: 'ผสมผสานความเชื่อเดิมกับเหตุผลเชิงปฏิบัติ เช่น ดูวันมงคลเริ่มลงแปลงควบคู่การตรวจสอบพยากรณ์อากาศและราคาตลาด',
+          strategy: 'นำเสนอข้อมูลที่ชัดเจน มีหลักฐานเชิงประจักษ์และตัวอย่างแปลงเกษตรที่ประสบความสำเร็จจริง เคารพการตัดสินใจในฐานะผู้รับผิดชอบหลักของครัวเรือน'
+        },
+        geny: {
+          title: 'Generation Y / Millennials (พ.ศ. 2524–2539 / ค.ศ. 1981–1996)',
+          media: 'ค้นคว้าผ่านสื่อออนไลน์ เครือข่ายเกษตรกรรุ่นใหม่ (Smart Farmer) รีวิวจากผู้ใช้งานจริง และพอดแคสต์',
+          belief: 'เปิดรับความเชื่อเชิงจิตวิทยาและกำลังใจ (เช่น สีมงคล การจัดพื้นที่ หรือแนวคิดสายมูเชิงเสริมความมั่นใจ) ควบคู่การวิเคราะห์ข้อมูลทางวิทยาศาสตร์',
+          strategy: 'สื่อสารแบบสองทาง เชิญชวนร่วมทดลอง เปรียบเทียบข้อมูลเชิงตัวเลขอย่างโปร่งใส และเปิดพื้นที่ให้ซักถามอย่างเท่าเทียม'
+        },
+        genz: {
+          title: 'Generation Z (พ.ศ. 2540–2555 / ค.ศ. 1997–2012)',
+          media: 'เติบโตมากับสมาร์ตโฟนและโซเชียลมีเดีย เน้นสื่อภาพ คลิปสั้น อินโฟกราฟิก และตรวจสอบแหล่งอ้างอิงได้อย่างรวดเร็ว',
+          belief: 'มองความเชื่อและโหราศาสตร์เป็นเครื่องมือสำรวจตนเองและพื้นที่ปลอดภัยทางใจ แต่แยกแยะข้อเท็จจริงและตรวจสอบข้อมูลได้เร็ว',
+          strategy: 'ใช้ภาษาที่ตรงไปตรงมา กระชับ มีแหล่งอ้างอิงตรวจสอบได้ ไม่ตัดสินความเชื่อ แต่แยกแยะข้อเท็จจริงทางวิชาการกับความเชื่อส่วนบุคคลอย่างชัดเจน'
+        }
+      };
+
+      const QUIZ_ITEMS = [
+        {
+          q: '1. ข้อใดสะท้อนการวิเคราะห์ผู้รับสารตามแนวคิดการสื่อสารในฐานะวัฒนธรรม (Ritual View) ได้ชัดเจนที่สุด',
+          options: [
+            'ก. การส่งเอกสารแผ่นพับเทคโนโลยีการเกษตรให้เกษตรกรทุกครัวเรือนในรูปแบบเดียวกัน',
+            'ข. การทำความเข้าใจความหมายของพิธีกรรมและค่านิยมร่วมของชุมชนก่อนออกแบบสารส่งเสริมการเกษตร',
+            'ค. การเน้นนำเสนอสถิติผลผลิตต่อไร่เพียงอย่างเดียวเพื่อโน้มน้าวให้เปลี่ยนพันธุ์พืช',
+            'ง. การประกาศกำหนดวันอบรมผ่านเสียงตามสายโดยไม่ต้องสำรวจความสะดวกของเกษตรกร'
+          ],
+          answer: 1,
+          explain: 'แนวคิด Ritual View (Carey, 1989; กาญจนา แก้วเทพ, 2552) มองการสื่อสารเป็นกระบวนการสร้างและรักษาความหมายร่วมทางวัฒนธรรม จึงต้องเข้าใจพิธีกรรมและค่านิยมชุมชนก่อนออกแบบสาร'
+        },
+        {
+          q: '2. เหตุใดนักวิชาการส่งเสริมการเกษตรจึงควรระมัดระวังไม่ใช้กรอบช่วงวัย (Generations) เป็นข้อสรุปตายตัวต่อเกษตรกรทุกคน',
+          options: [
+            'ก. เพราะกรอบช่วงวัยเป็นเพียงเครื่องมือวิเคราะห์แนวโน้ม ไม่สามารถอธิบายความแตกต่างเฉพาะบุคคลได้ทั้งหมด',
+            'ข. เพราะเกษตรกรทุกช่วงวัยมีพฤติกรรมการเปิดรับสื่อและชุดความเชื่อเหมือนกันทั้งหมด',
+            'ค. เพราะเกษตรกรรุ่นใหม่ไม่สนใจเรื่องความเชื่อและโหราศาสตร์เลย',
+            'ง. เพราะการแบ่งช่วงวัยใช้ได้เฉพาะกับผู้บริโภคในเขตเมืองเท่านั้น'
+          ],
+          answer: 0,
+          explain: 'Dimock (2019) ระบุชัดเจนว่าเกณฑ์แบ่งช่วงวัยเป็นเพียงเครื่องมือเชิงวิเคราะห์ (analytical tool) ไม่ใช่กฎตายตัว จึงต้องหลีกเลี่ยงการเหมารวมและดูบริบทเฉพาะรายเสมอ'
+        },
+        {
+          q: '3. หากนักส่งเสริมการเกษตรแสดงความห่วงใยต่อรายได้และความปลอดภัยของครอบครัวเกษตรกรอย่างจริงใจ สอดคล้องกับองค์ประกอบใดของความน่าเชื่อถือของผู้ส่งสารตามแนวคิด McCroskey และ Teven (1999)',
+          options: [
+            'ก. ความเชี่ยวชาญ (Competence)',
+            'ข. อำนาจตามตำแหน่ง (Authority)',
+            'ค. ความปรารถนาดี (Goodwill)',
+            'ง. ความคล้ายคลึงทางประชากรศาสตร์ (Similarity)'
+          ],
+          answer: 2,
+          explain: 'McCroskey และ Teven (1999) อธิบายว่าความปรารถนาดี (Goodwill) คือการที่ผู้รับสารรับรู้ว่าผู้ส่งสารใส่ใจ เข้าใจ และคำนึงถึงประโยชน์สูงสุดของผู้รับสาร'
+        },
+        {
+          q: '4. ตามแนวคิดของ Vyse (2013) เหตุใดความเชื่อโชคลางหรือการดูฤกษ์ยามจึงมักปรากฏชัดในอาชีพเกษตรกรรม',
+          options: [
+            'ก. เพราะเกษตรกรขาดความรู้พื้นฐานด้านการเพาะปลูก',
+            'ข. เพราะเกษตรกรรมเกี่ยวข้องกับปัจจัยที่ไม่แน่นอนสูง เช่น สภาพอากาศและราคาตลาด ความเชื่อจึงช่วยลดความวิตกกังวลทางใจ',
+            'ค. เพราะเป็นข้อบังคับทางกฎหมายของชุมชนท้องถิ่น',
+            'ง. เพราะสื่อสังคมออนไลน์เป็นผู้กำหนดพิธีกรรมเกษตรทั้งหมด'
+          ],
+          answer: 1,
+          explain: 'Vyse (2013) ชี้ว่าความเชื่อโชคลางมักเกิดในกิจกรรมที่มีความไม่แน่นอนสูงและผลลัพธ์สำคัญต่อชีวิต เพื่อช่วยสร้างความรู้สึกควบคุมได้และลดความกังวลทางใจ'
+        }
+      ];
+
+      let state = {
+        steps: { lesson: false, caseStudy: false, quiz: false, checkin: false },
+        gensExplored: ['boomer'],
+        casesOpened: [],
+        readingSeconds: 0,
+        quizSelections: {},
+        quizChecked: false,
+        form: {}
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state = Object.assign(state, parsed);
+            if (!Array.isArray(state.gensExplored)) state.gensExplored = ['boomer'];
+            if (!Array.isArray(state.casesOpened)) state.casesOpened = [];
+            if (typeof state.readingSeconds !== 'number') state.readingSeconds = 0;
+          }
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(el._timer);
+        el._timer = setTimeout(function () {
+          el.classList.add('hidden');
+        }, 3000);
+      }
+
+      function computeQuizScore() {
+        let score = 0;
+        QUIZ_ITEMS.forEach(function (item, idx) {
+          if (state.quizSelections[idx] === item.answer) score += 1;
+        });
+        return state.quizChecked ? score : '';
+      }
+
+      function formatMinutes(sec) {
+        const mins = Math.floor(sec / 60);
+        const rem = sec % 60;
+        if (mins <= 0) return rem + ' วินาที';
+        return mins + ' นาที ' + rem + ' วินาที';
+      }
+
+      function updateProgressUI() {
+        const doneCount = [
+          state.steps.lesson,
+          state.steps.caseStudy,
+          state.steps.quiz,
+          state.steps.checkin
+        ].filter(Boolean).length;
+        const pct = Math.round((doneCount / 4) * 100);
+        document.getElementById('progressBar').style.width = pct + '%';
+        document.getElementById('progressText').textContent = pct + '% (' + doneCount + '/4 ขั้นตอน)';
+
+        document.getElementById('stepBadge1').textContent = (state.steps.lesson ? '✓' : '○') + ' 1. อ่านบทเรียน';
+        document.getElementById('stepBadge2').textContent = (state.steps.caseStudy ? '✓' : '○') + ' 2. ศึกษากรณีศึกษา';
+        document.getElementById('stepBadge3').textContent = (state.steps.quiz ? '✓' : '○') + ' 3. ลองเช็กความเข้าใจ';
+        document.getElementById('stepBadge4').textContent = (state.steps.checkin ? '✓' : '○') + ' 4. ยืนยันการเข้าอ่าน';
+
+        document.getElementById('genCountBadge').textContent = 'สำรวจแล้ว ' + state.gensExplored.length + '/4 ช่วงวัย';
+
+        document.getElementById('telLesson').textContent = state.steps.lesson ? 'อ่านแล้ว (' + state.gensExplored.length + '/4 ช่วงวัย)' : 'ยังไม่ยืนยัน';
+        document.getElementById('telCase').textContent = state.steps.caseStudy ? 'อ่านแล้ว (' + state.casesOpened.length + '/3 ข้อ)' : 'ยังไม่ยืนยัน';
+        document.getElementById('telQuiz').textContent = state.quizChecked ? 'ทำแล้ว (' + computeQuizScore() + '/4)' : 'ยังไม่ทำ';
+        document.getElementById('telTime').textContent = formatMinutes(state.readingSeconds);
+      }
+
+      // Track active reading seconds
+      setInterval(function () {
+        if (!document.hidden) {
+          state.readingSeconds += 5;
+          document.getElementById('telTime').textContent = formatMinutes(state.readingSeconds);
+          saveState();
+        }
+      }, 5000);
+
+      // Tabs
+      function switchTab(tabName) {
+        document.querySelectorAll('.tab-panel').forEach(function (panel) {
+          panel.classList.toggle('active', panel.id === 'tab-' + tabName);
+        });
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          const isTarget = btn.getAttribute('data-tab') === tabName;
+          btn.classList.toggle('bg-su-700', isTarget);
+          btn.classList.toggle('text-white', isTarget);
+          btn.classList.toggle('text-gray-600', !isTarget);
+          btn.classList.toggle('hover:bg-gray-100', !isTarget);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      // Font size toggle
+      document.getElementById('btnFontNormal').addEventListener('click', function () {
+        document.documentElement.classList.remove('font-large');
+        this.classList.add('bg-su-700', 'text-white');
+        this.classList.remove('text-gray-700', 'hover:bg-gray-200');
+        const lg = document.getElementById('btnFontLarge');
+        lg.classList.remove('bg-su-700', 'text-white');
+        lg.classList.add('text-gray-700', 'hover:bg-gray-200');
+      });
+
+      document.getElementById('btnFontLarge').addEventListener('click', function () {
+        document.documentElement.classList.add('font-large');
+        this.classList.add('bg-su-700', 'text-white');
+        this.classList.remove('text-gray-700', 'hover:bg-gray-200');
+        const nm = document.getElementById('btnFontNormal');
+        nm.classList.remove('bg-su-700', 'text-white');
+        nm.classList.add('text-gray-700', 'hover:bg-gray-200');
+      });
+
+      // Generational Explorer
+      function renderGen(key) {
+        const d = GEN_DATA[key];
+        document.getElementById('genDetailBox').innerHTML =
+          '<h4 class="font-bold text-su-900 text-base">' + d.title + '</h4>' +
+          '<div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">' +
+            '<div class="bg-white rounded-lg p-3 border border-gray-200"><div class="font-semibold text-su-700 mb-1">การเปิดรับสื่อและข้อมูล</div><p class="text-gray-700 leading-relaxed">' + d.media + '</p></div>' +
+            '<div class="bg-white rounded-lg p-3 border border-gray-200"><div class="font-semibold text-su-700 mb-1">บทบาทความเชื่อในบริบทเกษตร</div><p class="text-gray-700 leading-relaxed">' + d.belief + '</p></div>' +
+            '<div class="bg-white rounded-lg p-3 border border-gray-200"><div class="font-semibold text-su-700 mb-1">แนวทางสื่อสารที่เหมาะสม</div><p class="text-gray-700 leading-relaxed">' + d.strategy + '</p></div>' +
+          '</div>';
+      }
+
+      document.querySelectorAll('.gen-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const genKey = btn.getAttribute('data-gen');
+          document.querySelectorAll('.gen-btn').forEach(function (b) {
+            b.classList.remove('active');
+            b.classList.add('bg-white', 'text-gray-700');
+          });
+          btn.classList.add('active');
+          btn.classList.remove('bg-white', 'text-gray-700');
+          if (state.gensExplored.indexOf(genKey) === -1) {
+            state.gensExplored.push(genKey);
+            saveState();
+            updateProgressUI();
+          }
+          renderGen(genKey);
+        });
+      });
+
+      document.getElementById('btnMarkLessonDone').addEventListener('click', function () {
+        state.steps.lesson = true;
+        saveState();
+        updateProgressUI();
+        showToast('บันทึกการอ่านบทเรียนแล้วค่ะ');
+        switchTab('case');
+      });
+
+      // Case Accordion
+      document.querySelectorAll('.case-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const targetId = btn.getAttribute('data-target');
+          const target = document.getElementById(targetId);
+          const isHidden = target.classList.contains('hidden');
+          target.classList.toggle('hidden', !isHidden);
+          btn.querySelector('span:last-child').textContent = isHidden ? '−' : '+';
+          if (isHidden && state.casesOpened.indexOf(targetId) === -1) {
+            state.casesOpened.push(targetId);
+            saveState();
+            updateProgressUI();
+          }
+        });
+      });
+
+      document.getElementById('btnMarkCaseDone').addEventListener('click', function () {
+        state.steps.caseStudy = true;
+        saveState();
+        updateProgressUI();
+        showToast('บันทึกการศึกษากรณีศึกษาแล้วค่ะ');
+        switchTab('quiz');
+      });
+
+      // Quiz
+      function renderQuiz() {
+        const container = document.getElementById('quizContainer');
+        container.innerHTML = '';
+        QUIZ_ITEMS.forEach(function (item, idx) {
+          const wrap = document.createElement('div');
+          wrap.className = 'border border-gray-200 rounded-xl p-4 space-y-2.5';
+          const title = document.createElement('p');
+          title.className = 'font-semibold text-gray-900 text-sm sm:text-base';
+          title.textContent = item.q;
+          wrap.appendChild(title);
+
+          const optsWrap = document.createElement('div');
+          optsWrap.className = 'space-y-2';
+          item.options.forEach(function (optText, optIdx) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'quiz-opt w-full text-left px-3.5 py-2.5 rounded-lg border border-gray-200 text-sm transition hover:bg-gray-50';
+            btn.textContent = optText;
+
+            const chosen = state.quizSelections[idx];
+            if (chosen === optIdx) {
+              btn.classList.add('selected');
+            }
+            if (state.quizChecked) {
+              if (optIdx === item.answer) {
+                btn.classList.add('correct');
+              } else if (chosen === optIdx && chosen !== item.answer) {
+                btn.classList.add('wrong');
+              }
+            }
+
+            btn.addEventListener('click', function () {
+              if (state.quizChecked) return;
+              state.quizSelections[idx] = optIdx;
+              saveState();
+              renderQuiz();
+            });
+            optsWrap.appendChild(btn);
+          });
+          wrap.appendChild(optsWrap);
+
+          if (state.quizChecked) {
+            const exp = document.createElement('div');
+            const isCorrect = state.quizSelections[idx] === item.answer;
+            exp.className = 'text-xs sm:text-sm p-3 rounded-lg ' + (isCorrect ? 'bg-green-50 text-green-900 border border-green-200' : 'bg-amber-50 text-amber-900 border border-amber-200');
+            exp.textContent = (isCorrect ? 'ถูกต้อง: ' : 'คำอธิบาย: ') + item.explain;
+            wrap.appendChild(exp);
+          }
+
+          container.appendChild(wrap);
+        });
+
+        const badge = document.getElementById('quizScoreBadge');
+        const goBtn = document.getElementById('btnGoCheckin');
+        if (state.quizChecked) {
+          badge.textContent = 'ผลเช็กความเข้าใจ: ' + computeQuizScore() + ' / ' + QUIZ_ITEMS.length;
+          badge.classList.remove('hidden');
+          goBtn.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+          goBtn.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('btnCheckQuiz').addEventListener('click', function () {
+        if (Object.keys(state.quizSelections).length < QUIZ_ITEMS.length) {
+          showToast('กรุณาเลือกคำตอบให้ครบทั้ง 4 ข้อก่อนตรวจคำตอบค่ะ');
+          return;
+        }
+        state.quizChecked = true;
+        state.steps.quiz = true;
+        saveState();
+        updateProgressUI();
+        renderQuiz();
+        showToast('ตรวจคำตอบเรียบร้อยแล้วค่ะ');
+      });
+
+      document.getElementById('btnResetQuiz').addEventListener('click', function () {
+        state.quizSelections = {};
+        state.quizChecked = false;
+        saveState();
+        updateProgressUI();
+        renderQuiz();
+      });
+
+      document.getElementById('btnGoCheckin').addEventListener('click', function () {
+        switchTab('checkin');
+      });
+
+      // Form sync
+      const FORM_IDS = ['stdId', 'stdName', 'keyTakeaway', 'holidayNote', 'readConfirmCheck'];
+
+      function hydrateForm() {
+        FORM_IDS.forEach(function (id) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (el.type === 'checkbox') {
+            el.checked = Boolean(state.form[id]);
+          } else {
+            el.value = state.form[id] || '';
+          }
+        });
+      }
+
+      FORM_IDS.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const evt = (el.type === 'checkbox') ? 'change' : 'input';
+        el.addEventListener(evt, function () {
+          state.form[id] = el.type === 'checkbox' ? el.checked : el.value;
+          saveState();
+          document.getElementById('autoSaveStatus').textContent = 'บันทึกล่าสุด ' + new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+        });
+      });
+
+      function buildSummaryText() {
+        const f = state.form;
+        return [
+          'บันทึกยืนยันการเข้าศึกษาด้วยตนเอง สัปดาห์ที่ 5 (ไม่คิดคะแนน)',
+          'รายวิชา 713 325-167 การสื่อสารในบริบทความเชื่อและโหราศาสตร์',
+          '--------------------------------------------------',
+          'รหัสนักศึกษา: ' + (f.stdId || '-'),
+          'ชื่อ-นามสกุล: ' + (f.stdName || '-'),
+          'สถานะการอ่านบทเรียน: ' + (state.steps.lesson ? 'อ่านแล้ว' : 'ยังไม่ยืนยัน') + ' (สำรวจ ' + state.gensExplored.length + '/4 ช่วงวัย)',
+          'สถานะกรณีศึกษา: ' + (state.steps.caseStudy ? 'อ่านแล้ว' : 'ยังไม่ยืนยัน') + ' (เปิดดู ' + state.casesOpened.length + '/3 ข้อ)',
+          'แบบทดสอบเช็กความเข้าใจ: ' + (state.quizChecked ? computeQuizScore() + '/4' : 'ยังไม่ทำ'),
+          'เวลาที่ใช้ศึกษา: ' + formatMinutes(state.readingSeconds),
+          '',
+          'สรุปประเด็นสำคัญที่ได้เรียนรู้:',
+          (f.keyTakeaway || '-'),
+          '',
+          'ข้อสังเกตช่วงวันหยุดปีใหม่ (ไม่บังคับ):',
+          (f.holidayNote || '-')
+        ].join('\n');
+      }
+
+      document.getElementById('btnCopyWork').addEventListener('click', function () {
+        const text = buildSummaryText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('คัดลอกบันทึกการอ่านลงคลิปบอร์ดแล้วค่ะ');
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('คัดลอกบันทึกการอ่านลงคลิปบอร์ดแล้วค่ะ');
+        } catch (e) {
+          showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณากดดาวน์โหลดไฟล์ .txt ค่ะ');
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById('btnDownloadTxt').addEventListener('click', function () {
+        if (!(state.form.stdId || '').trim() || !(state.form.stdName || '').trim()) {
+          showToast('กรุณากรอกรหัสนักศึกษาและชื่อ-นามสกุลก่อนดาวน์โหลดค่ะ');
+          return;
+        }
+        const blob = new Blob([buildSummaryText()], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = '713325_W5_ReadLog_' + (state.form.stdId || 'student').trim() + '.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('ดาวน์โหลดไฟล์บันทึกการอ่านเรียบร้อยแล้วค่ะ');
+      });
+
+      document.getElementById('btnPrintWork').addEventListener('click', function () {
+        window.print();
+      });
+
+      function showSubmitStatus(type, title, detail) {
+        const box = document.getElementById('submitStatusBox');
+        box.classList.remove('hidden', 'bg-green-50', 'border-green-200', 'text-green-900', 'bg-amber-50', 'border-amber-200', 'text-amber-900', 'bg-red-50', 'border-red-200', 'text-red-900');
+        if (type === 'success') {
+          box.classList.add('bg-green-50', 'border-green-200', 'text-green-900');
+        } else if (type === 'warning') {
+          box.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
+        } else {
+          box.classList.add('bg-red-50', 'border-red-200', 'text-red-900');
+        }
+        box.innerHTML = '<div class="font-bold">' + title + '</div><div>' + detail + '</div>';
+      }
+
+      document.getElementById('btnSubmitSheet').addEventListener('click', async function () {
+        const f = state.form;
+        if (!(f.stdId || '').trim() || !(f.stdName || '').trim()) {
+          showSubmitStatus('warning', 'กรุณากรอกรหัสนักศึกษาและชื่อ-นามสกุล', 'ระบุข้อมูลนักศึกษาให้ครบก่อนบันทึกการเข้าอ่านค่ะ');
+          showToast('กรุณากรอกรหัสนักศึกษาและชื่อ-นามสกุลค่ะ');
+          return;
+        }
+        if (!(f.keyTakeaway || '').trim()) {
+          showSubmitStatus('warning', 'กรุณาสรุปประเด็นสำคัญที่ได้เรียนรู้', 'เขียนสรุปสั้นๆ อย่างน้อย 1–2 ประโยคเพื่อยืนยันการอ่านค่ะ');
+          showToast('กรุณาสรุปประเด็นสำคัญที่ได้เรียนรู้ค่ะ');
+          document.getElementById('keyTakeaway').focus();
+          return;
+        }
+        if (!f.readConfirmCheck) {
+          showSubmitStatus('warning', 'กรุณากดยืนยันการเข้าศึกษาด้วยตนเอง', 'ทำเครื่องหมายถูกในช่องยืนยันด้านบนก่อนกดบันทึกค่ะ');
+          showToast('กรุณาติ๊กยืนยันการเข้าอ่านค่ะ');
+          return;
+        }
+        if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('https://script.google.com/macros/s/') !== 0) {
+          showSubmitStatus('warning', 'ยังไม่ได้ตั้งค่าลิงก์เชื่อมต่อ Google Apps Script', 'กรุณาให้อาจารย์วาง Web App URL ในตัวแปร APPS_SCRIPT_URL ก่อนเผยแพร่ หรือกดดาวน์โหลดไฟล์บันทึก (.txt) เก็บไว้แทนได้ค่ะ');
+          showToast('ยังไม่ได้ตั้งค่าลิงก์ Google Apps Script ค่ะ');
+          return;
+        }
+
+        const btn = document.getElementById('btnSubmitSheet');
+        const originalLabel = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'กำลังบันทึกการเข้าอ่าน...';
+
+        const payload = {
+          sheetName: 'Sync_W5_ReadLog',
+          studentId: (f.stdId || '').trim(),
+          studentName: (f.stdName || '').trim(),
+          lessonRead: state.steps.lesson ? 'อ่านแล้ว' : 'ยังไม่กดยืนยัน',
+          gensExploredCount: state.gensExplored.length + '/4',
+          caseRead: state.steps.caseStudy ? 'อ่านแล้ว' : 'ยังไม่กดยืนยัน',
+          casesOpenedCount: state.casesOpened.length + '/3',
+          quizStatus: state.quizChecked ? 'ทำแล้ว (' + computeQuizScore() + '/4)' : 'ยังไม่ทำ',
+          readingMinutes: Number((state.readingSeconds / 60).toFixed(1)),
+          keyTakeaway: (f.keyTakeaway || '').trim(),
+          holidayNote: (f.holidayNote || '').trim()
+        };
+
+        try {
+          await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+
+          const sentAt = new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+          state.steps.checkin = true;
+          saveState();
+          updateProgressUI();
+
+          showSubmitStatus(
+            'success',
+            'บันทึกการเข้าศึกษาสัปดาห์ที่ 5 เรียบร้อยแล้วค่ะ',
+            'รหัสนักศึกษา ' + payload.studentId + ' (' + payload.studentName + ') • บันทึกเมื่อ ' + sentAt + ' • สถานะจะปรากฏในแท็บ Sync_W5_ReadLog ของอาจารย์ค่ะ'
+          );
+          showToast('บันทึกการเข้าอ่านเรียบร้อยแล้วค่ะ');
+        } catch (err) {
+          showSubmitStatus(
+            'error',
+            'ไม่สามารถเชื่อมต่อระบบบันทึกได้ในขณะนี้',
+            'กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง หรือกดดาวน์โหลดไฟล์บันทึก (.txt) เก็บไว้เป็นหลักฐานค่ะ'
+          );
+          showToast('เกิดข้อผิดพลาดในการส่งข้อมูลค่ะ');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = originalLabel;
+        }
+      });
+
+      // Clear modal
+      document.getElementById('btnClearForm').addEventListener('click', function () {
+        document.getElementById('clearModal').classList.remove('hidden');
+      });
+      document.getElementById('btnCancelClear').addEventListener('click', function () {
+        document.getElementById('clearModal').classList.add('hidden');
+      });
+      document.getElementById('btnConfirmClear').addEventListener('click', function () {
+        state.form = {};
+        state.steps.checkin = false;
+        saveState();
+        hydrateForm();
+        updateProgressUI();
+        document.getElementById('clearModal').classList.add('hidden');
+        showToast('ล้างข้อมูลฟอร์มเรียบร้อยแล้วค่ะ');
+      });
+
+      // Init
+      loadState();
+      renderGen('boomer');
+      renderQuiz();
+      hydrateForm();
+      updateProgressUI();
+    })();
+  </script>
+</body>
+</html>

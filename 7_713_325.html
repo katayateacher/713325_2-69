@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สัปดาห์ที่ 7: คลินิกจำลองการสื่อสารกับเกษตรกร | 713 325 การสื่อสารในบริบทความเชื่อและโหราศาสตร์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            su: {
+              50: '#f3f8f5',
+              100: '#e2efe7',
+              200: '#c5dfd0',
+              600: '#216e45',
+              700: '#1b5e3a',
+              800: '#14492c',
+              900: '#0e3621'
+            }
+          },
+          fontFamily: {
+            sans: ['Sarabun', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { font-size: 16px; scroll-behavior: smooth; }
+    html.font-large { font-size: 18px; }
+    body {
+      font-family: 'Sarabun', 'Inter', sans-serif;
+      background-color: #f6f9f7;
+      color: #1f2937;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .choice-btn.active {
+      background-color: #1b5e3a;
+      color: #ffffff;
+      border-color: #1b5e3a;
+    }
+    .quiz-opt.selected { border-color: #1b5e3a; background-color: #f3f8f5; }
+    .quiz-opt.correct { border-color: #15803d; background-color: #dcfce7; }
+    .quiz-opt.wrong { border-color: #dc2626; background-color: #fee2e2; }
+    @media print {
+      .no-print { display: none !important; }
+      .tab-panel { display: block !important; page-break-inside: avoid; }
+      body { background: #ffffff; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-30 no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-su-700 text-white font-bold flex items-center justify-center shrink-0 text-sm tracking-wide shadow-sm">SU</div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold text-gray-900 truncate">713 325 การสื่อสารในบริบทความเชื่อและโหราศาสตร์</h1>
+          <p class="text-xs text-gray-500 truncate">สาขาวิชาส่งเสริมการเกษตร คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1 bg-gray-100 p-1 rounded-full border border-gray-200 text-xs font-medium">
+        <span class="px-2 text-gray-500">อักษร</span>
+        <button id="btnFontNormal" type="button" class="px-3 py-1 rounded-full bg-su-700 text-white transition">ปกติ</button>
+        <button id="btnFontLarge" type="button" class="px-3 py-1 rounded-full text-gray-700 hover:bg-gray-200 transition">ใหญ่</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="bg-gradient-to-br from-su-800 via-su-700 to-su-600 text-white">
+    <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+      <div class="flex flex-wrap items-center gap-2 mb-3 text-xs font-medium">
+        <span class="px-2.5 py-1 rounded-full bg-white/15 border border-white/25">สัปดาห์ที่ 7 • ศุกร์ที่ 15 ม.ค. 2570</span>
+        <span class="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-100 border border-amber-300/30">CLO2 (PLO8)</span>
+        <span class="px-2.5 py-1 rounded-full bg-white/15 border border-white/25">5 ชม. (2-3)</span>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-400/20 text-emerald-100 border border-emerald-300/30">ปฏิบัติการที่ 3 • เต็ม 12 คะแนน (ดิบ 24)</span>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-bold leading-snug mb-2">
+        คลินิกจำลองการสื่อสารกับเกษตรกร (Communication Clinic): การส่งเสริมการยอมรับนวัตกรรมเกษตรในบริบทความเชื่อท้องถิ่น
+      </h2>
+      <p class="text-su-100 text-sm sm:text-base max-w-3xl leading-relaxed">
+        ผู้สอน: อาจารย์ กตญ มหาชนะวงศ์ สุวรรณแพทย์ และ ผศ.ดร.พิสิษฐ์ สุวรรณแพทย์ • การสอน: TA10 การใช้สถานการณ์จำลอง, TA20 ปัญหาเป็นฐาน • การเรียนรู้: LA10, LA20
+      </p>
+
+      <!-- Progress Bar -->
+      <div class="mt-5 bg-white/10 border border-white/20 rounded-xl p-3.5 max-w-2xl no-print">
+        <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+          <span class="font-medium text-white">ความก้าวหน้าการเรียนรู้และส่งงาน (สัปดาห์ที่ 7)</span>
+          <span id="progressText" class="font-semibold text-amber-200">0% (0/4 ขั้นตอน)</span>
+        </div>
+        <div class="w-full h-2.5 bg-black/20 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-amber-300 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-su-100">
+          <span id="stepBadge1">○ 1. ศึกษา 5 ปัจจัย Rogers</span>
+          <span id="stepBadge2">○ 2. วินิจฉัยสถานีคลินิก</span>
+          <span id="stepBadge3">○ 3. เช็กความเข้าใจ 4 ข้อ</span>
+          <span id="stepBadge4">○ 4. ส่งแผนคลินิกปฏิบัติการที่ 3</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navigation Tabs -->
+  <nav class="bg-white border-b border-gray-200 sticky top-[64px] z-20 no-print">
+    <div class="max-w-5xl mx-auto px-4 flex overflow-x-auto gap-1 py-2" role="tablist">
+      <button type="button" data-tab="lesson" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap bg-su-700 text-white transition">
+        1. ทฤษฎี Rogers 5 ปัจจัย
+      </button>
+      <button type="button" data-tab="clinic" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap text-gray-600 hover:bg-gray-100 transition">
+        2. สถานีคลินิกจำลอง (TA10/TA20)
+      </button>
+      <button type="button" data-tab="quiz" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap text-gray-600 hover:bg-gray-100 transition">
+        3. เช็กความเข้าใจ (4 ข้อ)
+      </button>
+      <button type="button" data-tab="submit" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap text-gray-600 hover:bg-gray-100 transition">
+        4. ส่งปฏิบัติการที่ 3 (12 คะแนน)
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto w-full px-4 py-6 flex-1 space-y-6">
+
+    <!-- TAB 1: ROGERS 5 FACTORS -->
+    <section id="tab-lesson" class="tab-panel active space-y-6">
+      <div class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-lg font-bold text-su-800">7.1 ทฤษฎีการแพร่กระจายนวัตกรรมกับบริบทความเชื่อท้องถิ่น (E. M. Rogers, 2003)</h3>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-su-50 text-su-700 border border-su-200 font-medium">Diffusion of Innovations</span>
+        </div>
+        <p class="text-sm sm:text-base text-gray-700 leading-relaxed">
+          ในการส่งเสริมให้เกษตรกรยอมรับนวัตกรรมเกษตร เช่น ชีวภัณฑ์กำจัดศัตรูพืช ระบบน้ำหยด หรือการตรวจวิเคราะห์ดินก่อนใส่ปุ๋ย Everett M. Rogers (2003) อธิบายคุณลักษณะของนวัตกรรม 5 ประการที่มีผลโดยตรงต่ออัตราการยอมรับ คลิกสำรวจแต่ละปัจจัยด้านล่างเพื่อดูแนวทางประยุกต์ในบริบทความเชื่อท้องถิ่น
+        </p>
+
+        <div class="flex flex-wrap gap-2" id="rogersBtns">
+          <button type="button" data-factor="0" class="choice-btn active px-3.5 py-2 rounded-xl border border-gray-300 text-sm font-semibold transition">1. Relative Advantage</button>
+          <button type="button" data-factor="1" class="choice-btn px-3.5 py-2 rounded-xl border border-gray-300 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition">2. Compatibility</button>
+          <button type="button" data-factor="2" class="choice-btn px-3.5 py-2 rounded-xl border border-gray-300 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition">3. Complexity</button>
+          <button type="button" data-factor="3" class="choice-btn px-3.5 py-2 rounded-xl border border-gray-300 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition">4. Trialability</button>
+          <button type="button" data-factor="4" class="choice-btn px-3.5 py-2 rounded-xl border border-gray-300 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition">5. Observability</button>
+        </div>
+
+        <div id="rogersDetail" class="p-4 sm:p-5 rounded-xl bg-su-50 border border-su-200 space-y-2.5"></div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" id="btnNextToClinic" class="px-5 py-2.5 rounded-xl bg-su-700 hover:bg-su-800 text-white font-semibold text-sm shadow-sm transition">
+          ไปขั้นตอนที่ 2: สถานีคลินิกจำลอง →
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 2: CLINIC STATIONS -->
+    <section id="tab-clinic" class="tab-panel space-y-6">
+      <div class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-lg font-bold text-su-800">7.2 โครงสร้างคลินิกจำลองการสื่อสารกับเกษตรกร (TA10 / TA20)</h3>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-medium">กลุ่มละ 3–4 คน • เตรียมแผน 45 นาที / คลินิกจริง 12–15 นาที</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="stationBtns">
+          <button type="button" data-station="1" class="choice-btn active text-left p-4 rounded-xl border border-gray-300 transition">
+            <div class="text-xs font-bold opacity-80 mb-1">สถานีที่ 1 • Compatibility</div>
+            <div class="font-bold text-sm">ตรวจวิเคราะห์ดิน vs. กลัว "ดินเสียขวัญ"</div>
+          </button>
+          <button type="button" data-station="2" class="choice-btn text-left p-4 rounded-xl border border-gray-300 text-gray-800 hover:bg-gray-50 transition">
+            <div class="text-xs font-bold opacity-80 mb-1">สถานีที่ 2 • Trialability</div>
+            <div class="font-bold text-sm">ระบบน้ำหยด/เซ็นเซอร์ vs. ดวงไม่เหมาะลงทุน</div>
+          </button>
+          <button type="button" data-station="3" class="choice-btn text-left p-4 rounded-xl border border-gray-300 text-gray-800 hover:bg-gray-50 transition">
+            <div class="text-xs font-bold opacity-80 mb-1">สถานีที่ 3 • Opinion Leaders</div>
+            <div class="font-bold text-sm">พืชหมุนเวียน vs. ข่าวลือขัดธรรมเนียมหมู่บ้าน</div>
+          </button>
+        </div>
+
+        <div id="stationDetail" class="p-4 sm:p-5 rounded-xl bg-su-50 border border-su-200 space-y-3"></div>
+      </div>
+
+      <!-- Clinic Timer -->
+      <div class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h4 class="font-bold text-su-800">ตัวจับเวลาประจำสถานีคลินิกจำลอง</h4>
+          <p id="clinicTimerStatus" class="text-xs text-gray-600 mt-0.5">เลือกโหมดเตรียมแผน (45 นาที) หรือเข้าคลินิกจำลองสื่อสารจริง (15 นาที)</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <div id="clinicTimerDisplay" class="text-3xl font-bold font-mono text-su-800 bg-gray-50 border border-gray-200 px-4 py-2 rounded-xl">15:00</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btnPrep45" class="px-3 py-2 rounded-lg border border-gray-300 text-xs font-semibold hover:bg-gray-50">เตรียมแผน 45 นาที</button>
+            <button type="button" id="btnClinic15" class="px-3 py-2 rounded-lg border border-su-600 bg-su-50 text-su-800 text-xs font-semibold">คลินิกจริง 15 นาที</button>
+            <button type="button" id="btnClinicStart" class="px-3.5 py-2 rounded-lg bg-su-700 hover:bg-su-800 text-white text-xs font-semibold">เริ่ม</button>
+            <button type="button" id="btnClinicPause" class="px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold">พัก</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" id="btnNextToQuiz" class="px-5 py-2.5 rounded-xl bg-su-700 hover:bg-su-800 text-white font-semibold text-sm shadow-sm transition">
+          ไปขั้นตอนที่ 3: เช็กความเข้าใจ 4 ข้อ →
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 3: QUIZ -->
+    <section id="tab-quiz" class="tab-panel space-y-5">
+      <div class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-lg font-bold text-su-800">7.3 แบบทดสอบเช็กความเข้าใจ สัปดาห์ที่ 7 (4 ข้อ)</h3>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-su-50 text-su-700 border border-su-200 font-medium">บันทึกคะแนนเช็กความเข้าใจประกอบแผนคลินิก</span>
+        </div>
+        <div id="quizContainer" class="space-y-5"></div>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button type="button" id="btnCheckQuiz" class="px-5 py-2.5 rounded-xl bg-su-700 hover:bg-su-800 text-white font-semibold text-sm shadow-sm transition">ตรวจคำตอบ</button>
+          <button type="button" id="btnResetQuiz" class="px-4 py-2.5 rounded-xl border border-gray-300 text-gray-700 hover:bg-gray-100 font-semibold text-sm transition">ทำใหม่</button>
+          <span id="quizScoreBadge" class="text-sm font-bold text-su-800"></span>
+        </div>
+      </div>
+      <div class="flex justify-end">
+        <button type="button" id="btnNextToSubmit" class="px-5 py-2.5 rounded-xl bg-su-700 hover:bg-su-800 text-white font-semibold text-sm shadow-sm transition">
+          ไปขั้นตอนที่ 4: ส่งแผนคลินิกปฏิบัติการที่ 3 →
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 4: SUBMIT -->
+    <section id="tab-submit" class="tab-panel space-y-6">
+      <div class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-lg font-bold text-su-800">7.4 เกณฑ์การประเมินปฏิบัติการที่ 3 (CLO2 — เต็ม 12 คะแนน)</h3>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">คะแนนดิบ 24 ÷ 2 = 12 คะแนน (เกณฑ์ผ่าน ≥ 8.4)</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="bg-su-700 text-white text-left">
+                <th class="p-2.5 rounded-tl-lg">เกณฑ์ประเมิน</th>
+                <th class="p-2.5 text-center w-24">คะแนนเต็ม</th>
+                <th class="p-2.5 rounded-tr-lg">แนวทางระดับดีมาก (เต็ม)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 border border-gray-200">
+              <tr><td class="p-2.5 font-medium">1. การวินิจฉัยปัญหาและวิเคราะห์ผู้รับสาร</td><td class="p-2.5 text-center font-bold">6</td><td class="p-2.5 text-gray-600">ระบุรากปัญหาความเชื่อและบริบทเศรษฐกิจของเกษตรกรได้แม่นยำ</td></tr>
+              <tr class="bg-gray-50"><td class="p-2.5 font-medium">2. การประยุกต์ใช้ทฤษฎีการแพร่กระจายนวัตกรรมของ Rogers</td><td class="p-2.5 text-center font-bold">6</td><td class="p-2.5 text-gray-600">ออกแบบกลยุทธ์สอดคล้องทั้ง 5 ปัจจัย โดยเฉพาะ Compatibility และ Trialability</td></tr>
+              <tr><td class="p-2.5 font-medium">3. ทักษะการสื่อสารจริงในคลินิกจำลองและการแก้ปัญหาเฉพาะหน้า</td><td class="p-2.5 text-center font-bold">6</td><td class="p-2.5 text-gray-600">ฟังอย่างเข้าอกเข้าใจ สื่อสารน่าเชื่อถือ ปรับตัวรับคำโต้แย้งได้อย่างมืออาชีพ</td></tr>
+              <tr class="bg-gray-50"><td class="p-2.5 font-medium">4. ความสมบูรณ์ของแผนและบทบาทการทำงานเป็นทีม</td><td class="p-2.5 text-center font-bold">6</td><td class="p-2.5 text-gray-600">เอกสารแผนครบ 4 ส่วน มีสื่อช่วยอธิบายชัดเจน และสมาชิกมีส่วนร่วมสมดุล</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <form id="w7Form" class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm space-y-5" novalidate>
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-lg font-bold text-su-800">ส่งแผนผังวินิจฉัยและกลยุทธ์คลินิกจำลอง (Communication Clinic Brief)</h3>
+          <span class="text-xs text-gray-500">ระบบบันทึกแบบร่างอัตโนมัติในเครื่อง</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="studentId" class="block text-sm font-semibold text-gray-800 mb-1">รหัสนักศึกษา <span class="text-red-600">*</span></label>
+            <input id="studentId" type="text" placeholder="เช่น 670110001" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-su-600" />
+          </div>
+          <div>
+            <label for="studentName" class="block text-sm font-semibold text-gray-800 mb-1">ชื่อ-นามสกุล <span class="text-red-600">*</span></label>
+            <input id="studentName" type="text" placeholder="เช่น นายสมชาย เกษตรดี" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-su-600" />
+          </div>
+          <div>
+            <label for="clinicStationGroup" class="block text-sm font-semibold text-gray-800 mb-1">กลุ่ม / สถานีคลินิกจำลอง <span class="text-red-600">*</span></label>
+            <select id="clinicStationGroup" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-su-600">
+              <option value="">-- เลือกสถานี --</option>
+              <option value="สถานีที่ 1 (Compatibility): ตรวจวิเคราะห์ดิน vs. ดินเสียขวัญ">สถานีที่ 1 (Compatibility): ตรวจวิเคราะห์ดิน</option>
+              <option value="สถานีที่ 2 (Trialability): ระบบน้ำหยด/เซ็นเซอร์ vs. ดวงไม่เหมาะลงทุน">สถานีที่ 2 (Trialability): ระบบน้ำหยด/เซ็นเซอร์</option>
+              <option value="สถานีที่ 3 (Opinion Leaders): พืชหมุนเวียน vs. ข่าวลือชุมชน">สถานีที่ 3 (Opinion Leaders): พืชหมุนเวียน</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="audienceRootCause" class="block text-sm font-semibold text-gray-800 mb-1">1. การวิเคราะห์ผู้รับสารและรากปัญหาความเชื่อ <span class="text-red-600">*</span></label>
+          <textarea id="audienceRootCause" rows="3" placeholder="ระบุลักษณะผู้รับสาร แรงจูงใจ ความกังวลทั้งด้านความเชื่อและเศรษฐกิจ..." class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-su-600"></textarea>
+        </div>
+
+        <div>
+          <label for="rogersFiveFactors" class="block text-sm font-semibold text-gray-800 mb-1">2. กลยุทธ์ตามปัจจัยการยอมรับนวัตกรรม 5 ประการของ Rogers (2003) <span class="text-red-600">*</span></label>
+          <textarea id="rogersFiveFactors" rows="4" placeholder="อธิบายแนวทางสื่อสารให้ครบ 5 ปัจจัย: Relative Advantage, Compatibility, Complexity, Trialability และ Observability..." class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-su-600"></textarea>
+        </div>
+
+        <div>
+          <label for="clinicScriptAndMedia" class="block text-sm font-semibold text-gray-800 mb-1">3. บทสนทนาหลักและสื่อประกอบที่ใช้ในคลินิกจำลอง <span class="text-red-600">*</span></label>
+          <textarea id="clinicScriptAndMedia" rows="3" placeholder="สรุปประเด็นเปิดบทสนทนา การตอบข้อโต้แย้ง และสื่อประกอบที่ใช้ (เช่น แผนภาพ ตัวอย่างดิน แปลงสาธิต)..." class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-su-600"></textarea>
+        </div>
+
+        <div>
+          <label for="followUpPlan" class="block text-sm font-semibold text-gray-800 mb-1">4. แผนติดตามผลหลังการสื่อสาร <span class="text-red-600">*</span></label>
+          <textarea id="followUpPlan" rows="3" placeholder="กำหนดขั้นตอนติดตามผลแปลงทดลอง การนัดหมายเยี่ยมแปลง และการประเมินการยอมรับนวัตกรรม..." class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-su-600"></textarea>
+        </div>
+
+        <div id="submitStatusBox" class="hidden rounded-xl p-4 text-sm border"></div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button type="submit" id="btnSubmitSheet" class="px-6 py-2.5 rounded-xl bg-su-700 hover:bg-su-800 text-white font-semibold text-sm shadow-sm transition">
+            ส่งแผนคลินิกปฏิบัติการที่ 3 เข้า Gradebook
+          </button>
+          <button type="button" id="btnDownloadTxt" class="px-4 py-2.5 rounded-xl border border-su-700 text-su-800 hover:bg-su-50 font-semibold text-sm transition">
+            ดาวน์โหลดสำเนา (.txt)
+          </button>
+        </div>
+      </form>
+
+      <div class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm text-xs sm:text-sm text-gray-600 space-y-1.5">
+        <h4 class="font-bold text-gray-800">เอกสารอ้างอิงประจำสัปดาห์ที่ 7 (APA 7th Edition)</h4>
+        <p>Rogers, E. M. (2003). <em>Diffusion of innovations</em> (5th ed.). Free Press.</p>
+        <p>Rogers, C. R. (1957). The necessary and sufficient conditions of therapeutic personality change. <em>Journal of Consulting Psychology</em>, 21(2), 95–103.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-gray-200 py-4 text-center text-xs text-gray-500 mt-8">
+    713 325-167 การสื่อสารในบริบทความเชื่อและโหราศาสตร์ • สาขาวิชาส่งเสริมการเกษตร มหาวิทยาลัยศิลปากร วิทยาเขตสารสนเทศเพชรบุรี
+  </footer>
+
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden max-w-sm rounded-xl bg-gray-900 text-white px-4 py-3 text-sm shadow-lg"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'su_713325_w7_ws_v1';
+      const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx2mCrsM7xOvng_j2LOXdznRrRvVgJzPaA0XxYfxD5R9Y5_MwGrdunUzEmi1upBmGVytA/exec';
+
+      const ROGERS_FACTORS = [
+        {
+          title: '1. ความได้เปรียบเชิงเปรียบเทียบ (Relative Advantage)',
+          meaning: 'ระดับที่เกษตรกรรับรู้ว่านวัตกรรมใหม่ดีกว่าวิธีเดิม ทั้งด้านรายได้ การลดต้นทุน ประหยัดแรงงาน หรือความอุ่นใจ',
+          example: 'ตัวอย่างในบริบทความเชื่อ: แสดงตัวเลขต้นทุนค่าปุ๋ยที่ลดลงจริงจากการตรวจวิเคราะห์ดิน ควบคู่กับการรักษาสุขภาพดินระยะยาวของครอบครัว'
+        },
+        {
+          title: '2. ความสอดคล้อง (Compatibility)',
+          meaning: 'ระดับที่นวัตกรรมสอดคล้องกับค่านิยม ประสบการณ์เดิม และความเชื่อท้องถิ่นของชุมชน ซึ่งเป็นปัจจัยคอขวดที่พบบ่อยที่สุด',
+          example: 'ตัวอย่างในบริบทความเชื่อ: นัดเก็บตัวอย่างดินในวันที่เกษตรกรสะดวกและสบายใจ หรือเชื่อมโยงการดูแลดินเข้ากับแนวคิดการบำรุงรักษาแม่ธรณี'
+        },
+        {
+          title: '3. ความไม่ซับซ้อน (Complexity)',
+          meaning: 'ระดับความยากง่ายในการทำความเข้าใจและนำไปปฏิบัติจริงในแปลงเกษตร หากขั้นตอนยุ่งยากเกินไปจะเกิดการปฏิเสธ',
+          example: 'ตัวอย่างในบริบทความเชื่อ: แปลงคู่มือระบบน้ำหยดหรือค่าวิเคราะห์ดินเป็นภาพสีและขั้นตอนสั้นๆ 3 ขั้น ไม่ใช้ศัพท์เทคนิคที่เข้าใจยาก'
+        },
+        {
+          title: '4. ความสามารถในการทดลองได้ (Trialability)',
+          meaning: 'การเปิดโอกาสให้ทดลองทำในพื้นที่ขนาดเล็กก่อนตัดสินใจลงทุนเต็มแปลง เพื่อลดความเสี่ยงทางเศรษฐกิจและความกังวลทางใจ',
+          example: 'ตัวอย่างในบริบทความเชื่อ: ชวนทดลองใช้สารชีวภัณฑ์หรือระบบน้ำหยดเพียง 1 งานหรือ 1 แปลงย่อยเปรียบเทียบกับแปลงเดิมก่อนขยายผล'
+        },
+        {
+          title: '5. ความสามารถในการสังเกตเห็นผลได้ (Observability)',
+          meaning: 'การที่เกษตรกรมองเห็นผลลัพธ์จริงได้อย่างชัดเจนจากแปลงสาธิตหรือแปลงของผู้นำทางความคิด (Opinion Leaders) ในชุมชน',
+          example: 'ตัวอย่างในบริบทความเชื่อ: ชวนผู้นำชุมชนที่ชาวบ้านเคารพร่วมจัดทำแปลงสาธิตพืชหมุนเวียนแล้วเปิดให้เพื่อนบ้านมาดูผลผลิตจริงด้วยตาตนเอง'
+        }
+      ];
+
+      const STATIONS = {
+        '1': {
+          title: 'สถานีที่ 1 (ความสอดคล้อง — Compatibility)',
+          problem: 'เกษตรกรไม่กล้าตรวจวิเคราะห์ดินและปรับสูตรปุ๋ยตามค่าวิเคราะห์ เพราะเชื่อสูตรปุ๋ยที่สืบทอดกันมาและกังวลว่าการขุดเก็บตัวอย่างดินในแปลงช่วงเดือนต้องห้ามจะทำให้ "ดินเสียขวัญ"',
+          focus: 'ออกแบบการสื่อสารที่เคารพความเชื่อเรื่องขวัญดิน เช่น การอธิบายการเก็บตัวอย่างดินอย่างสุภาพ เลือกวันเวลาที่เกษตรกรสบายใจ และชี้ให้เห็นว่าเป็นการช่วยบำรุงดินให้สมบูรณ์ขึ้น'
+        },
+        '2': {
+          title: 'สถานีที่ 2 (ความสามารถในการทดลอง — Trialability)',
+          problem: 'เกษตรกรลังเลที่จะใช้ระบบน้ำหยดและเซ็นเซอร์ความชื้นในสวนพืชผัก เพราะกลัวเทคโนโลยีซับซ้อนและเชื่อว่าปีนี้ดวงไม่เหมาะกับการลงทุนเครื่องมือใหม่',
+          focus: 'ลดความซับซ้อน (Complexity) และเสนอการทดลองในพื้นที่ขนาดเล็ก (Trialability) ด้วยอุปกรณ์ยืมทดลองหรือชุดสาธิตต้นทุนต่ำก่อนตัดสินใจลงทุนเต็มระบบ'
+        },
+        '3': {
+          title: 'สถานีที่ 3 (ผู้นำทางความคิด — Opinion Leaders & Observability)',
+          problem: 'ชุมชนเกิดข่าวลือว่าการปลูกพืชหมุนเวียนตัดวงจรโรคจะขัดกับธรรมเนียมการปลูกพืชหลักดั้งเดิมของหมู่บ้าน',
+          focus: 'ประสานงานกับผู้นำทางความคิด (Opinion Leaders) ร่วมจัดทำแปลงสาธิตให้เห็นผลลัพธ์จริง (Observability) และสื่อสารว่าการปลูกพืชหมุนเวียนช่วยฟื้นฟูให้พืชหลักดั้งเดิมแข็งแรงขึ้น'
+        }
+      };
+
+      const QUIZ_QUESTIONS = [
+        {
+          q: '1. ตามทฤษฎีการแพร่กระจายนวัตกรรมของ E. M. Rogers (2003) ปัจจัยใดที่เกี่ยวข้องโดยตรงมากที่สุดกับความสอดคล้องระหว่างเทคโนโลยีเกษตรกับความเชื่อและค่านิยมของชุมชน',
+          opts: [
+            'ก. ความซับซ้อน (Complexity)',
+            'ข. ความสอดคล้อง (Compatibility)',
+            'ค. ความได้เปรียบเชิงเปรียบเทียบ (Relative Advantage)',
+            'ง. ความสามารถในการสังเกตเห็นผล (Observability)'
+          ],
+          ans: 1,
+          exp: 'Compatibility คือระดับความสอดคล้องของนวัตกรรมกับค่านิยม ความเชื่อ และประสบการณ์เดิมของชุมชน'
+        },
+        {
+          q: '2. การชวนเกษตรกรทดลองใช้สารชีวภัณฑ์ในพื้นที่เพียง 1 งานก่อนขยายผลเต็มแปลง เป็นการประยุกต์ใช้คุณลักษณะใดของนวัตกรรมเพื่อลดความกังวลด้านความเชื่อและความเสี่ยง',
+          opts: [
+            'ก. ความสามารถในการทดลองได้ (Trialability)',
+            'ข. ความซับซ้อน (Complexity)',
+            'ค. ความน่าเชื่อถือตามตำแหน่ง (Authority)',
+            'ง. การสื่อสารแบบทางเดียว (One-way Communication)'
+          ],
+          ans: 0,
+          exp: 'Trialability ช่วยให้เกษตรกรทดสอบนวัตกรรมในวงจำกัดเพื่อลดความเสี่ยงทางเศรษฐกิจและสร้างความมั่นใจทางใจ'
+        },
+        {
+          q: '3. ในคลินิกจำลองการสื่อสาร เหตุใดการดึงผู้นำทางความคิด (Opinion Leaders) ในชุมชนเข้ามามีส่วนร่วมในการจัดทำแปลงสาธิตจึงช่วยเพิ่มการยอมรับนวัตกรรมได้',
+          opts: [
+            'ก. เพราะผู้นำชุมชนมีอำนาจบังคับให้ลูกบ้านต้องทำตาม',
+            'ข. เพราะช่วยลดค่าใช้จ่ายด้านเอกสารประชาสัมพันธ์ทั้งหมด',
+            'ค. เพราะทำให้เกษตรกรสังเกตเห็นผลลัพธ์จริงจากบุคคลที่ชุมชนไว้วางใจ (Observability & Trustworthiness)',
+            'ง. เพราะผู้นำชุมชนเป็นผู้เชี่ยวชาญด้านเทคโนโลยีสูงสุดในทุกกรณี'
+          ],
+          ans: 2,
+          exp: 'การเห็นผลลัพธ์จริงจากผู้ที่ชุมชนไว้วางใจผสานทั้ง Observability และความน่าเชื่อถือทางสังคม'
+        },
+        {
+          q: '4. ขั้นตอนแรกของการแก้ปัญหาในคลินิกจำลองการสื่อสารตามแนวทางปัญหาเป็นฐาน (TA20) ควรเริ่มต้นจากข้อใด',
+          opts: [
+            'ก. แจกคู่มือเทคโนโลยีให้เกษตรกรนำไปอ่านเอง',
+            'ข. สรุปข้อผิดพลาดของความเชื่อท้องถิ่นแล้วให้เกษตรกรแก้ไข',
+            'ค. กำหนดวันบังคับใช้เทคโนโลยีในชุมชนทันที',
+            'ง. วิเคราะห์รากเหง้าของปัญหาการสื่อสาร แรงจูงใจ และความกังวลที่แท้จริงของเกษตรกรในกรณีศึกษานั้น'
+          ],
+          ans: 3,
+          exp: 'การเรียนรู้โดยใช้ปัญหาเป็นฐาน (PBL) เริ่มจากการวินิจฉัยรากเหง้าของปัญหาและบริบทผู้รับสารก่อนออกแบบกลยุทธ์'
+        }
+      ];
+
+      let state = {
+        activeTab: 'lesson',
+        steps: { lesson: true, clinic: false, quiz: false, submit: false },
+        quizAnswers: {},
+        quizChecked: false,
+        form: {
+          studentId: '',
+          studentName: '',
+          clinicStationGroup: '',
+          audienceRootCause: '',
+          rogersFiveFactors: '',
+          clinicScriptAndMedia: '',
+          followUpPlan: ''
+        }
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state = Object.assign({}, state, parsed);
+            state.steps = Object.assign({ lesson: true, clinic: false, quiz: false, submit: false }, parsed.steps || {});
+            state.form = Object.assign(state.form, parsed.form || {});
+          }
+        } catch (e) {}
+      }
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+      }
+
+      function updateProgress() {
+        const done = [state.steps.lesson, state.steps.clinic, state.steps.quiz, state.steps.submit].filter(Boolean).length;
+        const pct = Math.round((done / 4) * 100);
+        document.getElementById('progressText').textContent = pct + '% (' + done + '/4 ขั้นตอน)';
+        document.getElementById('progressBar').style.width = pct + '%';
+        document.getElementById('stepBadge1').textContent = (state.steps.lesson ? '✓ ' : '○ ') + '1. ศึกษา 5 ปัจจัย Rogers';
+        document.getElementById('stepBadge2').textContent = (state.steps.clinic ? '✓ ' : '○ ') + '2. วินิจฉัยสถานีคลินิก';
+        document.getElementById('stepBadge3').textContent = (state.steps.quiz ? '✓ ' : '○ ') + '3. เช็กความเข้าใจ 4 ข้อ';
+        document.getElementById('stepBadge4').textContent = (state.steps.submit ? '✓ ' : '○ ') + '4. ส่งแผนคลินิกปฏิบัติการที่ 3';
+      }
+
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        if (tabId === 'clinic') state.steps.clinic = true;
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        const panel = document.getElementById('tab-' + tabId);
+        if (panel) panel.classList.add('active');
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const active = btn.dataset.tab === tabId;
+          btn.className = 'tab-btn px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition ' +
+            (active ? 'bg-su-700 text-white' : 'text-gray-600 hover:bg-gray-100');
+        });
+        updateProgress();
+        saveState();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderRogers(idx) {
+        const f = ROGERS_FACTORS[idx];
+        document.querySelectorAll('#rogersBtns .choice-btn').forEach(b => {
+          const isAct = Number(b.dataset.factor) === idx;
+          b.classList.toggle('active', isAct);
+          if (!isAct) b.classList.add('text-gray-700');
+          else b.classList.remove('text-gray-700');
+        });
+        document.getElementById('rogersDetail').innerHTML = `
+          <h4 class="font-bold text-su-900 text-base">${f.title}</h4>
+          <p class="text-sm text-gray-800 leading-relaxed">${f.meaning}</p>
+          <p class="text-sm text-su-800 bg-white/80 rounded-lg p-3 border border-su-200 leading-relaxed">${f.example}</p>
+        `;
+      }
+
+      function renderStation(id) {
+        const st = STATIONS[id];
+        document.querySelectorAll('#stationBtns .choice-btn').forEach(b => {
+          const isAct = b.dataset.station === id;
+          b.classList.toggle('active', isAct);
+          if (!isAct) b.classList.add('text-gray-800');
+          else b.classList.remove('text-gray-800');
+        });
+        document.getElementById('stationDetail').innerHTML = `
+          <h4 class="font-bold text-su-900 text-base">${st.title}</h4>
+          <p class="text-sm text-gray-800 leading-relaxed"><strong>โจทย์ปัญหาในชุมชน:</strong> ${st.problem}</p>
+          <p class="text-sm text-su-800 bg-white/80 rounded-lg p-3 border border-su-200 leading-relaxed"><strong>โจทย์ออกแบบกลยุทธ์:</strong> ${st.focus}</p>
+        `;
+      }
+
+      // Clinic Timer
+      let clinicSec = 900;
+      let clinicInterval = null;
+      function updateClinicTimer() {
+        const m = String(Math.floor(clinicSec / 60)).padStart(2, '0');
+        const s = String(clinicSec % 60).padStart(2, '0');
+        document.getElementById('clinicTimerDisplay').textContent = m + ':' + s;
+      }
+      function setClinicMins(mins, label) {
+        if (clinicInterval) { clearInterval(clinicInterval); clinicInterval = null; }
+        clinicSec = mins * 60;
+        updateClinicTimer();
+        document.getElementById('clinicTimerStatus').textContent = 'ตั้งโหมด: ' + label + ' (' + mins + ' นาที)';
+      }
+
+      function computeQuizScore() {
+        let score = 0;
+        QUIZ_QUESTIONS.forEach((item, i) => {
+          if (state.quizAnswers[i] === item.ans) score += 1;
+        });
+        return score;
+      }
+
+      function renderQuiz() {
+        const container = document.getElementById('quizContainer');
+        container.innerHTML = QUIZ_QUESTIONS.map((item, idx) => {
+          const picked = state.quizAnswers[idx];
+          const optsHtml = item.opts.map((opt, oi) => {
+            let cls = 'quiz-opt w-full text-left px-4 py-2.5 rounded-xl border border-gray-200 text-sm transition hover:bg-gray-50';
+            if (state.quizChecked) {
+              if (oi === item.ans) cls += ' correct font-semibold text-emerald-900';
+              else if (picked === oi && oi !== item.ans) cls += ' wrong text-red-900';
+            } else if (picked === oi) {
+              cls += ' selected font-semibold text-su-900';
+            }
+            return `<button type="button" data-q="${idx}" data-o="${oi}" class="${cls}">${opt}</button>`;
+          }).join('');
+          const expHtml = state.quizChecked
+            ? `<div class="mt-2 p-3 rounded-lg bg-su-50 border border-su-200 text-xs text-su-900"><strong>เฉลย/เหตุผล:</strong> ${item.exp}</div>`
+            : '';
+          return `<div class="p-4 rounded-xl border border-gray-200 bg-gray-50/50 space-y-2.5"><p class="font-semibold text-sm sm:text-base text-gray-900">${item.q}</p><div class="space-y-2">${optsHtml}</div>${expHtml}</div>`;
+        }).join('');
+
+        container.querySelectorAll('.quiz-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state.quizChecked) return;
+            state.quizAnswers[Number(btn.dataset.q)] = Number(btn.dataset.o);
+            saveState();
+            renderQuiz();
+          });
+        });
+
+        document.getElementById('quizScoreBadge').textContent = state.quizChecked
+          ? 'คะแนนเช็กความเข้าใจ: ' + computeQuizScore() + ' / 4 คะแนน'
+          : '';
+      }
+
+      function showSubmitStatus(type, title, detail) {
+        const box = document.getElementById('submitStatusBox');
+        const styles = {
+          success: 'bg-emerald-50 border-emerald-300 text-emerald-900',
+          warning: 'bg-amber-50 border-amber-300 text-amber-900',
+          error: 'bg-red-50 border-red-300 text-red-900'
+        };
+        box.className = 'rounded-xl p-4 text-sm border ' + (styles[type] || styles.warning);
+        box.innerHTML = `<div class="font-bold mb-1">${title}</div><div>${detail}</div>`;
+        box.classList.remove('hidden');
+      }
+
+      const FIELD_IDS = ['studentId', 'studentName', 'clinicStationGroup', 'audienceRootCause', 'rogersFiveFactors', 'clinicScriptAndMedia', 'followUpPlan'];
+      function hydrateForm() {
+        FIELD_IDS.forEach(id => {
+          const el = document.getElementById(id);
+          if (el && state.form[id]) el.value = state.form[id];
+          if (el) {
+            el.addEventListener('input', () => { state.form[id] = el.value; saveState(); });
+            el.addEventListener('change', () => { state.form[id] = el.value; saveState(); });
+          }
+        });
+      }
+
+      loadState();
+      hydrateForm();
+      renderRogers(0);
+      renderStation('1');
+      renderQuiz();
+      updateClinicTimer();
+      updateProgress();
+
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+      document.getElementById('btnNextToClinic').addEventListener('click', () => switchTab('clinic'));
+      document.getElementById('btnNextToQuiz').addEventListener('click', () => switchTab('quiz'));
+      document.getElementById('btnNextToSubmit').addEventListener('click', () => switchTab('submit'));
+
+      document.querySelectorAll('#rogersBtns .choice-btn').forEach(btn => btn.addEventListener('click', () => renderRogers(Number(btn.dataset.factor))));
+      document.querySelectorAll('#stationBtns .choice-btn').forEach(btn => btn.addEventListener('click', () => renderStation(btn.dataset.station)));
+
+      document.getElementById('btnFontNormal').addEventListener('click', () => {
+        document.documentElement.classList.remove('font-large');
+        document.getElementById('btnFontNormal').className = 'px-3 py-1 rounded-full bg-su-700 text-white transition';
+        document.getElementById('btnFontLarge').className = 'px-3 py-1 rounded-full text-gray-700 hover:bg-gray-200 transition';
+      });
+      document.getElementById('btnFontLarge').addEventListener('click', () => {
+        document.documentElement.classList.add('font-large');
+        document.getElementById('btnFontLarge').className = 'px-3 py-1 rounded-full bg-su-700 text-white transition';
+        document.getElementById('btnFontNormal').className = 'px-3 py-1 rounded-full text-gray-700 hover:bg-gray-200 transition';
+      });
+
+      document.getElementById('btnPrep45').addEventListener('click', () => setClinicMins(45, 'เตรียมแผนคลินิก'));
+      document.getElementById('btnClinic15').addEventListener('click', () => setClinicMins(15, 'คลินิกจำลองสื่อสารจริง'));
+      document.getElementById('btnClinicStart').addEventListener('click', () => {
+        if (clinicInterval) clearInterval(clinicInterval);
+        document.getElementById('clinicTimerStatus').textContent = 'กำลังจับเวลากิจกรรมคลินิกจำลอง...';
+        clinicInterval = setInterval(() => {
+          if (clinicSec > 0) {
+            clinicSec -= 1;
+            updateClinicTimer();
+          } else {
+            clearInterval(clinicInterval);
+            clinicInterval = null;
+            document.getElementById('clinicTimerStatus').textContent = 'หมดเวลาประจำรอบคลินิกจำลองแล้ว';
+            showToast('หมดเวลาประจำรอบคลินิกจำลองแล้วค่ะ');
+          }
+        }, 1000);
+      });
+      document.getElementById('btnClinicPause').addEventListener('click', () => {
+        if (clinicInterval) { clearInterval(clinicInterval); clinicInterval = null; }
+        document.getElementById('clinicTimerStatus').textContent = 'พักการจับเวลาชั่วคราว';
+      });
+
+      document.getElementById('btnCheckQuiz').addEventListener('click', () => {
+        if (Object.keys(state.quizAnswers).length < QUIZ_QUESTIONS.length) {
+          showToast('กรุณาตอบให้ครบทั้ง 4 ข้อก่อนตรวจคำตอบค่ะ');
+          return;
+        }
+        state.quizChecked = true;
+        state.steps.quiz = true;
+        saveState();
+        renderQuiz();
+        updateProgress();
+        showToast('ตรวจคำตอบแล้ว ได้ ' + computeQuizScore() + ' / 4 คะแนน');
+      });
+      document.getElementById('btnResetQuiz').addEventListener('click', () => {
+        state.quizAnswers = {};
+        state.quizChecked = false;
+        saveState();
+        renderQuiz();
+      });
+
+      document.getElementById('btnDownloadTxt').addEventListener('click', () => {
+        const f = state.form;
+        const lines = [
+          '713 325-167 ปฏิบัติการที่ 3 (สัปดาห์ที่ 7): Communication Clinic Brief',
+          'รหัสนักศึกษา: ' + (f.studentId || '-'),
+          'ชื่อ-นามสกุล: ' + (f.studentName || '-'),
+          'สถานีคลินิก: ' + (f.clinicStationGroup || '-'),
+          'คะแนนเช็กความเข้าใจ: ' + (state.quizChecked ? computeQuizScore() + '/4' : 'ยังไม่ตรวจ'),
+          '',
+          '1. การวิเคราะห์ผู้รับสารและรากปัญหาความเชื่อ:',
+          f.audienceRootCause || '-',
+          '',
+          '2. กลยุทธ์ 5 ปัจจัย Rogers (2003):',
+          f.rogersFiveFactors || '-',
+          '',
+          '3. บทสนทนาและสื่อประกอบคลินิก:',
+          f.clinicScriptAndMedia || '-',
+          '',
+          '4. แผนติดตามผลหลังการสื่อสาร:',
+          f.followUpPlan || '-'
+        ];
+        const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = '713325_W7_' + (f.studentId || 'draft').trim() + '.txt';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('ดาวน์โหลดสำเนาแผนคลินิก (.txt) เรียบร้อยแล้ว');
+      });
+
+      document.getElementById('w7Form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const f = state.form;
+        if (!f.studentId.trim() || !f.studentName.trim() || !f.clinicStationGroup) {
+          showSubmitStatus('warning', 'กรุณากรอกข้อมูลนักศึกษาและสถานีให้ครบ', 'โปรดระบุรหัสนักศึกษา ชื่อ-นามสกุล และสถานีคลินิกจำลองค่ะ');
+          return;
+        }
+        if (!f.audienceRootCause.trim() || !f.rogersFiveFactors.trim() || !f.clinicScriptAndMedia.trim() || !f.followUpPlan.trim()) {
+          showSubmitStatus('warning', 'กรุณากรอกแผนคลินิกให้ครบทั้ง 4 ส่วน', 'โปรดกรอกหัวข้อที่ 1–4 ให้ครบถ้วนก่อนกดส่งค่ะ');
+          return;
+        }
+
+        const btn = document.getElementById('btnSubmitSheet');
+        const originalLabel = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'กำลังส่งแผนคลินิกเข้า Gradebook...';
+
+        const payload = {
+          week: 'W7',
+          sheetName: 'Sync_W7_WS',
+          studentId: f.studentId.trim(),
+          studentName: f.studentName.trim(),
+          clinicStationGroup: f.clinicStationGroup,
+          quizScore: state.quizChecked ? computeQuizScore() : '',
+          audienceRootCause: f.audienceRootCause.trim(),
+          rogersFiveFactors: f.rogersFiveFactors.trim(),
+          clinicScriptAndMedia: f.clinicScriptAndMedia.trim(),
+          followUpPlan: f.followUpPlan.trim()
+        };
+
+        try {
+          await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const sentAt = new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+          state.steps.submit = true;
+          saveState();
+          updateProgress();
+          showSubmitStatus('success', 'ส่งแผนคลินิกปฏิบัติการที่ 3 สำเร็จแล้ว', 'บันทึกข้อมูลของ ' + payload.studentName + ' (' + payload.studentId + ') เข้าแท็บ Sync_W7_WS เมื่อ ' + sentAt + ' เรียบร้อยแล้วค่ะ');
+          showToast('ส่งข้อมูลเข้า Gradebook เรียบร้อยแล้วค่ะ');
+        } catch (err) {
+          showSubmitStatus('error', 'ไม่สามารถส่งข้อมูลได้ในขณะนี้', 'กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่ หรือกดดาวน์โหลดสำเนา (.txt) เก็บไว้ก่อนค่ะ');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = originalLabel;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
